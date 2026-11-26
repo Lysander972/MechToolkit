@@ -760,6 +760,9 @@ ToolkitFiles: {
 ToolkitEntities: {
   label: "第二层：工程实体"
 
+  Script_sources: {
+    label: "脚本来源批量读取"
+  }
   Assembly: {
     label: "逻辑来源与单次归属装配"
   }
@@ -787,7 +790,7 @@ ToolkitView_service: {
 ToolkitHost.Logic.Lifecycle -> ToolkitHost.Logic.Composition: "建立与释放同一工作区服务"
 ToolkitHost.Logic.Lifecycle -> ToolkitHost.Logic.Refresh: "启动工作区 Scope 内的单一监听消费"
 ToolkitHost.Logic.Refresh -> ToolkitHost.Logic.Composition: "读取同一工作区共享实例"
-ToolkitHost.Logic.Refresh -> ToolkitEntities.Refresh: "按实际目录批次重读文件"
+ToolkitHost.Logic.Refresh -> ToolkitEntities.Refresh: "交付精确变化路径，接收源重读及派生分类结果"
 ToolkitEntities.Refresh -> ToolkitEntities.State: "比较实际重读前后的逻辑实体事实"
 ToolkitEntities.Transaction -> ToolkitEntities.State: "提交收尾重读实际文件并更新快照或错误结果"
 ToolkitHost.Logic.Refresh -> ToolkitView_service.Refresh: "刷新端口复用实际视图及预览影响结果，执行保持 TODO"
@@ -862,6 +865,9 @@ ToolkitEditing: {
 ToolkitEntities: {
   label: "第二层：工程实体"
 
+  Script_sources: {
+    label: "脚本来源批量读取"
+  }
   Assembly: {
     label: "逻辑来源与单次归属装配"
   }
@@ -1092,6 +1098,9 @@ ToolkitLint_tests: {
 ToolkitLanguage_tests: {
   label: "语言查询合同测试"
 }
+ToolkitLint_test_support: {
+  label: "纯检查结构化测试输入"
+}
 ToolkitHost: {
   label: "工作区 Host"
 }
@@ -1181,11 +1190,14 @@ ToolkitPi_plugin -> ToolkitHost: "[...]"
 ToolkitPi_plugin -> ToolkitMcp: "启动回环 HTTP，交由 Pi 官方 MCP 客户端消费"
 ToolkitLint -> ToolkitScript: "[...]"
 ToolkitLint -> ToolkitAnalysis: "分析结果"
-ToolkitLint_tests -> ToolkitLint: "调用纯检查空壳"
+ToolkitLint_tests -> ToolkitLint: "验证方法规则和完整图规则"
+ToolkitLint_test_support -> ToolkitLint: "构造纯检查输入"
 ToolkitDiagnostics -> ToolkitLint: "调用纯检查，诊断状态归 Diagnostics"
-ToolkitLint_tests -> ToolkitProject_model: "提供真实逻辑实体输入"
-ToolkitLint_tests -> ToolkitScript: "[...]"
-ToolkitLint_tests -> ToolkitAnalysis: "构建同次方法绑定及调用图"
+ToolkitLint_tests -> ToolkitLint_test_support: "真实结构化测试输入"
+ToolkitLint_tests -> ToolkitScript: "消费共享 AST 类型"
+ToolkitLint_test_support -> ToolkitProject_model: "真实逻辑实体"
+ToolkitLint_test_support -> ToolkitScript: "[...]"
+ToolkitLint_test_support -> ToolkitAnalysis: "同次符号和调用分析"
 ToolkitLanguage -> ToolkitEntities: "共享实体服务与完整读取基准"
 ToolkitLanguage -> ToolkitDiagnostics: "共享诊断服务和唯一结果类型"
 ToolkitLanguage_tests -> ToolkitLanguage: "真实装配与四类请求执行"
@@ -1208,7 +1220,7 @@ ToolkitHost -> ToolkitPreview: "[...]"
 ToolkitHost -> ToolkitMcp: "实际调用 patch 匹配空壳验证明确失败与顺序输入保真"
 ToolkitMcp -> ToolkitHost
 ToolkitEntities -> ToolkitProject_model
-ToolkitEntities -> ToolkitScript: "零件实体携带显式转换依据"
+ToolkitEntities -> ToolkitScript: "[...]"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
 ToolkitEntities -> ToolkitSemantic: "快照语义装配"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
