@@ -181,9 +181,9 @@ rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求�
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==资产任务与确认业务\\n\\n同一 Host Scope 拥有跨请求任务标识、pending→running→ready/failed/canceled 状态、有界调度及候选关联；ready 经成功入库或丢弃分别进入 confirmed/discarded，写入成功或部分写入失败后重读失败进入 reconciling，实际状态重建后核对身份与候选内容，或显式丢弃候选并保留写入事实。并发执行上限 4；请求取消只结束等待，显式 cancel 结束本地任务与交付并报告远端执行是否已经停止，不把断开 HTTP 当作远端停止。UI 贴图按生成、校验、切片预览、评阅和明确确认编排，宿主只展示同一状态与结果；confirm 经 Editing.importAsset/commit 后返回实际重读的资源身份，候选形成前不写工程。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "==候选存储与释放\\n\\nHost Scope 独占暂存目录；任务接受前接收上传输入流，排队任务从所属暂存读取，上传结束、取消或关闭时释放，输入不作为生成候选。生成产物流先形成未就绪暂存内容，校验通过后关联实际结果并交付就绪候选。拥有输入及产物身份到具名格式和存储内容的映射，以及产物校验结果；每次 read 交付新的字节流，Scope 关闭释放全部所属资源。IO 仅用于工程外暂存，不能调用 ProjectFiles 或实体提交。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>confirm：taskId、artifactId、目标 RelativePath
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>固定选定产物与确认信息
@@ -292,8 +292,8 @@ skinparam rectangle<<ToolkitAsset_candidates>>{
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==资产任务与确认业务\\n\\n同一 Host Scope 拥有跨请求任务标识、pending→running→ready/failed/canceled 状态、有界调度及候选关联；ready 经成功入库或丢弃分别进入 confirmed/discarded，写入成功或部分写入失败后重读失败进入 reconciling，实际状态重建后核对身份与候选内容，或显式丢弃候选并保留写入事实。并发执行上限 4；请求取消只结束等待，显式 cancel 结束本地任务与交付并报告远端执行是否已经停止，不把断开 HTTP 当作远端停止。UI 贴图按生成、校验、切片预览、评阅和明确确认编排，宿主只展示同一状态与结果；confirm 经 Editing.importAsset/commit 后返回实际重读的资源身份，候选形成前不写工程。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==候选存储与释放\\n\\nHost Scope 独占暂存目录；任务接受前接收上传输入流，排队任务从所属暂存读取，上传结束、取消或关闭时释放，输入不作为生成候选。生成产物流先形成未就绪暂存内容，校验通过后关联实际结果并交付就绪候选。拥有输入及产物身份到具名格式和存储内容的映射，以及产物校验结果；每次 read 交付新的字节流，Scope 关闭释放全部所属资源。IO 仅用于工程外暂存，不能调用 ProjectFiles 或实体提交。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
 
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>源事件或 status 触发实体重建；status 返回当前阶段事实
@@ -446,7 +446,7 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 }
 rectangle "==资产任务与确认业务\\n\\n同一 Host Scope 拥有跨请求任务标识、pending→running→ready/failed/canceled 状态、有界调度及候选关联；ready 经成功入库或丢弃分别进入 confirmed/discarded，写入成功或部分写入失败后重读失败进入 reconciling，实际状态重建后核对身份与候选内容，或显式丢弃候选并保留写入事实。并发执行上限 4；请求取消只结束等待，显式 cancel 结束本地任务与交付并报告远端执行是否已经停止，不把断开 HTTP 当作远端停止。UI 贴图按生成、校验、切片预览、评阅和明确确认编排，宿主只展示同一状态与结果；confirm 经 Editing.importAsset/commit 后返回实际重读的资源身份，候选形成前不写工程。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "==候选存储与释放\\n\\nHost Scope 独占暂存目录；任务接受前接收上传输入流，排队任务从所属暂存读取，上传结束、取消或关闭时释放，输入不作为生成候选。生成产物流先形成未就绪暂存内容，校验通过后关联实际结果并交付就绪候选。拥有输入及产物身份到具名格式和存储内容的映射，以及产物校验结果；每次 read 交付新的字节流，Scope 关闭释放全部所属资源。IO 仅用于工程外暂存，不能调用 ProjectFiles 或实体提交。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==产物确定性校验与切片预览\\n\\n任务按已验证工作流输出绑定，将同一校验单元的具名产物及候选存储提供的独立字节流交给本服务；单文件与 3D 文件组均按明确要求校验，结果保留参与校验的产物身份。九宫格显式切片与尺寸案例转成 CanvasDocument，经唯一 CPU renderer 输出预览；不建立另一套九宫格绘制。VLM 意见与确定性校验分开，评阅意见不构成自动确认。" <<ToolkitAsset_processing>> as ToolkitAsset_processing
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==工作流绑定与远端生成执行\\n\\n消费注入的配置、凭据、有来源工作流、完整请求和取消信号，输出具名产物；不拥有跨请求任务状态、不读写工程、不启动本地推理或旧引擎子进程。唯一生成通道为 RunningHub 原生 ComfyUI；执行和模型错误直接暴露，不回退模型。" <<ToolkitAsset_generation>> as ToolkitAsset_generation
@@ -768,7 +768,7 @@ rectangle "==扩展生命周期与接入\\n\\n扩展工厂只注册 flags 和事
 rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口；PiConfigSource 在本模块解释官方显式输入，VS Code 的具体 WorkspaceConfiguration 适配由 frontend.plugin 承载。两种入口各自注入唯一来源，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 
 Pi_agent .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogic : <color:#8D8D8D>session_start：ctx.cwd 与 flags
@@ -1050,6 +1050,7 @@ rectangle "==工程设置、路径、GUID 与权威逻辑实体\\n\\n解析工�
 
 PureChange_plan .[#8D8D8D,thickness=2].> ToolkitProject_modelLogic : <color:#8D8D8D>复用实体快照与统一操作合同
 ToolkitScriptAstLocal_ast .[#8D8D8D,thickness=2].> ToolkitProject_modelLogic
+PureChange_plan .[#8D8D8D,thickness=2].> ToolkitScriptContextDevice_context : <color:#8D8D8D>复用有序脚本清单的格式读取
 ToolkitScriptContextDevice_context .[#8D8D8D,thickness=2].> ToolkitProject_modelLogic
 ToolkitScriptContextDevice_context .[#8D8D8D,thickness=2].> ToolkitScriptAstLocal_ast
 PureChange_plan .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>只读符号表与调用图
@@ -1103,7 +1104,7 @@ skinparam rectangle<<Renderer>>{
 }
 rectangle "==VSCode 宿主与 Effect 组合根\\n\\n绑定原生配置、webview 与同一 Host 生命周期；组件经具名入口获取和关闭，调用方以 try/finally 持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。" <<FrontendPlugin>> as FrontendPlugin
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
@@ -1173,9 +1174,9 @@ skinparam rectangle<<ToolkitPreview>>{
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==语义装配（设计）\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
-rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费实体携带的完整 Context 和显式语义依据；共享 Canvas 服务完成内联双向转换；工作区 Scope 仅持有按零件路径归属的官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
+rectangle "==语义装配\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas 服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
 rectangle "==独立 Canvas 与 HTML 视图双向转换\\n\\n工作区 Layer 取得共享 CanvasConversion，无状态组合独立 Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML 视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views 唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由 Preview/Renderer 独立交付。" <<ToolkitConversionHtml>> as ToolkitConversionHtml
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 
@@ -1283,7 +1284,7 @@ skinparam rectangle<<Renderer>>{
   BorderColor #2563eb
 }
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
@@ -1346,8 +1347,8 @@ skinparam rectangle<<ToolkitPreview>>{
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
-rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费实体携带的完整 Context 和显式语义依据；共享 Canvas 服务完成内联双向转换；工作区 Scope 仅持有按零件路径归属的官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas 服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
 rectangle "==独立 Canvas 与 HTML 视图双向转换\\n\\n工作区 Layer 取得共享 CanvasConversion，无状态组合独立 Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML 视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views 唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由 Preview/Renderer 独立交付。" <<ToolkitConversionHtml>> as ToolkitConversionHtml
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 
@@ -1403,10 +1404,10 @@ skinparam rectangle<<ToolkitView_service>>{
   BorderColor #2563eb
 }
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEditing : <color:#8D8D8D>提交明确候选与原读取基准
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>commit：核对基准并提交
@@ -1456,7 +1457,7 @@ skinparam rectangle<<ToolkitAnalysisLogic>>{
   BorderColor #2563eb
 }
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==变更计划纯计算\\n\\n视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。" <<PureChange_plan>> as PureChange_plan
 rectangle "==纯分析计算\\n\\n消费实体快照、第一层 LocalAst 及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的 SDK 文档准备，不读取文件、不持有状态" <<ToolkitAnalysisLogic>> as ToolkitAnalysisLogic
@@ -1509,7 +1510,7 @@ skinparam rectangle<<ToolkitFiles>>{
 }
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
 
@@ -1704,14 +1705,14 @@ skinparam rectangle<<ToolkitAnalysisLogic>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==语言查询业务\\n\\n输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义 token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP 接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。" <<ToolkitLanguage>> as ToolkitLanguage
 rectangle "仅缓存状态的转换服务" <<ToolkitConversion>> as ToolkitConversion {
   skinparam RectangleBorderColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleFontColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitConversion>> dashed
 
-  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费实体携带的完整 Context 和显式语义依据；共享 Canvas 服务完成内联双向转换；工作区 Scope 仅持有按零件路径归属的官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
+  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas 服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
   rectangle "==独立 Canvas 与 HTML 视图双向转换\\n\\n工作区 Layer 取得共享 CanvasConversion，无状态组合独立 Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML 视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views 唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由 Preview/Renderer 独立交付。" <<ToolkitConversionHtml>> as ToolkitConversionHtml
   rectangle "==Canvas 与 HTML 片段双向转换\\n\\nCanvas 实体、Base64 与 Hjson 和 HTML 片段六向互转；资源读取经实体层，唯一原生 Effect Cache 归工作区 Scope，按方向、输入和实际资源指纹失效" <<ToolkitConversionCanvas>> as ToolkitConversionCanvas
 }
@@ -1719,7 +1720,7 @@ rectangle "==诊断业务\\n\\n按受控入口读取实体结果与纯分析、L
 rectangle "==脚本静态检查纯计算\\n\\n消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整 Context，CallGraphLint 每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。" <<ToolkitLint>> as ToolkitLint
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
-rectangle "==语义装配（设计）\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
+rectangle "==语义装配\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
 rectangle "纯符号表与调用图" <<ToolkitAnalysis>> as ToolkitAnalysis {
   skinparam RectangleBorderColor<<ToolkitAnalysis>> #3b82f6
   skinparam RectangleFontColor<<ToolkitAnalysis>> #3b82f6
@@ -1730,6 +1731,7 @@ rectangle "纯符号表与调用图" <<ToolkitAnalysis>> as ToolkitAnalysis {
 
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>实体层唯一业务 IO；读取与提交分别授权到文件
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>快照语义装配
+ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitAnalysisLogic : <color:#8D8D8D>从同次快照与脚本 AST 构造符号表及调用图
 ToolkitSemantic .[#8D8D8D,thickness=2].> ToolkitAnalysisLogic : <color:#8D8D8D>符号表与调用图
 ToolkitConversionCanvas .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>实体输入与资源依赖
 ToolkitConversionTs .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>转换读取原版零件及基准，具名视图保留源身份，反向结果由原版实体交付
@@ -1738,7 +1740,7 @@ ToolkitConversionTs .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8
 ToolkitConversionHtml .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D8D>共享片段服务的工作区装配
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>视图主动读取实体；派生结果经实体入口交付
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>视图唯一驱动转换与缓存释放
-ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionHtml
+ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>从具名 Canvas 实体提供 HTML 视图
 ToolkitLint .[#8D8D8D,thickness=2].> ToolkitAnalysisLogic : <color:#8D8D8D>分析结果
 ToolkitDiagnostics .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>诊断主动读取实体快照
 ToolkitDiagnostics .[#8D8D8D,thickness=2].> ToolkitAnalysisLogic
@@ -1806,12 +1808,12 @@ skinparam rectangle<<ToolkitConversionHtml>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitAnalysisLogic>>{
+skinparam rectangle<<ToolkitEntitiesState>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitEntitiesState>>{
+skinparam rectangle<<ToolkitAnalysisLogic>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -1821,7 +1823,7 @@ skinparam rectangle<<ToolkitView_serviceRefresh>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "第二层：工程实体" <<ToolkitEntities>> as ToolkitEntities {
   skinparam RectangleBorderColor<<ToolkitEntities>> #3b82f6
   skinparam RectangleFontColor<<ToolkitEntities>> #3b82f6
@@ -1838,17 +1840,24 @@ rectangle "仅缓存状态的转换服务" <<ToolkitConversion>> as ToolkitConve
   skinparam RectangleFontColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitConversion>> dashed
 
-  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费实体携带的完整 Context 和显式语义依据；共享 Canvas 服务完成内联双向转换；工作区 Scope 仅持有按零件路径归属的官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
+  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas 服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
   rectangle "==独立 Canvas 与 HTML 视图双向转换\\n\\n工作区 Layer 取得共享 CanvasConversion，无状态组合独立 Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML 视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views 唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由 Preview/Renderer 独立交付。" <<ToolkitConversionHtml>> as ToolkitConversionHtml
 }
 rectangle "==变更计划纯计算\\n\\n视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。" <<PureChange_plan>> as PureChange_plan
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
-rectangle "==纯分析计算\\n\\n消费实体快照、第一层 LocalAst 及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的 SDK 文档准备，不读取文件、不持有状态" <<ToolkitAnalysisLogic>> as ToolkitAnalysisLogic
+rectangle "纯符号表与调用图" <<ToolkitAnalysis>> as ToolkitAnalysis {
+  skinparam RectangleBorderColor<<ToolkitAnalysis>> #3b82f6
+  skinparam RectangleFontColor<<ToolkitAnalysis>> #3b82f6
+  skinparam RectangleBorderStyle<<ToolkitAnalysis>> dashed
+
+  rectangle "==纯分析计算\\n\\n消费实体快照、第一层 LocalAst 及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的 SDK 文档准备，不读取文件、不持有状态" <<ToolkitAnalysisLogic>> as ToolkitAnalysisLogic
+}
 rectangle "==唯一派生刷新\\n\\nHost 提供完整实体基准、源更新删除、已登记派生产物的实际变化及各展示登记的实际依赖；Views 根据唯一源到视图关联计算影响并调用共享转换，按展示登记身份交付受影响和已删除结果。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，将同次 PNG 交回 Views 嵌入展示壳，再经实体 publishView 发布或纠偏；刷新合同须支持该往返。源及实际资源变化均重新交付，派生文件自身写入以同内容零写入收敛。memory 模式只失效关联，请求时交付视图。引用图片与 Canvas 变化均返回实际依赖影响供 Host 刷新展示；不创建第二监听、内容缓存或预览调度。当前分类、影响计算和交付保持 TODO。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
 
-ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>视图反向转换
-ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>独立 Canvas 反向转换
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>核对当前视图并复用 fromTs 反向转换
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>复核独立 Canvas 视图并反向转换编辑后的 HTML
 ToolkitEditing .[#8D8D8D,thickness=2].> PureChange_plan : <color:#8D8D8D>统一变更计划与候选
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitAnalysisLogic : <color:#8D8D8D>核对原始与候选的符号和调用诊断
 PureChange_plan .[#8D8D8D,thickness=2].> ToolkitAnalysisLogic : <color:#8D8D8D>只读符号表与调用图
 ToolkitEntitiesRefresh .[#8D8D8D,thickness=2].> ToolkitEntitiesState : <color:#8D8D8D>比较实际重读前后的逻辑实体事实
 ToolkitEntitiesTransaction .[#8D8D8D,thickness=2].> ToolkitEntitiesState : <color:#8D8D8D>提交收尾重读实际文件并更新快照或错误结果
@@ -2127,13 +2136,13 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 
   rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 }
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "仅缓存状态的转换服务" <<ToolkitConversion>> as ToolkitConversion {
   skinparam RectangleBorderColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleFontColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitConversion>> dashed
 
-  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费实体携带的完整 Context 和显式语义依据；共享 Canvas 服务完成内联双向转换；工作区 Scope 仅持有按零件路径归属的官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
+  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas 服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
   rectangle "==Canvas 与 HTML 片段双向转换\\n\\nCanvas 实体、Base64 与 Hjson 和 HTML 片段六向互转；资源读取经实体层，唯一原生 Effect Cache 归工作区 Scope，按方向、输入和实际资源指纹失效" <<ToolkitConversionCanvas>> as ToolkitConversionCanvas
 }
 rectangle "BEScript 纯计算包" <<ToolkitScript>> as ToolkitScript {
@@ -2141,7 +2150,7 @@ rectangle "BEScript 纯计算包" <<ToolkitScript>> as ToolkitScript {
   skinparam RectangleFontColor<<ToolkitScript>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitScript>> dashed
 
-  rectangle "==官方 TS 解析打印与局部装配\\n\\nIssue 47 的实现归属：官方 parser、factory、printer 和有独立差分依据的局部片段装配；结合第二层来源与方法绑定按最终文本交付 BeScript 与 TS 的逐行映射，当前仅有方法边界，逐行映射待接入。缓存状态由 TS 转换服务显式传入，无进程全局状态，无 BEScript 业务解释" <<ToolkitScriptConversionThird>> as ToolkitScriptConversionThird
+  rectangle "==官方 TS 解析打印与局部装配\\n\\nIssue 47 的实现归属：官方 parser、factory、printer 和有独立差分依据的局部片段装配；以第二层投影的来源与方法绑定按实际装配文本交付逐行映射。规范打印和原文恢复各自计算坐标。缓存状态由 TS 转换服务显式传入，无进程全局状态，无 BEScript 业务解释" <<ToolkitScriptConversionThird>> as ToolkitScriptConversionThird
 }
 rectangle "==BEScript 内部格式\\n\\n约束文本、AST 和 TS 转换的保真行为；不承担 Host 生命周期。" <<SpecificationsBescript>> as SpecificationsBescript
 
@@ -2358,17 +2367,17 @@ rectangle "==产品类型检查配置\\n\\n声明产品 TypeScript 检查范围�
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==MCP 协议接入\\n\\n提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的 PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。" <<ToolkitMcp>> as ToolkitMcp
 rectangle "==候选存储与释放\\n\\nHost Scope 独占暂存目录；任务接受前接收上传输入流，排队任务从所属暂存读取，上传结束、取消或关闭时释放，输入不作为生成候选。生成产物流先形成未就绪暂存内容，校验通过后关联实际结果并交付就绪候选。拥有输入及产物身份到具名格式和存储内容的映射，以及产物校验结果；每次 read 交付新的字节流，Scope 关闭释放全部所属资源。IO 仅用于工程外暂存，不能调用 ProjectFiles 或实体提交。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==诊断业务\\n\\n按受控入口读取实体结果与纯分析、Lint，持有诊断结果；当前为 TODO 骨架" <<ToolkitDiagnostics>> as ToolkitDiagnostics
 rectangle "==产物确定性校验与切片预览\\n\\n任务按已验证工作流输出绑定，将同一校验单元的具名产物及候选存储提供的独立字节流交给本服务；单文件与 3D 文件组均按明确要求校验，结果保留参与校验的产物身份。九宫格显式切片与尺寸案例转成 CanvasDocument，经唯一 CPU renderer 输出预览；不建立另一套九宫格绘制。VLM 意见与确定性校验分开，评阅意见不构成自动确认。" <<ToolkitAsset_processing>> as ToolkitAsset_processing
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==脚本静态检查纯计算\\n\\n消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整 Context，CallGraphLint 每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。" <<ToolkitLint>> as ToolkitLint
 rectangle "==工作流绑定与远端生成执行\\n\\n消费注入的配置、凭据、有来源工作流、完整请求和取消信号，输出具名产物；不拥有跨请求任务状态、不读写工程、不启动本地推理或旧引擎子进程。唯一生成通道为 RunningHub 原生 ComfyUI；执行和模型错误直接暴露，不回退模型。" <<ToolkitAsset_generation>> as ToolkitAsset_generation
 rectangle "==仅缓存状态的转换服务\\n\\n组织共享转换缓存与完整语义输入；工程文件是唯一权威，实体层负责文件派生快照和写入。" <<ToolkitConversion>> as ToolkitConversion
 rectangle "==配置来源抽象与实现\\n\\n定义只读配置来源合同；默认值由前端原生配置声明。" <<ToolkitConfig>> as ToolkitConfig
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
-rectangle "==语义装配（设计）\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
+rectangle "==语义装配\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
 rectangle "==纯符号表与调用图\\n\\n基于实体快照、第一层 LocalAst 和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层 Context 或转换依据" <<ToolkitAnalysis>> as ToolkitAnalysis
 rectangle "==BEScript 纯计算包\\n\\n数据合同与三层纯转换设计分开登记；纯转换函数不读取工程或拥有跨请求缓存，TS 视图转换服务持有缓存状态并传入完整语义依据" <<ToolkitScript>> as ToolkitScript
 rectangle "==工程格式纯计算包\\n\\n提供工程格式数据合同和纯计算；不持有 IO、Host 或实体运行状态。" <<ToolkitProject_model>> as ToolkitProject_model
@@ -2389,7 +2398,10 @@ ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>官方�
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>生成空壳接收明确公开参数和独立凭据端口
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>编辑候选经唯一实体入口提交
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>只读取具名视图；提交后的派生刷新由Host驱动
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitProject_model : <color:#8D8D8D>纯变更计划使用当前逻辑实体快照
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>验证候选零件的转换上下文
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversion : <color:#8D8D8D>[...]
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>核对原始与候选的符号和调用诊断
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitEditing : <color:#8D8D8D>WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令
 ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitHost : <color:#8D8D8D>[...]
 ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitMcp : <color:#8D8D8D>启动回环 HTTP，交由 Pi 官方 MCP 客户端消费
@@ -2418,8 +2430,9 @@ ToolkitHost .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>[...]
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitProject_model
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitScript : <color:#8D8D8D>独立序列化验证实体反向语义
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>[...]
-ToolkitHost .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>实际调用验证语义空壳明确失败及输入保持原样
+ToolkitHost .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>[...]
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitConversion : <color:#8D8D8D>[...]
+ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>运行实际符号与调用分析验证零件语义装配
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitDiagnostics : <color:#8D8D8D>WorkspaceServices.ts 装配诊断与受控业务入口
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>[...]
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitMcp : <color:#8D8D8D>实际调用 patch 匹配空壳验证明确失败与顺序输入保真
@@ -2428,11 +2441,12 @@ ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitProject_model
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitScript : <color:#8D8D8D>[...]
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>实体层唯一业务 IO；读取与提交分别授权到文件
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>快照语义装配
+ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>从同次快照与脚本 AST 构造符号表及调用图
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>视图主动读取实体；派生结果经实体入口交付
 ToolkitConversion .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>[...]
 ToolkitDiagnostics .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>诊断主动读取实体快照
 ToolkitPreview .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>预览只读实体资源
-ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversion : <color:#8D8D8D>视图唯一驱动转换与缓存释放
+ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversion : <color:#8D8D8D>[...]
 ToolkitScript .[#8D8D8D,thickness=2].> ToolkitProject_model
 ToolkitFiles .[#8D8D8D,thickness=2].> ToolkitProject_model : <color:#8D8D8D>文件边界使用统一相对路径校验与文件事实合同
 ToolkitSemantic .[#8D8D8D,thickness=2].> ToolkitProject_model : <color:#8D8D8D>工程逻辑快照合同
@@ -2540,26 +2554,27 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 rectangle "==诊断业务\\n\\n按受控入口读取实体结果与纯分析、Lint，持有诊断结果；当前为 TODO 骨架" <<ToolkitDiagnostics>> as ToolkitDiagnostics
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==资产任务与确认业务\\n\\n同一 Host Scope 拥有跨请求任务标识、pending→running→ready/failed/canceled 状态、有界调度及候选关联；ready 经成功入库或丢弃分别进入 confirmed/discarded，写入成功或部分写入失败后重读失败进入 reconciling，实际状态重建后核对身份与候选内容，或显式丢弃候选并保留写入事实。并发执行上限 4；请求取消只结束等待，显式 cancel 结束本地任务与交付并报告远端执行是否已经停止，不把断开 HTTP 当作远端停止。UI 贴图按生成、校验、切片预览、评阅和明确确认编排，宿主只展示同一状态与结果；confirm 经 Editing.importAsset/commit 后返回实际重读的资源身份，候选形成前不写工程。" <<ToolkitAssets>> as ToolkitAssets
-rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交；提交后实体重读实际文件，由 Host 主动调用 Views。TODO：编辑与重构编排。" <<ToolkitEditing>> as ToolkitEditing
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动刷新的派生视图关联与交付服务：files 与 memory 共享监听、实体重读和影响计算前缀；结果阶段分支为 files 经实体层发布或纠偏派生文件，memory 短路所有派生写入并在具名请求时交付内存视图。缓存归转换服务，源数据与派生数据隔离。TODO：影响计算与交付。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==变更计划纯计算\\n\\n视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。" <<PureChange_plan>> as PureChange_plan
 rectangle "仅缓存状态的转换服务" <<ToolkitConversion>> as ToolkitConversion {
   skinparam RectangleBorderColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleFontColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitConversion>> dashed
 
-  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费实体携带的完整 Context 和显式语义依据；共享 Canvas 服务完成内联双向转换；工作区 Scope 仅持有按零件路径归属的官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
+  rectangle "==零件与 TS 视图双向转换\\n\\n内部零件实体与 TS 视图双向转换，消费完整 Context 和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas 服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST 与片段状态，视图层统一驱动更新、删除与释放" <<ToolkitConversionTs>> as ToolkitConversionTs
   rectangle "==独立 Canvas 与 HTML 视图双向转换\\n\\n工作区 Layer 取得共享 CanvasConversion，无状态组合独立 Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML 视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views 唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由 Preview/Renderer 独立交付。" <<ToolkitConversionHtml>> as ToolkitConversionHtml
   rectangle "==Canvas 与 HTML 片段双向转换\\n\\nCanvas 实体、Base64 与 Hjson 和 HTML 片段六向互转；资源读取经实体层，唯一原生 Effect Cache 归工作区 Scope，按方向、输入和实际资源指纹失效" <<ToolkitConversionCanvas>> as ToolkitConversionCanvas
 }
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
-rectangle "==语义装配（设计）\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
+rectangle "==语义装配\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
 rectangle "==纯符号表与调用图\\n\\n基于实体快照、第一层 LocalAst 和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层 Context 或转换依据" <<ToolkitAnalysis>> as ToolkitAnalysis
 
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>Host 装配并单一消费文件变化；工程业务 IO 归实体
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>Host 主动重读实体；WorkspaceServices 读取状态
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>实体层唯一业务 IO；读取与提交分别授权到文件
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>将显式 SDK 输入交给同一工作区
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>快照语义装配
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>Host 主动驱动视图；WorkspaceServices 装配
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>视图主动读取实体；派生结果经实体入口交付
@@ -2567,21 +2582,24 @@ ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>WorkspaceServices.ts 仅装配；缓存由视图驱动
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>WorkspaceServices.ts 仅装配 HTML 转换
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>视图唯一驱动转换与缓存释放
-ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionHtml
+ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>从具名 Canvas 实体提供 HTML 视图
 ToolkitConversionCanvas .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>实体输入与资源依赖
 ToolkitConversionTs .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>转换读取原版零件及基准，具名视图保留源身份，反向结果由原版实体交付
 ToolkitConversionHtml .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>独立 Canvas 与视图实体
 ToolkitConversionTs .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D8D>内部 Canvas 双向转换
 ToolkitConversionHtml .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D8D>共享片段服务的工作区装配
+ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>从同次快照与脚本 AST 构造符号表及调用图
 ToolkitSemantic .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>符号表与调用图
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitDiagnostics : <color:#8D8D8D>WorkspaceServices.ts 装配诊断与受控业务入口
 ToolkitDiagnostics .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>诊断主动读取实体快照
 ToolkitDiagnostics .[#8D8D8D,thickness=2].> ToolkitAnalysis
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEditing : <color:#8D8D8D>WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>编辑候选经唯一实体入口提交
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>验证候选零件的转换上下文
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>只读取具名视图；提交后的派生刷新由Host驱动
-ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>视图反向转换
-ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>独立 Canvas 反向转换
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>核对当前视图并复用 fromTs 反向转换
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>复核独立 Canvas 视图并反向转换编辑后的 HTML
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>核对原始与候选的符号和调用诊断
 ToolkitEditing .[#8D8D8D,thickness=2].> PureChange_plan : <color:#8D8D8D>统一变更计划与候选
 PureChange_plan .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>只引用格式实体和读取基准；不调用实体服务或建立 Tree
 PureChange_plan .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>只读符号表与调用图

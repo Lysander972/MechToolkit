@@ -518,6 +518,7 @@ ToolkitProject_modelLogic: {
 
 PureChange_plan -> ToolkitProject_modelLogic: "复用实体快照与统一操作合同"
 ToolkitScriptAstLocal_ast -> ToolkitProject_modelLogic
+PureChange_plan -> ToolkitScriptContextDevice_context: "复用有序脚本清单的格式读取"
 ToolkitScriptContextDevice_context -> ToolkitProject_modelLogic
 ToolkitScriptContextDevice_context -> ToolkitScriptAstLocal_ast
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
@@ -562,7 +563,7 @@ ToolkitEntities: {
   label: "第二层：工程实体"
 }
 ToolkitSemantic: {
-  label: "语义装配（设计）"
+  label: "语义装配"
 }
 ToolkitView_service: {
   label: "第三层：视图关联与交付"
@@ -830,7 +831,7 @@ ToolkitFiles: {
   label: "第一层：文件管理与监听"
 }
 ToolkitSemantic: {
-  label: "语义装配（设计）"
+  label: "语义装配"
 }
 ToolkitAnalysis: {
   label: "纯符号表与调用图"
@@ -842,6 +843,7 @@ ToolkitAnalysis: {
 
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
 ToolkitEntities -> ToolkitSemantic: "快照语义装配"
+ToolkitEntities -> ToolkitAnalysis.Logic: "从同次快照与脚本 AST 构造符号表及调用图"
 ToolkitSemantic -> ToolkitAnalysis.Logic: "符号表与调用图"
 ToolkitConversion.Canvas -> ToolkitEntities: "实体输入与资源依赖"
 ToolkitConversion.Ts -> ToolkitEntities: "转换读取原版零件及基准，具名视图保留源身份，反向结果由原版实体交付"
@@ -850,7 +852,7 @@ ToolkitConversion.Ts -> ToolkitConversion.Canvas: "内部 Canvas 双向转换"
 ToolkitConversion.Html -> ToolkitConversion.Canvas: "共享片段服务的工作区装配"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
 ToolkitView_service -> ToolkitConversion.Ts: "视图唯一驱动转换与缓存释放"
-ToolkitView_service -> ToolkitConversion.Html
+ToolkitView_service -> ToolkitConversion.Html: "从具名 Canvas 实体提供 HTML 视图"
 ToolkitLint -> ToolkitAnalysis.Logic: "分析结果"
 ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
 ToolkitDiagnostics -> ToolkitAnalysis.Logic
@@ -897,17 +899,22 @@ PureChange_plan: {
 ToolkitFiles: {
   label: "第一层：文件管理与监听"
 }
-ToolkitAnalysisLogic: {
-  label: "纯分析计算"
+ToolkitAnalysis: {
+  label: "纯符号表与调用图"
+
+  Logic: {
+    label: "纯分析计算"
+  }
 }
 ToolkitView_serviceRefresh: {
   label: "唯一派生刷新"
 }
 
-ToolkitEditing -> ToolkitConversion.Ts: "视图反向转换"
-ToolkitEditing -> ToolkitConversion.Html: "独立 Canvas 反向转换"
+ToolkitEditing -> ToolkitConversion.Ts: "核对当前视图并复用 fromTs 反向转换"
+ToolkitEditing -> ToolkitConversion.Html: "复核独立 Canvas 视图并反向转换编辑后的 HTML"
 ToolkitEditing -> PureChange_plan: "统一变更计划与候选"
-PureChange_plan -> ToolkitAnalysisLogic: "只读符号表与调用图"
+ToolkitEditing -> ToolkitAnalysis.Logic: "核对原始与候选的符号和调用诊断"
+PureChange_plan -> ToolkitAnalysis.Logic: "只读符号表与调用图"
 ToolkitEntities.Refresh -> ToolkitEntities.State: "比较实际重读前后的逻辑实体事实"
 ToolkitEntities.Transaction -> ToolkitEntities.State: "提交收尾重读实际文件并更新快照或错误结果"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
@@ -1156,7 +1163,7 @@ ToolkitFiles: {
   label: "第一层：文件管理与监听"
 }
 ToolkitSemantic: {
-  label: "语义装配（设计）"
+  label: "语义装配"
 }
 ToolkitAnalysis: {
   label: "纯符号表与调用图"
@@ -1184,7 +1191,10 @@ ToolkitPi_plugin -> ToolkitConfig: "官方显式参数进入统一只读配置"
 ToolkitHost -> ToolkitConfig: "生成空壳接收明确公开参数和独立凭据端口"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
 ToolkitEditing -> ToolkitView_service: "只读取具名视图；提交后的派生刷新由Host驱动"
+ToolkitEditing -> ToolkitProject_model: "纯变更计划使用当前逻辑实体快照"
+ToolkitEditing -> ToolkitSemantic: "验证候选零件的转换上下文"
 ToolkitEditing -> ToolkitConversion: "[...]"
+ToolkitEditing -> ToolkitAnalysis: "核对原始与候选的符号和调用诊断"
 ToolkitHost -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
 ToolkitPi_plugin -> ToolkitHost: "[...]"
 ToolkitPi_plugin -> ToolkitMcp: "启动回环 HTTP，交由 Pi 官方 MCP 客户端消费"
@@ -1213,8 +1223,9 @@ ToolkitHost -> ToolkitView_service: "[...]"
 ToolkitHost -> ToolkitProject_model
 ToolkitHost -> ToolkitScript: "独立序列化验证实体反向语义"
 ToolkitHost -> ToolkitFiles: "[...]"
-ToolkitHost -> ToolkitSemantic: "实际调用验证语义空壳明确失败及输入保持原样"
+ToolkitHost -> ToolkitSemantic: "[...]"
 ToolkitHost -> ToolkitConversion: "[...]"
+ToolkitHost -> ToolkitAnalysis: "运行实际符号与调用分析验证零件语义装配"
 ToolkitHost -> ToolkitDiagnostics: "WorkspaceServices.ts 装配诊断与受控业务入口"
 ToolkitHost -> ToolkitPreview: "[...]"
 ToolkitHost -> ToolkitMcp: "实际调用 patch 匹配空壳验证明确失败与顺序输入保真"
@@ -1223,11 +1234,12 @@ ToolkitEntities -> ToolkitProject_model
 ToolkitEntities -> ToolkitScript: "[...]"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
 ToolkitEntities -> ToolkitSemantic: "快照语义装配"
+ToolkitEntities -> ToolkitAnalysis: "从同次快照与脚本 AST 构造符号表及调用图"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
 ToolkitConversion -> ToolkitEntities: "[...]"
 ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
 ToolkitPreview -> ToolkitEntities: "预览只读实体资源"
-ToolkitView_service -> ToolkitConversion: "视图唯一驱动转换与缓存释放"
+ToolkitView_service -> ToolkitConversion: "[...]"
 ToolkitScript -> ToolkitProject_model
 ToolkitFiles -> ToolkitProject_model: "文件边界使用统一相对路径校验与文件事实合同"
 ToolkitSemantic -> ToolkitProject_model: "工程逻辑快照合同"
@@ -1286,7 +1298,7 @@ ToolkitFiles: {
   label: "第一层：文件管理与监听"
 }
 ToolkitSemantic: {
-  label: "语义装配（设计）"
+  label: "语义装配"
 }
 ToolkitAnalysis: {
   label: "纯符号表与调用图"
@@ -1295,6 +1307,7 @@ ToolkitAnalysis: {
 ToolkitHost.Logic -> ToolkitFiles: "Host 装配并单一消费文件变化；工程业务 IO 归实体"
 ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServices 读取状态"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
+ToolkitHost.Logic -> ToolkitSemantic: "将显式 SDK 输入交给同一工作区"
 ToolkitEntities -> ToolkitSemantic: "快照语义装配"
 ToolkitHost.Logic -> ToolkitView_service: "Host 主动驱动视图；WorkspaceServices 装配"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
@@ -1302,21 +1315,24 @@ ToolkitHost.Logic -> ToolkitConversion.Canvas: "WorkspaceServices.ts 仅装配�
 ToolkitHost.Logic -> ToolkitConversion.Ts: "WorkspaceServices.ts 仅装配；缓存由视图驱动"
 ToolkitHost.Logic -> ToolkitConversion.Html: "WorkspaceServices.ts 仅装配 HTML 转换"
 ToolkitView_service -> ToolkitConversion.Ts: "视图唯一驱动转换与缓存释放"
-ToolkitView_service -> ToolkitConversion.Html
+ToolkitView_service -> ToolkitConversion.Html: "从具名 Canvas 实体提供 HTML 视图"
 ToolkitConversion.Canvas -> ToolkitEntities: "实体输入与资源依赖"
 ToolkitConversion.Ts -> ToolkitEntities: "转换读取原版零件及基准，具名视图保留源身份，反向结果由原版实体交付"
 ToolkitConversion.Html -> ToolkitEntities: "独立 Canvas 与视图实体"
 ToolkitConversion.Ts -> ToolkitConversion.Canvas: "内部 Canvas 双向转换"
 ToolkitConversion.Html -> ToolkitConversion.Canvas: "共享片段服务的工作区装配"
+ToolkitEntities -> ToolkitAnalysis: "从同次快照与脚本 AST 构造符号表及调用图"
 ToolkitSemantic -> ToolkitAnalysis: "符号表与调用图"
 ToolkitHost.Logic -> ToolkitDiagnostics: "WorkspaceServices.ts 装配诊断与受控业务入口"
 ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
 ToolkitDiagnostics -> ToolkitAnalysis
 ToolkitHost.Logic -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
+ToolkitEditing -> ToolkitSemantic: "验证候选零件的转换上下文"
 ToolkitEditing -> ToolkitView_service: "只读取具名视图；提交后的派生刷新由Host驱动"
-ToolkitEditing -> ToolkitConversion.Ts: "视图反向转换"
-ToolkitEditing -> ToolkitConversion.Html: "独立 Canvas 反向转换"
+ToolkitEditing -> ToolkitConversion.Ts: "核对当前视图并复用 fromTs 反向转换"
+ToolkitEditing -> ToolkitConversion.Html: "复核独立 Canvas 视图并反向转换编辑后的 HTML"
+ToolkitEditing -> ToolkitAnalysis: "核对原始与候选的符号和调用诊断"
 ToolkitEditing -> PureChange_plan: "统一变更计划与候选"
 PureChange_plan -> ToolkitEntities: "只引用格式实体和读取基准；不调用实体服务或建立 Tree"
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
