@@ -794,7 +794,7 @@ ToolkitHost.Logic.Refresh -> ToolkitHost.Logic.Composition: "读取同一工作�
 ToolkitHost.Logic.Refresh -> ToolkitEntities.Refresh: "交付精确变化路径，接收源重读及派生分类结果"
 ToolkitEntities.Refresh -> ToolkitEntities.State: "比较实际重读前后的逻辑实体事实"
 ToolkitEntities.Transaction -> ToolkitEntities.State: "提交收尾重读实际文件并更新快照或错误结果"
-ToolkitHost.Logic.Refresh -> ToolkitView_service.Refresh: "刷新端口复用实际视图及预览影响结果，执行保持 TODO"
+ToolkitHost.Logic.Refresh -> ToolkitView_service.Refresh: "把同次实体重读和展示依赖交给 Views，消费派生视图及预览影响"
 ToolkitHost.Logic -> ToolkitFiles: "Host 装配并单一消费文件变化；工程业务 IO 归实体"
 ToolkitHost.Logic -> ToolkitInvocations: "外部请求登记结果与取消；状态刷新只读取"
 `;case`read_flow`:return`direction: down
@@ -1069,7 +1069,7 @@ ToolkitHost.Logic -> ToolkitConversion.Ts: "WorkspaceServices.ts 仅装配；缓
 ToolkitConversion.Ts -> ToolkitScript.ConversionThird: "官方 TS 解析打印合同"
 ToolkitHost.Logic -> ToolkitConversion.Canvas: "WorkspaceServices.ts 仅装配共享转换"
 ToolkitConversion.Ts -> ToolkitConversion.Canvas: "内部 Canvas 双向转换"
-ToolkitHost.Logic -> ToolkitView_service: "Host 主动驱动视图；WorkspaceServices 装配"
+ToolkitHost.Logic -> ToolkitView_service: "Host 提交同次重读与展示依赖，消费 Views 返回的派生视图、删除路径和展示影响"
 ToolkitView_service -> ToolkitConversion.Ts: "视图唯一驱动转换与缓存释放"
 ToolkitScript.ConversionThird -> SpecificationsBescript
 ToolkitConversion.Ts -> SpecificationsBescript
@@ -1239,6 +1239,7 @@ ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果
 ToolkitConversion -> ToolkitEntities: "[...]"
 ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
 ToolkitPreview -> ToolkitEntities: "预览只读实体资源"
+ToolkitView_service -> ToolkitProject_model: "从本次逻辑快照识别独立 Canvas 及其来源"
 ToolkitView_service -> ToolkitConversion: "[...]"
 ToolkitScript -> ToolkitProject_model
 ToolkitFiles -> ToolkitProject_model: "文件边界使用统一相对路径校验与文件事实合同"
@@ -1309,7 +1310,7 @@ ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServic
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
 ToolkitHost.Logic -> ToolkitSemantic: "将显式 SDK 输入交给同一工作区"
 ToolkitEntities -> ToolkitSemantic: "快照语义装配"
-ToolkitHost.Logic -> ToolkitView_service: "Host 主动驱动视图；WorkspaceServices 装配"
+ToolkitHost.Logic -> ToolkitView_service: "Host 提交同次重读与展示依赖，消费 Views 返回的派生视图、删除路径和展示影响"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
 ToolkitHost.Logic -> ToolkitConversion.Canvas: "WorkspaceServices.ts 仅装配共享转换"
 ToolkitHost.Logic -> ToolkitConversion.Ts: "WorkspaceServices.ts 仅装配；缓存由视图驱动"

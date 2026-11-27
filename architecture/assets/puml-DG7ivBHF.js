@@ -1622,7 +1622,7 @@ rectangle "第三层：视图关联与交付" <<ToolkitView_service>> as Toolkit
   skinparam RectangleFontColor<<ToolkitView_service>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitView_service>> dashed
 
-  rectangle "==唯一派生刷新\\n\\nHost 提供完整实体基准、源更新删除、已登记派生产物的实际变化及各展示登记的实际依赖；Views 根据唯一源到视图关联计算影响并调用共享转换，按展示登记身份交付受影响和已删除结果。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，将同次 PNG 交回 Views 嵌入展示壳，再经实体 publishView 发布或纠偏；刷新合同须支持该往返。源及实际资源变化均重新交付，派生文件自身写入以同内容零写入收敛。memory 模式只失效关联，请求时交付视图。引用图片与 Canvas 变化均返回实际依赖影响供 Host 刷新展示；不创建第二监听、内容缓存或预览调度。当前分类、影响计算和交付保持 TODO。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
+  rectangle "==唯一派生刷新\\n\\nHost 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views 调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，再将同次 PNG 交回 Views 嵌入展示壳并经实体发布或纠偏。Views 维护成功发布的 Canvas 基准和产物指纹，源或资源变化重新交付，自身写入事件在内容一致时收敛。memory 按需交付视图，Host 使用展示独有的参数刷新。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
 }
 
 ToolkitHostLogicLifecycle .[#8D8D8D,thickness=2].> ToolkitHostLogicComposition : <color:#8D8D8D>建立与释放同一工作区服务
@@ -1631,7 +1631,7 @@ ToolkitHostLogicRefresh .[#8D8D8D,thickness=2].> ToolkitHostLogicComposition : <
 ToolkitHostLogicRefresh .[#8D8D8D,thickness=2].> ToolkitEntitiesRefresh : <color:#8D8D8D>交付精确变化路径，接收源重读及派生分类结果
 ToolkitEntitiesRefresh .[#8D8D8D,thickness=2].> ToolkitEntitiesState : <color:#8D8D8D>比较实际重读前后的逻辑实体事实
 ToolkitEntitiesTransaction .[#8D8D8D,thickness=2].> ToolkitEntitiesState : <color:#8D8D8D>提交收尾重读实际文件并更新快照或错误结果
-ToolkitHostLogicRefresh .[#8D8D8D,thickness=2].> ToolkitView_serviceRefresh : <color:#8D8D8D>刷新端口复用实际视图及预览影响结果，执行保持 TODO
+ToolkitHostLogicRefresh .[#8D8D8D,thickness=2].> ToolkitView_serviceRefresh : <color:#8D8D8D>把同次实体重读和展示依赖交给 Views，消费派生视图及预览影响
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>Host 装配并单一消费文件变化；工程业务 IO 归实体
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitInvocations : <color:#8D8D8D>外部请求登记结果与取消；状态刷新只读取
 @enduml
@@ -1852,7 +1852,7 @@ rectangle "纯符号表与调用图" <<ToolkitAnalysis>> as ToolkitAnalysis {
 
   rectangle "==纯分析计算\\n\\n消费实体快照、第一层 LocalAst 及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的 SDK 文档准备，不读取文件、不持有状态" <<ToolkitAnalysisLogic>> as ToolkitAnalysisLogic
 }
-rectangle "==唯一派生刷新\\n\\nHost 提供完整实体基准、源更新删除、已登记派生产物的实际变化及各展示登记的实际依赖；Views 根据唯一源到视图关联计算影响并调用共享转换，按展示登记身份交付受影响和已删除结果。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，将同次 PNG 交回 Views 嵌入展示壳，再经实体 publishView 发布或纠偏；刷新合同须支持该往返。源及实际资源变化均重新交付，派生文件自身写入以同内容零写入收敛。memory 模式只失效关联，请求时交付视图。引用图片与 Canvas 变化均返回实际依赖影响供 Host 刷新展示；不创建第二监听、内容缓存或预览调度。当前分类、影响计算和交付保持 TODO。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
+rectangle "==唯一派生刷新\\n\\nHost 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views 调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，再将同次 PNG 交回 Views 嵌入展示壳并经实体发布或纠偏。Views 维护成功发布的 Canvas 基准和产物指纹，源或资源变化重新交付，自身写入事件在内容一致时收敛。memory 按需交付视图，Host 使用展示独有的参数刷新。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
 
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>核对当前视图并复用 fromTs 反向转换
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>复核独立 Canvas 视图并反向转换编辑后的 HTML
@@ -2158,7 +2158,7 @@ ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>W
 ToolkitConversionTs .[#8D8D8D,thickness=2].> ToolkitScriptConversionThird : <color:#8D8D8D>官方 TS 解析打印合同
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D8D>WorkspaceServices.ts 仅装配共享转换
 ToolkitConversionTs .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D8D>内部 Canvas 双向转换
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>Host 主动驱动视图；WorkspaceServices 装配
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>Host 提交同次重读与展示依赖，消费 Views 返回的派生视图、删除路径和展示影响
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>视图唯一驱动转换与缓存释放
 ToolkitScriptConversionThird .[#8D8D8D,thickness=2].> SpecificationsBescript
 ToolkitConversionTs .[#8D8D8D,thickness=2].> SpecificationsBescript
@@ -2446,6 +2446,7 @@ ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>�
 ToolkitConversion .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>[...]
 ToolkitDiagnostics .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>诊断主动读取实体快照
 ToolkitPreview .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>预览只读实体资源
+ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitProject_model : <color:#8D8D8D>从本次逻辑快照识别独立 Canvas 及其来源
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversion : <color:#8D8D8D>[...]
 ToolkitScript .[#8D8D8D,thickness=2].> ToolkitProject_model
 ToolkitFiles .[#8D8D8D,thickness=2].> ToolkitProject_model : <color:#8D8D8D>文件边界使用统一相对路径校验与文件事实合同
@@ -2576,7 +2577,7 @@ ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>Host 
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitFiles : <color:#8D8D8D>实体层唯一业务 IO；读取与提交分别授权到文件
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>将显式 SDK 输入交给同一工作区
 ToolkitEntities .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>快照语义装配
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>Host 主动驱动视图；WorkspaceServices 装配
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>Host 提交同次重读与展示依赖，消费 Views 返回的派生视图、删除路径和展示影响
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>视图主动读取实体；派生结果经实体入口交付
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionCanvas : <color:#8D8D8D>WorkspaceServices.ts 仅装配共享转换
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>WorkspaceServices.ts 仅装配；缓存由视图驱动
