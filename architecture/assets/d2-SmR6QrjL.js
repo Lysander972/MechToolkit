@@ -503,8 +503,12 @@ PureChange_plan: {
 ToolkitScriptContextDevice_context: {
   label: "全局变量、零件元数据与零件上下文"
 }
-PureCanvasLogic: {
-  label: "四向格式转换"
+PureCanvas: {
+  label: "Canvas 四向转换"
+
+  Logic: {
+    label: "四向格式转换"
+  }
 }
 ToolkitAnalysis: {
   label: "纯符号表与调用图"
@@ -517,10 +521,12 @@ ToolkitProject_modelLogic: {
 }
 
 PureChange_plan -> ToolkitProject_modelLogic: "复用实体快照与统一操作合同"
+PureChange_plan -> ToolkitScriptAstLocal_ast: "按语义修改变量、脚本及 Canvas 调用"
 ToolkitScriptAstLocal_ast -> ToolkitProject_modelLogic
 PureChange_plan -> ToolkitScriptContextDevice_context: "复用有序脚本清单的格式读取"
 ToolkitScriptContextDevice_context -> ToolkitProject_modelLogic
 ToolkitScriptContextDevice_context -> ToolkitScriptAstLocal_ast
+PureChange_plan -> PureCanvas.Logic: "复用 Canvas 二进制与内联转换"
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
 ToolkitAnalysis -> ToolkitProject_modelLogic
 ToolkitAnalysis -> ToolkitScriptAstLocal_ast
@@ -799,11 +805,14 @@ ToolkitHost.Logic -> ToolkitFiles: "Host 装配并单一消费文件变化；工
 ToolkitHost.Logic -> ToolkitInvocations: "外部请求登记结果与取消；状态刷新只读取"
 `;case`read_flow`:return`direction: down
 
+ToolkitLanguage: {
+  label: "语言查询业务"
+}
 ToolkitView_service: {
   label: "第三层：视图关联与交付"
 }
-ToolkitLanguage: {
-  label: "语言查询业务"
+ToolkitDiagnostics: {
+  label: "诊断业务"
 }
 ToolkitConversion: {
   label: "仅缓存状态的转换服务"
@@ -817,9 +826,6 @@ ToolkitConversion: {
   Canvas: {
     label: "Canvas 与 HTML 片段双向转换"
   }
-}
-ToolkitDiagnostics: {
-  label: "诊断业务"
 }
 ToolkitLint: {
   label: "脚本静态检查纯计算"
@@ -855,9 +861,13 @@ ToolkitView_service -> ToolkitConversion.Ts: "视图唯一驱动转换与缓存�
 ToolkitView_service -> ToolkitConversion.Html: "从具名 Canvas 实体提供 HTML 视图"
 ToolkitLint -> ToolkitAnalysis.Logic: "分析结果"
 ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
+ToolkitDiagnostics -> ToolkitSemantic: "读取已装配的零件上下文"
 ToolkitDiagnostics -> ToolkitAnalysis.Logic
 ToolkitDiagnostics -> ToolkitLint: "调用纯检查，诊断状态归 Diagnostics"
 ToolkitLanguage -> ToolkitEntities: "共享实体服务与完整读取基准"
+ToolkitLanguage -> ToolkitAnalysis.Logic: "读取同次分析的绑定与调用关系"
+ToolkitLanguage -> ToolkitView_service: "读取 TS 派生坐标"
+ToolkitLanguage -> ToolkitLint: "保留纯检查诊断及来源"
 ToolkitLanguage -> ToolkitDiagnostics: "共享诊断服务和唯一结果类型"
 `;case`write_flow`:return`direction: down
 
@@ -1204,6 +1214,7 @@ ToolkitLint -> ToolkitScript: "[...]"
 ToolkitLint -> ToolkitAnalysis: "分析结果"
 ToolkitLint_tests -> ToolkitLint: "验证方法规则和完整图规则"
 ToolkitLint_test_support -> ToolkitLint: "构造纯检查输入"
+ToolkitLanguage -> ToolkitLint: "保留纯检查诊断及来源"
 ToolkitDiagnostics -> ToolkitLint: "调用纯检查，诊断状态归 Diagnostics"
 ToolkitLint_tests -> ToolkitLint_test_support: "真实结构化测试输入"
 ToolkitLint_tests -> ToolkitScript: "消费共享 AST 类型"
@@ -1211,13 +1222,18 @@ ToolkitLint_test_support -> ToolkitProject_model: "真实逻辑实体"
 ToolkitLint_test_support -> ToolkitScript: "[...]"
 ToolkitLint_test_support -> ToolkitAnalysis: "同次符号和调用分析"
 ToolkitLanguage -> ToolkitEntities: "共享实体服务与完整读取基准"
+ToolkitLanguage -> ToolkitView_service: "读取 TS 派生坐标"
+ToolkitLanguage -> ToolkitProject_model: "定位工程文档的来源实体"
+ToolkitLanguage -> ToolkitAnalysis: "读取同次分析的绑定与调用关系"
 ToolkitLanguage -> ToolkitDiagnostics: "共享诊断服务和唯一结果类型"
 ToolkitLanguage_tests -> ToolkitLanguage: "真实装配与四类请求执行"
 ToolkitHost -> ToolkitLanguage: "[...]"
 ToolkitLanguage_tests -> ToolkitHost: "独占测试工程生命周期"
 ToolkitLanguage_tests -> ToolkitEntities: "建立真实实体 Layer"
+ToolkitLanguage_tests -> ToolkitView_service: "装配真实视图 Layer"
 ToolkitLanguage_tests -> ToolkitProject_model: "读取实际文件修订"
 ToolkitLanguage_tests -> ToolkitFiles: "建立真实文件边界"
+ToolkitLanguage_tests -> ToolkitConversion: "[...]"
 ToolkitLanguage_tests -> ToolkitDiagnostics: "注入真实诊断 Layer"
 ToolkitHost -> ToolkitInvocations: "[...]"
 ToolkitHost -> ToolkitEntities: "[...]"
@@ -1228,7 +1244,7 @@ ToolkitHost -> ToolkitFiles: "[...]"
 ToolkitHost -> ToolkitSemantic: "[...]"
 ToolkitHost -> ToolkitConversion: "[...]"
 ToolkitHost -> ToolkitAnalysis: "运行实际符号与调用分析验证零件语义装配"
-ToolkitHost -> ToolkitDiagnostics: "WorkspaceServices.ts 装配诊断与受控业务入口"
+ToolkitHost -> ToolkitDiagnostics: "[...]"
 ToolkitHost -> ToolkitPreview: "[...]"
 ToolkitHost -> ToolkitMcp: "实际调用 patch 匹配空壳验证明确失败与顺序输入保真"
 ToolkitMcp -> ToolkitHost
@@ -1248,11 +1264,13 @@ ToolkitFiles -> ToolkitProject_model: "文件边界使用统一相对路径校�
 ToolkitSemantic -> ToolkitProject_model: "工程逻辑快照合同"
 ToolkitConversion -> ToolkitProject_model: "[...]"
 ToolkitAnalysis -> ToolkitProject_model
+ToolkitDiagnostics -> ToolkitProject_model: "关联诊断所属零件"
 ToolkitScript -> ToolkitConversion
 ToolkitSemantic -> ToolkitScript: "[...]"
 ToolkitConversion -> ToolkitScript: "[...]"
 ToolkitAnalysis -> ToolkitScript
 ToolkitSemantic -> ToolkitAnalysis: "符号表与调用图"
+ToolkitDiagnostics -> ToolkitSemantic: "读取已装配的零件上下文"
 ToolkitDiagnostics -> ToolkitAnalysis
 `;case`workspace_services`:return`direction: down
 
@@ -1328,6 +1346,7 @@ ToolkitEntities -> ToolkitAnalysis: "从同次快照与脚本 AST 构造符号�
 ToolkitSemantic -> ToolkitAnalysis: "符号表与调用图"
 ToolkitHost.Logic -> ToolkitDiagnostics: "WorkspaceServices.ts 装配诊断与受控业务入口"
 ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
+ToolkitDiagnostics -> ToolkitSemantic: "读取已装配的零件上下文"
 ToolkitDiagnostics -> ToolkitAnalysis
 ToolkitHost.Logic -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
@@ -1336,6 +1355,7 @@ ToolkitEditing -> ToolkitView_service: "只读取具名视图；提交后的派�
 ToolkitEditing -> ToolkitConversion.Ts: "核对当前视图并复用 fromTs 反向转换"
 ToolkitEditing -> ToolkitConversion.Html: "复核独立 Canvas 视图并反向转换编辑后的 HTML"
 ToolkitEditing -> ToolkitAnalysis: "核对原始与候选的符号和调用诊断"
+ToolkitHost.Logic -> PureChange_plan: "构建具备实际读取基准的零件大纲意图"
 ToolkitEditing -> PureChange_plan: "统一变更计划与候选"
 PureChange_plan -> ToolkitEntities: "只引用格式实体和读取基准；不调用实体服务或建立 Tree"
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
@@ -1355,7 +1375,7 @@ FrontendPlugin: {
   label: "VSCode 宿主与 Effect 组合根"
 }
 FrontendLanguage: {
-  label: "标准语言服务端口（设计）"
+  label: "标准语言服务接入"
 }
 FrontendUi: {
   label: "单页侧栏、配置区与展开日志"
@@ -1367,8 +1387,8 @@ FrontendHost_client: {
 FrontendUi -> FrontendHost_client
 FrontendPlugin -> FrontendHost_client
 FrontendTests -> FrontendHost_client
-FrontendPlugin -> FrontendLanguage: "标准 LSP 客户端合同"
-FrontendTests -> FrontendLanguage: "真实 Host 验证标准客户端连接骨架"
+FrontendPlugin -> FrontendLanguage: "启动标准客户端，关闭时先释放消息连接"
+FrontendTests -> FrontendLanguage: "通过标准协议验证真实 Host 导航及文档关闭"
 FrontendPlugin -> FrontendUi
 FrontendTests -> FrontendUi
 FrontendTests -> FrontendPlugin
@@ -1380,6 +1400,8 @@ PureChange_plan: {
 PureCanvas: {
   label: "Canvas 四向转换"
 }
+
+PureChange_plan -> PureCanvas: "复用 Canvas 二进制与内联转换"
 `;case`canvas`:return`direction: down
 
 CanvasRenderer_tests: {
