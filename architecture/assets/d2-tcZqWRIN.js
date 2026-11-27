@@ -151,9 +151,6 @@ ToolkitAssets -> ToolkitAsset_candidates: "核对一致后释放候选"
 Frontend: {
   label: "单一前端扩展"
 }
-Pi_agent: {
-  label: "Pi 官方运行时"
-}
 Asset_settings: {
   label: "运行时配置与凭据来源"
 }
@@ -168,7 +165,6 @@ Asset_storage: {
 }
 
 Frontend -> Toolkit: "[...]"
-Pi_agent -> Toolkit: "官方扩展加载、会话事件、MCP 连接与结果交付"
 Toolkit -> Frontend: "通过原生配置适配验证当前值、边界与读取失败"
 Toolkit -> Runninghub: "原生远端执行与只读模型事实查询"
 Asset_settings -> Toolkit: "入口选择配置与凭据的唯一来源"
@@ -438,7 +434,7 @@ Toolkit -> Documentation.Manual: "同树版本的 MechToolkit Skill"
 `;case`pi_integration`:return`direction: down
 
 ToolkitPi_plugin: {
-  label: "Pi 官方扩展适配"
+  label: "Pi 官方扩展适配（搁置）"
 
   Logic: {
     label: "扩展生命周期与接入"
@@ -1109,7 +1105,7 @@ Canvas -> Pure: "由真实转换构造合法文档，以二进制前后比较验
 `;case`runtime`:return`direction: down
 
 ToolkitPi_plugin: {
-  label: "Pi 官方扩展适配"
+  label: "Pi 官方扩展适配（搁置）"
 }
 ToolkitLint_tests: {
   label: "脚本静态检查合同测试"

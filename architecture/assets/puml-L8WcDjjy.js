@@ -326,11 +326,6 @@ skinparam rectangle<<Frontend>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<Pi_agent>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<Asset_settings>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -352,14 +347,12 @@ skinparam rectangle<<Asset_storage>>{
   BorderColor #2563eb
 }
 rectangle "==单一前端扩展\\n\\n提供 VS Code 配置、侧栏与 Host 接入；领域状态保留在 Toolkit。" <<Frontend>> as Frontend
-rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.0.0，官方提交 a13d35a742c6ef8462812a28fbe1d8c8b7431c32。拥有会话、扩展事件、MCP 客户端、工具取消与文本和图片交付；Toolkit 不建立第二 Agent 会话。" <<Pi_agent>> as Pi_agent
-rectangle "==运行时配置与凭据来源\\n\\nVS Code 原生 WorkspaceConfiguration 或 Pi 显式 flags、指定配置文件提供参数与可选明文凭据，不额外加密。入口只选择自己的一个来源，公开参数与凭据分开交付，凭据不进入调用记录或日志；不使用环境变量。" <<Asset_settings>> as Asset_settings
+rectangle "==运行时配置与凭据来源\\n\\nVS Code 原生 WorkspaceConfiguration 提供参数与可选明文凭据。公开参数与凭据分别交付，凭据不进入调用记录或日志。配置由原生宿主管理。" <<Asset_settings>> as Asset_settings
 rectangle "==Toolkit TypeScript 产品\\n\\n拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。" <<Toolkit>> as Toolkit
 rectangle "==RunningHub 远端 ComfyUI 执行\\n\\n外部推理与计费边界。仅使用 /proxy 或 /proxy-plus 原生 ComfyUI：upload/image 上传、prompt 提交、history 查询、view 下载；不使用代理 WS。模型库 resource/list 仅用于已允许的只读清单查询，标准模型与 LLM API 生成通道不进入架构。" <<Runninghub>> as Runninghub
 rectangle "==运行时用户候选暂存区\\n\\n玩家机器的工程外暂存资源，区别于开发仓库和 test/data/projects。每个 Host Scope 独占；暂存绝对路径仅在存储文件系统边界使用，对内部交付产物标识及字节流。成功入库、丢弃、失败和 Scope 关闭释放所属资源。" <<Asset_storage>> as Asset_storage
 
 Frontend .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>[...]
-Pi_agent .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>官方扩展加载、会话事件、MCP 连接与结果交付
 Toolkit .[#8D8D8D,thickness=2].> Frontend : <color:#8D8D8D>通过原生配置适配验证当前值、边界与读取失败
 Toolkit .[#8D8D8D,thickness=2].> Runninghub : <color:#8D8D8D>原生远端执行与只读模型事实查询
 Asset_settings .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>入口选择配置与凭据的唯一来源
@@ -456,7 +449,7 @@ rectangle "配置来源抽象与实现" <<ToolkitConfig>> as ToolkitConfig {
   skinparam RectangleFontColor<<ToolkitConfig>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitConfig>> dashed
 
-  rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口；PiConfigSource 在本模块解释官方显式输入，VS Code 的具体 WorkspaceConfiguration 适配由 frontend.plugin 承载。两种入口各自注入唯一来源，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
+  rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
 }
 
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic
@@ -714,7 +707,7 @@ RendererState .[#8D8D8D,thickness=2].> RendererRaster : <color:#8D8D8D>会话拥
 RendererEntry .[#8D8D8D,thickness=2].> RendererState : <color:#8D8D8D>独占会话与资源结算
 @enduml
 `;case`pi_session_start`:return`@startuml
-title "06c · Pi 会话启动与读取交付"
+title "06c · Pi 会话启动与读取交付（搁置参考）"
 left to right direction
 
 hide stereotype
@@ -765,7 +758,7 @@ skinparam rectangle<<ToolkitPreview>>{
 }
 rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.0.0，官方提交 a13d35a742c6ef8462812a28fbe1d8c8b7431c32。拥有会话、扩展事件、MCP 客户端、工具取消与文本和图片交付；Toolkit 不建立第二 Agent 会话。" <<Pi_agent>> as Pi_agent
 rectangle "==扩展生命周期与接入\\n\\n扩展工厂只注册 flags 和事件；session_start 从 ctx.cwd 建立专属 memory Host 和 HTTP 服务，再向 Pi 登记 MCP endpoint；连接由 Pi 管理。session_shutdown 先注销 MCP 登记，再关闭 HTTP，最后关闭 Host。new/resume/fork/reload 使用同一开始结束合同，不从会话历史重建工程状态。" <<ToolkitPi_pluginLogic>> as ToolkitPi_pluginLogic
-rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口；PiConfigSource 在本模块解释官方显式输入，VS Code 的具体 WorkspaceConfiguration 适配由 frontend.plugin 承载。两种入口各自注入唯一来源，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
+rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由 Host 主动分派，工程状态经实体层读取。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
@@ -783,7 +776,7 @@ ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>视图
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> Pi_agent : <color:#8D8D8D>文本、PNG、结构化结果或实际错误
 @enduml
 `;case`pi_session_shutdown`:return`@startuml
-title "06d · Pi 关闭、替换与 reload"
+title "06d · Pi 关闭、替换与 reload（搁置参考）"
 left to right direction
 
 hide stereotype
@@ -828,7 +821,7 @@ ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>
 ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>关闭 Scope，取消调用并释放候选
 @enduml
 `;case`pi_context`:return`@startuml
-title "06 · Pi 系统上下文"
+title "06 · Pi 系统上下文（搁置参考）"
 top to bottom direction
 
 hide stereotype
@@ -871,7 +864,7 @@ Pi_agent .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>官方扩展加载、
 Toolkit .[#8D8D8D,thickness=2].> DocumentationManual : <color:#8D8D8D>同树版本的 MechToolkit Skill
 @enduml
 `;case`pi_integration`:return`@startuml
-title "06a · Pi 容器与生命周期"
+title "06a · Pi 容器与生命周期（搁置参考）"
 top to bottom direction
 
 hide stereotype
@@ -920,7 +913,7 @@ skinparam rectangle<<ToolkitInvocations>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "Pi 官方扩展适配" <<ToolkitPi_plugin>> as ToolkitPi_plugin {
+rectangle "Pi 官方扩展适配（搁置）" <<ToolkitPi_plugin>> as ToolkitPi_plugin {
   skinparam RectangleBorderColor<<ToolkitPi_plugin>> #3b82f6
   skinparam RectangleFontColor<<ToolkitPi_plugin>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitPi_plugin>> dashed
@@ -960,7 +953,7 @@ ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitInvocations : <color:#8D8D8D>�
 ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>启动回环 HTTP，交由 Pi 官方 MCP 客户端消费
 @enduml
 `;case`pi_components`:return`@startuml
-title "06b · Pi 扩展组件与代码端口"
+title "06b · Pi 扩展组件与代码端口（搁置参考）"
 top to bottom direction
 
 hide stereotype
@@ -2369,7 +2362,7 @@ skinparam rectangle<<ToolkitProject_model>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Pi 官方扩展适配\\n\\nPi 进程内加载扩展；会话开始创建 memory Host 与回环 HTTP MCP，使用官方 registerMcpServer 消费唯一 MCP 工具合同。会话结束注销连接并释放 Host；文本、HTML/XML、PNG 和错误由官方 MCP 客户端交付。" <<ToolkitPi_plugin>> as ToolkitPi_plugin
+rectangle "==Pi 官方扩展适配（搁置）\\n\\n只保留 Pi 进程内扩展、memory Host、回环 HTTP MCP 及结果交付的架构参考。Pi 集成搁置，排除在主要任务、发布和验收范围之外。" <<ToolkitPi_plugin>> as ToolkitPi_plugin
 rectangle "==脚本静态检查合同测试\\n\\n以真实解析、完整零件 Context 和调用分析验证规则结果、来源定位、多绑定作用域、直接及潜在递归，以独立预期与属性输入验证错误发现能力。" <<ToolkitLint_tests>> as ToolkitLint_tests
 rectangle "==语言查询合同测试\\n\\n真实实体与诊断 Layer 装配，验证缺少 SDK 时的请求保真及源工程零写入。" <<ToolkitLanguage_tests>> as ToolkitLanguage_tests
 rectangle "==纯检查结构化测试输入\\n\\n复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。" <<ToolkitLint_test_support>> as ToolkitLint_test_support
@@ -2681,9 +2674,9 @@ skinparam rectangle<<FrontendHost_client>>{
 rectangle "==扩展清单与构建入口\\n\\n声明 VS Code ESM 扩展入口、原生配置默认值与 Webview UI；正式 VSIX 在顶层构建区装配包内入口、共享运行依赖、WASM、固定字体、语言资源及同树版本的 Skill，运行时只按扩展位置读取，不依赖开发仓库；不承载领域业务。" <<FrontendPackaging>> as FrontendPackaging
 rectangle "==前端行为与生命周期测试\\n\\n验证前端交互、配置与宿主释放；不建立生产配置副本。" <<FrontendTests>> as FrontendTests
 rectangle "==VSCode 宿主与 Effect 组合根\\n\\n绑定原生配置、webview 与同一 Host 生命周期；组件经具名入口获取和关闭，调用方以 try/finally 持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。" <<FrontendPlugin>> as FrontendPlugin
-rectangle "==标准语言服务接入\\n\\nVS Code 通过标准 LSP 进程内连接接入同一 Host；connect 接收同一 Host 与标准客户端选项，接入层拥有标准消息连接和客户端生命周期，不接受外部进程启动或业务回调。Host 拥有查询，接入层不持有工程状态。" <<FrontendLanguage>> as FrontendLanguage
+rectangle "==标准语言服务接入\\n\\nVS Code 通过进程内标准 LSP 使用同一 Host。Toolkit 在编辑器提供的语法呈现和只读语言查询均由 LSP 交付。Host 提供语义及范围，接入层拥有消息连接和客户端生命周期。" <<FrontendLanguage>> as FrontendLanguage
 rectangle "==单页侧栏、配置区与展开日志\\n\\n显示侧栏与配置交互，消费宿主合同；不直接使用 VS Code 或文件 IO。" <<FrontendUi>> as FrontendUi
-rectangle "==只读合同与配置计划\\n\\n提供前端通信合同与同一目标的配置、端点和 Skill 范围计划；官方 CLI 拥有其配置写入，文件目标使用结构化编辑与原子写。新增 CLI 接入在写入前明确失败；不读取游戏工程实体或管理领域状态。" <<FrontendHost_client>> as FrontendHost_client
+rectangle "==只读合同与配置计划\\n\\n提供前端通信合同。简易一键配置只支持 Claude Code、Codex 和 Cursor，仅管理各目标的 HTTP MCP 配置和 Skill。Claude Code 和 Codex 借助官方 CLI，Cursor 由结构化文件编辑和原子写交付。" <<FrontendHost_client>> as FrontendHost_client
 
 FrontendUi .[#8D8D8D,thickness=2].> FrontendHost_client
 FrontendPlugin .[#8D8D8D,thickness=2].> FrontendHost_client
