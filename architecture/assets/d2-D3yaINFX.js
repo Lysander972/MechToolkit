@@ -334,7 +334,7 @@ RendererSchema: {
   label: "结构化节点 Schema"
 }
 RendererRaster: {
-  label: "CPU 光栅化与 PNG 编码（设计）"
+  label: "CPU 光栅化与 PNG 编码"
 }
 RendererContracts: {
   label: "CanvasDocument 与渲染合同"
@@ -945,6 +945,7 @@ ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServic
 ToolkitPreview -> ToolkitEntities: "预览只读实体资源"
 ToolkitPreview -> Renderer: "复用唯一渲染引擎"
 FrontendPlugin -> ToolkitHost.Logic
+FrontendPlugin -> ToolkitPreview: "组合扩展固定字体与 CPU 后端"
 `;case`bescript_first_layer`:return`direction: down
 
 ToolkitScriptConversion: {
@@ -1090,6 +1091,7 @@ Pure: {
 
 Frontend -> Toolkit: "[...]"
 Toolkit -> Frontend: "通过原生配置适配验证当前值、边界与读取失败"
+Frontend -> Pure: "生成扩展测试使用的原生 Canvas 文件"
 Toolkit -> Pure: "[...]"
 Pure -> Toolkit: "[...]"
 Toolkit -> Canvas: "[...]"
@@ -1417,15 +1419,15 @@ RendererSchema: {
   label: "结构化节点 Schema"
 }
 RendererRaster: {
-  label: "CPU 光栅化与 PNG 编码（设计）"
+  label: "CPU 光栅化与 PNG 编码"
 }
 RendererContracts: {
   label: "CanvasDocument 与渲染合同"
 }
 
 CanvasRenderer_tests -> CanvasRenderer_support: "复用官方 CPU 后端初始化边界"
-CanvasRenderer_tests -> RendererContracts: "核对失败前后的完整请求输入"
-CanvasRenderer_tests -> RendererEntry: "验证唯一入口明确失败"
+CanvasRenderer_tests -> RendererContracts: "核对渲染前后的完整请求输入"
+CanvasRenderer_tests -> RendererEntry: "验证文档经唯一入口交付 PNG"
 RendererSchema -> RendererContracts: "文档节点类型"
 RendererFields -> RendererContracts: "消费节点类型白名单"
 RendererValues -> RendererContracts: "产生具名文本段"

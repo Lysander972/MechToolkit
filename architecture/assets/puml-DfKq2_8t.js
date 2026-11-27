@@ -675,7 +675,7 @@ skinparam rectangle<<RendererContracts>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==唯一渲染入口\\n\\nCanvasRenderer 声明完整输入与 PNG 输出。后续实现由该入口主动驱动校验、布局、绘制与资源结算，同一请求独占会话；当前执行明确 TODO 失败。" <<RendererEntry>> as RendererEntry
+rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG 编码，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
 rectangle "==节点能力调度\\n\\n按节点类型固定顺序调用能力；不持有 DOM。" <<RendererNodes>> as RendererNodes
 rectangle "==节点绘制特性\\n\\n按节点类型与固定能力顺序编排矩形、文本、滚动内容和 Spine 网格绘制；图片、九宫格与渐变合成委托 images，共用同次布局和 CPU 会话。" <<RendererFeatures>> as RendererFeatures
 rectangle "==图片合成\\n\\n资源字节解码、九宫格、渐变与颜色乘法；使用 CPU 图形后端。" <<RendererImages>> as RendererImages
@@ -685,7 +685,7 @@ rectangle "==特性有效值\\n\\n唯一字段默认值与启用白名单，不�
 rectangle "==富文本解析\\n\\n只解析原版富文本方言；持久化字段、枚举、颜色与 GUID 使用 Canvas 领域合同，不复制转换层解析器。" <<RendererValues>> as RendererValues
 rectangle "==渲染会话与资源结算\\n\\nCpuRenderSession 登记资源、收束加载和释放、保留失败原因并输出诊断；显式时间保证确定性。" <<RendererState>> as RendererState
 rectangle "==结构化节点 Schema\\n\\n声明结构化 Canvas 节点的确定类型字段；HTML/XML 解析归纯转换，本节点不执行解析或绘制。" <<RendererSchema>> as RendererSchema
-rectangle "==CPU 光栅化与 PNG 编码（设计）\\n\\nCanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。" <<RendererRaster>> as RendererRaster
+rectangle "==CPU 光栅化与 PNG 编码\\n\\nCanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。" <<RendererRaster>> as RendererRaster
 rectangle "==CanvasDocument 与渲染合同\\n\\n持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，工程相对路径显式可选以支持未入库候选。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。" <<RendererContracts>> as RendererContracts
 
 RendererSchema .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>文档节点类型
@@ -1920,6 +1920,7 @@ ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>Host 
 ToolkitPreview .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>预览只读实体资源
 ToolkitPreview .[#8D8D8D,thickness=2].> Renderer : <color:#8D8D8D>复用唯一渲染引擎
 FrontendPlugin .[#8D8D8D,thickness=2].> ToolkitHostLogic
+FrontendPlugin .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>组合扩展固定字体与 CPU 后端
 @enduml
 `;case`bescript_first_layer`:return`@startuml
 title "第一层：BEScript 文本与局部 AST"
@@ -2205,6 +2206,7 @@ rectangle "==业务纯计算\\n\\n无状态纯函数。完整输入由调用者�
 
 Frontend .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>[...]
 Toolkit .[#8D8D8D,thickness=2].> Frontend : <color:#8D8D8D>通过原生配置适配验证当前值、边界与读取失败
+Frontend .[#8D8D8D,thickness=2].> Pure : <color:#8D8D8D>生成扩展测试使用的原生 Canvas 文件
 Toolkit .[#8D8D8D,thickness=2].> Pure : <color:#8D8D8D>[...]
 Pure .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>[...]
 Toolkit .[#8D8D8D,thickness=2].> Canvas : <color:#8D8D8D>[...]
@@ -2783,9 +2785,9 @@ skinparam rectangle<<RendererContracts>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Canvas 渲染测试\\n\\n在 Node 中验证软件 surface 的实际 PNG 像素、重复编码、Spine JSON 姿态及业务空壳拒绝与输入保真。目标经唯一渲染入口验证布局、节点能力、固定字体、资源指纹、错误诊断和请求资源释放；选型测试不代替产品行为证据。" <<CanvasRenderer_tests>> as CanvasRenderer_tests
+rectangle "==Canvas 渲染测试\\n\\n在 Node 中验证 PNG 像素、重复编码、Spine 姿态、缺失资源报告与文档保真。" <<CanvasRenderer_tests>> as CanvasRenderer_tests
 rectangle "==CPU 后端测试支持\\n\\n供两类渲染测试复用唯一官方 CanvasKit 初始化边界；每次返回独立后端，不保存跨测试状态或实现业务渲染。" <<CanvasRenderer_support>> as CanvasRenderer_support
-rectangle "==唯一渲染入口\\n\\nCanvasRenderer 声明完整输入与 PNG 输出。后续实现由该入口主动驱动校验、布局、绘制与资源结算，同一请求独占会话；当前执行明确 TODO 失败。" <<RendererEntry>> as RendererEntry
+rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG 编码，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
 rectangle "==节点能力调度\\n\\n按节点类型固定顺序调用能力；不持有 DOM。" <<RendererNodes>> as RendererNodes
 rectangle "==节点绘制特性\\n\\n按节点类型与固定能力顺序编排矩形、文本、滚动内容和 Spine 网格绘制；图片、九宫格与渐变合成委托 images，共用同次布局和 CPU 会话。" <<RendererFeatures>> as RendererFeatures
 rectangle "==图片合成\\n\\n资源字节解码、九宫格、渐变与颜色乘法；使用 CPU 图形后端。" <<RendererImages>> as RendererImages
@@ -2795,12 +2797,12 @@ rectangle "==特性有效值\\n\\n唯一字段默认值与启用白名单，不�
 rectangle "==富文本解析\\n\\n只解析原版富文本方言；持久化字段、枚举、颜色与 GUID 使用 Canvas 领域合同，不复制转换层解析器。" <<RendererValues>> as RendererValues
 rectangle "==渲染会话与资源结算\\n\\nCpuRenderSession 登记资源、收束加载和释放、保留失败原因并输出诊断；显式时间保证确定性。" <<RendererState>> as RendererState
 rectangle "==结构化节点 Schema\\n\\n声明结构化 Canvas 节点的确定类型字段；HTML/XML 解析归纯转换，本节点不执行解析或绘制。" <<RendererSchema>> as RendererSchema
-rectangle "==CPU 光栅化与 PNG 编码（设计）\\n\\nCanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。" <<RendererRaster>> as RendererRaster
+rectangle "==CPU 光栅化与 PNG 编码\\n\\nCanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。" <<RendererRaster>> as RendererRaster
 rectangle "==CanvasDocument 与渲染合同\\n\\n持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，工程相对路径显式可选以支持未入库候选。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。" <<RendererContracts>> as RendererContracts
 
 CanvasRenderer_tests .[#8D8D8D,thickness=2].> CanvasRenderer_support : <color:#8D8D8D>复用官方 CPU 后端初始化边界
-CanvasRenderer_tests .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>核对失败前后的完整请求输入
-CanvasRenderer_tests .[#8D8D8D,thickness=2].> RendererEntry : <color:#8D8D8D>验证唯一入口明确失败
+CanvasRenderer_tests .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>核对渲染前后的完整请求输入
+CanvasRenderer_tests .[#8D8D8D,thickness=2].> RendererEntry : <color:#8D8D8D>验证文档经唯一入口交付 PNG
 RendererSchema .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>文档节点类型
 RendererFields .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>消费节点类型白名单
 RendererValues .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>产生具名文本段
