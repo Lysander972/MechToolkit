@@ -1,1 +1,0 @@
-import{t as e}from"./main-Pi8JfXXa.js";var t={toolkit:async()=>await e(()=>import(`./drawio-BiKuvWCF.js`),[])};async function n(e){let n=t[e];if(!n){let n=Object.keys(t);throw console.error(`Unknown projectId: `+e+` (available: `+n+`)`),Error(`Project does not enable drawio export: `+e)}return await n()}export{n as loadDrawioSources};

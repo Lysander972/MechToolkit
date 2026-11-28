@@ -87,11 +87,6 @@ skinparam rectangle<<ToolkitAssets>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitAsset_candidates>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<ToolkitEditing>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -103,6 +98,11 @@ skinparam rectangle<<ToolkitAsset_generation>>{
   BorderColor #2563eb
 }
 skinparam rectangle<<ToolkitAsset_processing>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolkitAsset_candidates>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -137,10 +137,10 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
   rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 }
 rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
-rectangle "==工程外字节暂存\\n\\n工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
 rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==生成能力与远端执行\\n\\n能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生 graph。Toolkit 侧复用 Node.js、Effect 和 CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地 ComfyUI。" <<ToolkitAsset_generation>> as ToolkitAsset_generation
 rectangle "==贴图合成、产物校验与切片预览\\n\\n按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有 CanvasDocument 并复用 CPU renderer。" <<ToolkitAsset_processing>> as ToolkitAsset_processing
+rectangle "==工程外字节暂存\\n\\n工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "配置来源抽象与实现" <<ToolkitConfig>> as ToolkitConfig {
   skinparam RectangleBorderColor<<ToolkitConfig>> #3b82f6
@@ -152,10 +152,15 @@ rectangle "配置来源抽象与实现" <<ToolkitConfig>> as ToolkitConfig {
 rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
 
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>固定候选并交付工程提交回执
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>持有资产任务并接入工程提交
+ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitConfigLogic : <color:#8D8D8D>复用资产能力定义
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>接收组合根注入的生成提供者
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>复用生成和评阅的输入与结果合同
 ToolkitAsset_generation .[#8D8D8D,thickness=2].> ToolkitConfigLogic : <color:#8D8D8D>注入的公开配置与独立凭据端口
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>装配本地校验和预览
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>复用候选测量及预览合同
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>持有并释放工作区暂存
+ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>暂存并释放工作区候选
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEditing : <color:#8D8D8D>WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>Host 主动重读实体；WorkspaceServices 读取状态
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>编辑候选经唯一实体入口提交
@@ -274,7 +279,7 @@ rectangle "生成能力与远端执行" <<ToolkitAsset_generation>> as ToolkitAs
   rectangle "==生成与评阅调用入口\\n\\n以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。" <<ToolkitAsset_generationEntry>> as ToolkitAsset_generationEntry
   rectangle "==生产工作流绑定\\n\\n按显式提供者和 workflowId 选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub 用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud 核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。" <<ToolkitAsset_generationWorkflows>> as ToolkitAsset_generationWorkflows
   rectangle "==Comfy 提供者执行边界\\n\\n按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect 和 Zod 执行该提供者的 HTTP 协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。" <<ToolkitAsset_generationTransport>> as ToolkitAsset_generationTransport
-  rectangle "==能力输入与候选分组\\n\\n定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
+  rectangle "==能力输入与候选分组\\n\\n生成能力限普通图片、九宫格和 Spine。普通图片覆盖背景、插图和静态图标。九宫格模板确定切片与主体，远端纹理由本地合成。Spine 候选包含骨架、图集及纹理。UI 组件按风格及角色复用，缺项才生成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
 }
 rectangle "==暂存标识与独立字节流\\n\\n单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope 结束时回收所属暂存。绝对路径限文件 IO。" <<ToolkitAsset_candidatesStorage>> as ToolkitAsset_candidatesStorage
 rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
@@ -309,7 +314,7 @@ rectangle "贴图合成、产物校验与切片预览" <<ToolkitAsset_processing
   skinparam RectangleFontColor<<ToolkitAsset_processing>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitAsset_processing>> dashed
 
-  rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
+  rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。普通图片校验实际格式、尺寸和 alpha，Spine 按整组资源校验关联和动作。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
   rectangle "==Canvas 九宫格预览\\n\\n输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG 及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer 交付多尺寸 PNG。" <<ToolkitAsset_processingSlice>> as ToolkitAsset_processingSlice
 }
 rectangle "==变更计划纯计算\\n\\n视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。" <<PureChange_plan>> as PureChange_plan
@@ -411,8 +416,8 @@ rectangle "==暂存标识与独立字节流\\n\\n单次消费原始字节流，�
 rectangle "==生成与评阅调用入口\\n\\n以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。" <<ToolkitAsset_generationEntry>> as ToolkitAsset_generationEntry
 rectangle "==生产工作流绑定\\n\\n按显式提供者和 workflowId 选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub 用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud 核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。" <<ToolkitAsset_generationWorkflows>> as ToolkitAsset_generationWorkflows
 rectangle "==Comfy 提供者执行边界\\n\\n按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect 和 Zod 执行该提供者的 HTTP 协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。" <<ToolkitAsset_generationTransport>> as ToolkitAsset_generationTransport
-rectangle "==能力输入与候选分组\\n\\n定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
-rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
+rectangle "==能力输入与候选分组\\n\\n生成能力限普通图片、九宫格和 Spine。普通图片覆盖背景、插图和静态图标。九宫格模板确定切片与主体，远端纹理由本地合成。Spine 候选包含骨架、图集及纹理。UI 组件按风格及角色复用，缺项才生成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
+rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。普通图片校验实际格式、尺寸和 alpha，Spine 按整组资源校验关联和动作。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
 rectangle "==任务与候选合同\\n\\ntaskId 查询一次生成执行。candidateId 选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品 PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。" <<ToolkitAssetsContracts>> as ToolkitAssetsContracts
 
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>具名请求、输入角色与本次质量要求
@@ -740,21 +745,21 @@ skinparam rectangle<<ToolkitAsset_generationCapabilities>>{
   BorderColor #2563eb
 }
 rectangle "==生成调度\\n\\n接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect Semaphore 限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。" <<ToolkitAssetsScheduler>> as ToolkitAssetsScheduler
-rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
+rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。普通图片校验实际格式、尺寸和 alpha，Spine 按整组资源校验关联和动作。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
 rectangle "==选定候选的只读操作\\n\\n按候选身份读取已校验图片。切片预览交付 PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。" <<ToolkitAssetsReview>> as ToolkitAssetsReview
 rectangle "==Canvas 九宫格预览\\n\\n输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG 及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer 交付多尺寸 PNG。" <<ToolkitAsset_processingSlice>> as ToolkitAsset_processingSlice
 rectangle "==Host 资产命令与工程提交协调\\n\\n接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享 Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。" <<ToolkitHostLogicAsset_commands>> as ToolkitHostLogicAsset_commands
 rectangle "==提交与实际重读\\n\\n接受 Editing 的唯一 EntityChange 候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向 Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。" <<ToolkitEntitiesTransaction>> as ToolkitEntitiesTransaction
 rectangle "==生成与评阅调用入口\\n\\n以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。" <<ToolkitAsset_generationEntry>> as ToolkitAsset_generationEntry
 rectangle "==Comfy 提供者执行边界\\n\\n按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect 和 Zod 执行该提供者的 HTTP 协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。" <<ToolkitAsset_generationTransport>> as ToolkitAsset_generationTransport
-rectangle "==能力输入与候选分组\\n\\n定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
+rectangle "==能力输入与候选分组\\n\\n生成能力限普通图片、九宫格和 Spine。普通图片覆盖背景、插图和静态图标。九宫格模板确定切片与主体，远端纹理由本地合成。Spine 候选包含骨架、图集及纹理。UI 组件按风格及角色复用，缺项才生成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
 
 ToolkitAssetsScheduler .[#8D8D8D,thickness=2].> ToolkitAsset_processingInspection : <color:#8D8D8D>1a · 用固定纹理和含不对称角饰及留白的模板验证合成、alpha、外扩及保护区
 ToolkitAssetsReview .[#8D8D8D,thickness=2].> ToolkitAsset_processingSlice : <color:#8D8D8D>1b · 用同一候选验证多尺寸下的四角、边带、中心、接缝以及越出主体的像素
 ToolkitHostLogicAsset_commands .[#8D8D8D,thickness=2].> ToolkitEntitiesTransaction : <color:#8D8D8D>1c · 在实际 Canvas 验证主体几何、底图偏移、GUID、切片向量、按钮交互和重复写入拒绝
 ToolkitAsset_generationEntry .[#8D8D8D,thickness=2].> ToolkitAsset_generationTransport : <color:#8D8D8D>2a · 任一提供者可先交付真实中心纹理。按工作流版本验收实际节点、模型和多次生成样例
 ToolkitHostLogicAsset_commands .[#8D8D8D,thickness=2].> ToolkitAssetsScheduler : <color:#8D8D8D>2b · 用远端纹理复跑生成到 Canvas 引用，验收四并发、取消事实和释放。按已验证能力注册 MCP，复用现有 Node.js 交付
-ToolkitAssetsScheduler .[#8D8D8D,thickness=2].> ToolkitAsset_generationCapabilities : <color:#8D8D8D>3 · 按各自真实工作流、校验与 CreatAI 发布合同逐项接入图像编辑、视频或帧组、音乐、音效、图生 3D 和视觉评阅
+ToolkitAssetsScheduler .[#8D8D8D,thickness=2].> ToolkitAsset_generationCapabilities : <color:#8D8D8D>3 · 用背景、图标及 Spine 文件组验收各自产物、校验和工程引用，接入已验证的视觉评阅
 @enduml
 `;case`asset_runninghub_execution`:return`@startuml
 title "07i · RunningHub 原生代理执行"
@@ -936,10 +941,10 @@ rectangle "Host 组合根与受控入口" <<ToolkitHostLogic>> as ToolkitHostLog
 }
 rectangle "==生成调度\\n\\n接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect Semaphore 限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。" <<ToolkitAssetsScheduler>> as ToolkitAssetsScheduler
 rectangle "==生成与评阅调用入口\\n\\n以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。" <<ToolkitAsset_generationEntry>> as ToolkitAsset_generationEntry
-rectangle "==能力输入与候选分组\\n\\n定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
+rectangle "==能力输入与候选分组\\n\\n生成能力限普通图片、九宫格和 Spine。普通图片覆盖背景、插图和静态图标。九宫格模板确定切片与主体，远端纹理由本地合成。Spine 候选包含骨架、图集及纹理。UI 组件按风格及角色复用，缺项才生成。" <<ToolkitAsset_generationCapabilities>> as ToolkitAsset_generationCapabilities
 rectangle "==资产工作流与模板资源\\n\\n随 Toolkit 交付版本化九宫格底图和遮罩，声明含透明留白的源矩形、其中的主体矩形及四侧切片边距。生产工作流按提供者登记 API graph、实际节点、模型、角色映射与验证证据。" <<ResourcesAsset_workflows>> as ResourcesAsset_workflows
 rectangle "==Comfy 提供者执行边界\\n\\n按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect 和 Zod 执行该提供者的 HTTP 协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。" <<ToolkitAsset_generationTransport>> as ToolkitAsset_generationTransport
-rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
+rectangle "==确定性合成与内容校验\\n\\n九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张 PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha 与保护区，实测超出主体的可见像素及纹理生效范围。普通图片校验实际格式、尺寸和 alpha，Spine 按整组资源校验关联和动作。" <<ToolkitAsset_processingInspection>> as ToolkitAsset_processingInspection
 rectangle "==暂存标识与独立字节流\\n\\n单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope 结束时回收所属暂存。绝对路径限文件 IO。" <<ToolkitAsset_candidatesStorage>> as ToolkitAsset_candidatesStorage
 rectangle "==任务与候选合同\\n\\ntaskId 查询一次生成执行。candidateId 选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品 PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。" <<ToolkitAssetsContracts>> as ToolkitAssetsContracts
 rectangle "==选定候选的只读操作\\n\\n按候选身份读取已校验图片。切片预览交付 PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。" <<ToolkitAssetsReview>> as ToolkitAssetsReview
@@ -1150,7 +1155,7 @@ RendererState .[#8D8D8D,thickness=2].> RendererRaster : <color:#8D8D8D>会话拥
 RendererEntry .[#8D8D8D,thickness=2].> RendererState : <color:#8D8D8D>独占会话与资源结算
 @enduml
 `;case`pi_session_start`:return`@startuml
-title "06c · Pi 会话启动与读取交付（搁置参考）"
+title "06c · Pi 会话启动与读取交付"
 left to right direction
 
 hide stereotype
@@ -1169,12 +1174,12 @@ skinparam rectangle<<Pi_agent>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitPi_pluginLogic>>{
+skinparam rectangle<<ToolkitConfigLogic>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitConfigLogic>>{
+skinparam rectangle<<ToolkitPi_pluginLogicNative_views>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -1194,32 +1199,30 @@ skinparam rectangle<<ToolkitView_service>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitPreview>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
+rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.7.0，官方提交 fb0fe823539f6d04850f6e34748c01f01f212e1f。扩展和 MCP 接口以 https://github.com/earendil-works/pi/tree/v1.7.0 和官方发布包类型为依据。Pi 拥有会话、扩展事件、MCP 客户端以及工具取消与结果交付。" <<Pi_agent>> as Pi_agent
+rectangle "扩展生命周期与接入" <<ToolkitPi_pluginLogic>> as ToolkitPi_pluginLogic {
+  skinparam RectangleBorderColor<<ToolkitPi_pluginLogic>> #3b82f6
+  skinparam RectangleFontColor<<ToolkitPi_pluginLogic>> #3b82f6
+  skinparam RectangleBorderStyle<<ToolkitPi_pluginLogic>> dashed
+
+  rectangle "==原生视图工具\\n\\n把工程派生目录的虚拟文件交给 Host，普通路径交给 Pi 的官方原生工具。read 复用 Pi 分页，edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
 }
-rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.0.0，官方提交 a13d35a742c6ef8462812a28fbe1d8c8b7431c32。拥有会话、扩展事件、MCP 客户端、工具取消与文本和图片交付；Toolkit 不建立第二 Agent 会话。" <<Pi_agent>> as Pi_agent
-rectangle "==扩展生命周期与接入\\n\\n扩展工厂只注册 flags 和事件；session_start 从 ctx.cwd 建立专属 memory Host 和 HTTP 服务，再向 Pi 登记 MCP endpoint；连接由 Pi 管理。session_shutdown 先注销 MCP 登记，再关闭 HTTP，最后关闭 Host。new/resume/fork/reload 使用同一开始结束合同，不从会话历史重建工程状态。" <<ToolkitPi_pluginLogic>> as ToolkitPi_pluginLogic
 rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
-rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 
 Pi_agent .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogic : <color:#8D8D8D>session_start：ctx.cwd 与 flags
 ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitConfigLogic : <color:#8D8D8D>读取显式配置
 ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>建立 memory Host
 ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>启动回环 HTTP，取得 endpoint
-ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> Pi_agent : <color:#8D8D8D>registerMcpServer：登记本会话 HTTP endpoint；连接与同名覆盖由 Pi 管理
-Pi_agent .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>具名工具请求与取消信号
-ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>受控读取或预览请求
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>取得 HTML/XML 具名视图
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>视图与完整资源到 PNG
-ToolkitMcpLogic .[#8D8D8D,thickness=2].> Pi_agent : <color:#8D8D8D>文本、PNG、结构化结果或实际错误
+ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> Pi_agent : <color:#8D8D8D>登记本会话 HTTP endpoint
+Pi_agent .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>查询、重构及其它 MCP 请求
+ToolkitPi_pluginLogicNative_views .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>虚拟 read、edit、write 请求与取消信号
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>计算具名视图
 @enduml
 `;case`pi_session_shutdown`:return`@startuml
-title "06d · Pi 关闭、替换与 reload（搁置参考）"
+title "06d · Pi 关闭、替换与 reload"
 left to right direction
 
 hide stereotype
@@ -1253,8 +1256,8 @@ skinparam rectangle<<ToolkitHostLogic>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.0.0，官方提交 a13d35a742c6ef8462812a28fbe1d8c8b7431c32。拥有会话、扩展事件、MCP 客户端、工具取消与文本和图片交付；Toolkit 不建立第二 Agent 会话。" <<Pi_agent>> as Pi_agent
-rectangle "==扩展生命周期与接入\\n\\n扩展工厂只注册 flags 和事件；session_start 从 ctx.cwd 建立专属 memory Host 和 HTTP 服务，再向 Pi 登记 MCP endpoint；连接由 Pi 管理。session_shutdown 先注销 MCP 登记，再关闭 HTTP，最后关闭 Host。new/resume/fork/reload 使用同一开始结束合同，不从会话历史重建工程状态。" <<ToolkitPi_pluginLogic>> as ToolkitPi_pluginLogic
+rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.7.0，官方提交 fb0fe823539f6d04850f6e34748c01f01f212e1f。扩展和 MCP 接口以 https://github.com/earendil-works/pi/tree/v1.7.0 和官方发布包类型为依据。Pi 拥有会话、扩展事件、MCP 客户端以及工具取消与结果交付。" <<Pi_agent>> as Pi_agent
+rectangle "==扩展生命周期与接入\\n\\n扩展在 Pi 进程内运行。会话按 ctx.cwd 装配一个 memory Host 与回环 HTTP 服务。各原生工具在同一会话消费 Host，Pi 官方 MCP 客户端交付非视图工具。" <<ToolkitPi_pluginLogic>> as ToolkitPi_pluginLogic
 rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 
@@ -1264,7 +1267,7 @@ ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>
 ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>关闭 Scope，取消调用并释放候选
 @enduml
 `;case`pi_context`:return`@startuml
-title "06 · Pi 系统上下文（搁置参考）"
+title "06 · Pi 系统上下文"
 top to bottom direction
 
 hide stereotype
@@ -1293,7 +1296,7 @@ skinparam rectangle<<DocumentationManual>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.0.0，官方提交 a13d35a742c6ef8462812a28fbe1d8c8b7431c32。拥有会话、扩展事件、MCP 客户端、工具取消与文本和图片交付；Toolkit 不建立第二 Agent 会话。" <<Pi_agent>> as Pi_agent
+rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.7.0，官方提交 fb0fe823539f6d04850f6e34748c01f01f212e1f。扩展和 MCP 接口以 https://github.com/earendil-works/pi/tree/v1.7.0 和官方发布包类型为依据。Pi 拥有会话、扩展事件、MCP 客户端以及工具取消与结果交付。" <<Pi_agent>> as Pi_agent
 rectangle "==Toolkit TypeScript 产品\\n\\n拥有工程 Host、实体与业务服务及接入合同；前端与渲染器按声明边界消费。" <<Toolkit>> as Toolkit
 rectangle "产品规范与参考" <<Documentation>> as Documentation {
   skinparam RectangleBorderColor<<Documentation>> #3b82f6
@@ -1307,7 +1310,7 @@ Pi_agent .[#8D8D8D,thickness=2].> Toolkit : <color:#8D8D8D>官方扩展加载、
 Toolkit .[#8D8D8D,thickness=2].> DocumentationManual : <color:#8D8D8D>同树版本的 MechToolkit Skill
 @enduml
 `;case`pi_integration`:return`@startuml
-title "06a · Pi 容器与生命周期（搁置参考）"
+title "06a · Pi 容器与生命周期"
 top to bottom direction
 
 hide stereotype
@@ -1346,6 +1349,11 @@ skinparam rectangle<<ToolkitPi_pluginLogicContext>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<ToolkitPi_pluginLogicNative_views>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<ToolkitHostLogic>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -1356,7 +1364,7 @@ skinparam rectangle<<ToolkitInvocations>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "Pi 官方扩展适配（搁置）" <<ToolkitPi_plugin>> as ToolkitPi_plugin {
+rectangle "Pi 官方扩展适配" <<ToolkitPi_plugin>> as ToolkitPi_plugin {
   skinparam RectangleBorderColor<<ToolkitPi_plugin>> #3b82f6
   skinparam RectangleFontColor<<ToolkitPi_plugin>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitPi_plugin>> dashed
@@ -1366,12 +1374,13 @@ rectangle "Pi 官方扩展适配（搁置）" <<ToolkitPi_plugin>> as ToolkitPi_
     skinparam RectangleFontColor<<ToolkitPi_pluginLogic>> #3b82f6
     skinparam RectangleBorderStyle<<ToolkitPi_pluginLogic>> dashed
 
-    rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂调用 PiExtension.register；通过 registerFlag/getFlag 读取必填 toolkit-mcp-port（整数 1..65535）和显式 toolkit-assets-config 文件输入。资产配置缺失以 Option 表达未启用；不补另一份默认值。工厂不打开 socket、监听或工程。" <<ToolkitPi_pluginLogicRegistration>> as ToolkitPi_pluginLogicRegistration
-    rectangle "==会话拥有的工作区资源\\n\\n输入 session_start 的新 ctx.cwd、只读配置、注入 logger 与官方 ExtensionAPI；open 按 Host→HTTP→MCP 注册建立资源，session_shutdown 按注销 MCP→关闭 HTTP→关闭 Host 释放，启动失败逆序释放已取得资源。可取消的前置切换和分叉事件不关闭当前资源；实际替换及 reload 由官方关闭和启动事件衔接。官方注册返回 void，登记不冒充连接成功；会话关闭取消工作区调用并释放任务候选。" <<ToolkitPi_pluginLogicLifecycle>> as ToolkitPi_pluginLogicLifecycle
-    rectangle "==Skills 与结果上下文\\n\\nresources_discover 提供同树版本的 MechToolkit Skill；tool_call/tool_result 只关联官方调用标识、结果和取消，不维护工具 schema 或第二任务状态。会话记录仅保存交付内容与任务标识，跨会话标识不能复活已关闭 Host 的任务。" <<ToolkitPi_pluginLogicContext>> as ToolkitPi_pluginLogicContext
+    rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<ToolkitPi_pluginLogicRegistration>> as ToolkitPi_pluginLogicRegistration
+    rectangle "==会话拥有的工作区资源\\n\\n含 setting.json 的工作目录按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<ToolkitPi_pluginLogicLifecycle>> as ToolkitPi_pluginLogicLifecycle
+    rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 MechToolkit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<ToolkitPi_pluginLogicContext>> as ToolkitPi_pluginLogicContext
+    rectangle "==原生视图工具\\n\\n把工程派生目录的虚拟文件交给 Host，普通路径交给 Pi 的官方原生工具。read 复用 Pi 分页，edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
   }
 }
-rectangle "==Pi 只读参数归一化\\n\\nPiConfigSource 从扩展传入的 flags 与显式配置输入产生 ToolkitConfig；当前 read 失败。具体资产配置与凭据来源在入口确定，不读取 VS Code、不消费环境变量，不创建或同步配置。" <<ToolkitConfigLogicPi>> as ToolkitConfigLogicPi
+rectangle "==Pi 只读参数归一化\\n\\nPiConfigSource 将 Pi 的显式端口标志归一为 ToolkitConfig，0 表示系统分配。" <<ToolkitConfigLogicPi>> as ToolkitConfigLogicPi
 rectangle "MCP 协议接入" <<ToolkitMcp>> as ToolkitMcp {
   skinparam RectangleBorderColor<<ToolkitMcp>> #3b82f6
   skinparam RectangleFontColor<<ToolkitMcp>> #3b82f6
@@ -1390,13 +1399,15 @@ rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束�
 
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicLifecycle : <color:#8D8D8D>声明会话唯一工作区资源
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicContext : <color:#8D8D8D>绑定官方上下文输入
+ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicNative_views : <color:#8D8D8D>注册接管原生文件工具
 ToolkitPi_pluginLogicLifecycle .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>绑定唯一 Host 生命周期合同
+ToolkitPi_pluginLogicNative_views .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>读取并提交内存视图
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitInvocations : <color:#8D8D8D>外部请求登记结果与取消；状态刷新只读取
-ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>启动回环 HTTP，交由 Pi 官方 MCP 客户端消费
+ToolkitPi_pluginLogic .[#8D8D8D,thickness=2].> ToolkitMcpLogic : <color:#8D8D8D>启动回环 HTTP，按原生读写模式只注册其它 MCP 工具
 @enduml
 `;case`pi_components`:return`@startuml
-title "06b · Pi 扩展组件与代码端口（搁置参考）"
+title "06b · Pi 扩展组件与代码端口"
 top to bottom direction
 
 hide stereotype
@@ -1425,12 +1436,19 @@ skinparam rectangle<<ToolkitPi_pluginLogicContext>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂调用 PiExtension.register；通过 registerFlag/getFlag 读取必填 toolkit-mcp-port（整数 1..65535）和显式 toolkit-assets-config 文件输入。资产配置缺失以 Option 表达未启用；不补另一份默认值。工厂不打开 socket、监听或工程。" <<ToolkitPi_pluginLogicRegistration>> as ToolkitPi_pluginLogicRegistration
-rectangle "==会话拥有的工作区资源\\n\\n输入 session_start 的新 ctx.cwd、只读配置、注入 logger 与官方 ExtensionAPI；open 按 Host→HTTP→MCP 注册建立资源，session_shutdown 按注销 MCP→关闭 HTTP→关闭 Host 释放，启动失败逆序释放已取得资源。可取消的前置切换和分叉事件不关闭当前资源；实际替换及 reload 由官方关闭和启动事件衔接。官方注册返回 void，登记不冒充连接成功；会话关闭取消工作区调用并释放任务候选。" <<ToolkitPi_pluginLogicLifecycle>> as ToolkitPi_pluginLogicLifecycle
-rectangle "==Skills 与结果上下文\\n\\nresources_discover 提供同树版本的 MechToolkit Skill；tool_call/tool_result 只关联官方调用标识、结果和取消，不维护工具 schema 或第二任务状态。会话记录仅保存交付内容与任务标识，跨会话标识不能复活已关闭 Host 的任务。" <<ToolkitPi_pluginLogicContext>> as ToolkitPi_pluginLogicContext
+skinparam rectangle<<ToolkitPi_pluginLogicNative_views>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<ToolkitPi_pluginLogicRegistration>> as ToolkitPi_pluginLogicRegistration
+rectangle "==会话拥有的工作区资源\\n\\n含 setting.json 的工作目录按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<ToolkitPi_pluginLogicLifecycle>> as ToolkitPi_pluginLogicLifecycle
+rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 MechToolkit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<ToolkitPi_pluginLogicContext>> as ToolkitPi_pluginLogicContext
+rectangle "==原生视图工具\\n\\n把工程派生目录的虚拟文件交给 Host，普通路径交给 Pi 的官方原生工具。read 复用 Pi 分页，edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
 
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicLifecycle : <color:#8D8D8D>声明会话唯一工作区资源
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicContext : <color:#8D8D8D>绑定官方上下文输入
+ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicNative_views : <color:#8D8D8D>注册接管原生文件工具
 @enduml
 `;case`change_plan`:return`@startuml
 title "04a · 变更计划纯计算（设计）"
@@ -2717,11 +2735,6 @@ skinparam rectangle<<ToolkitAssets>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitAsset_candidates>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<ToolkitEditing>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -2758,6 +2771,11 @@ skinparam rectangle<<ToolkitAsset_generation>>{
   BorderColor #2563eb
 }
 skinparam rectangle<<ToolkitAsset_processing>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolkitAsset_candidates>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -2817,13 +2835,12 @@ skinparam rectangle<<ToolkitProject_model>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==Pi 官方扩展适配（搁置）\\n\\n只保留 Pi 进程内扩展、memory Host、回环 HTTP MCP 及结果交付的架构参考。Pi 集成搁置，排除在主要任务、发布和验收范围之外。" <<ToolkitPi_plugin>> as ToolkitPi_plugin
+rectangle "==Pi 官方扩展适配\\n\\nPi 直接装载的扩展包。交付独立 Host 所需的固定 SDK、字体、CanvasKit 和同版本 MechToolkit Skill。" <<ToolkitPi_plugin>> as ToolkitPi_plugin
 rectangle "==语言查询合同测试\\n\\n真实实体与诊断 Layer 装配，验证缺少 SDK 时的请求保真及源工程零写入。" <<ToolkitLanguage_tests>> as ToolkitLanguage_tests
 rectangle "==脚本静态检查合同测试\\n\\n以真实解析、完整零件 Context 和调用分析验证规则结果、来源定位、多绑定作用域、直接及潜在递归，以独立预期与属性输入验证错误发现能力。" <<ToolkitLint_tests>> as ToolkitLint_tests
 rectangle "==工作区 Host\\n\\n拥有单工作区服务生命周期、共享装配与受控入口；领域事实由实体服务提供。共享文件和 Canvas 测试资源由 test_support 单独承载，供各现役测试主动持有和释放。" <<ToolkitHost>> as ToolkitHost
 rectangle "==纯检查结构化测试输入\\n\\n复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。" <<ToolkitLint_test_support>> as ToolkitLint_test_support
 rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
-rectangle "==工程外字节暂存\\n\\n工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
 rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==语言查询业务\\n\\n输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义 token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP 接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。" <<ToolkitLanguage>> as ToolkitLanguage
 rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
@@ -2832,6 +2849,7 @@ rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固�
 rectangle "==MCP 协议接入\\n\\n提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的 PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。" <<ToolkitMcp>> as ToolkitMcp
 rectangle "==生成能力与远端执行\\n\\n能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生 graph。Toolkit 侧复用 Node.js、Effect 和 CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地 ComfyUI。" <<ToolkitAsset_generation>> as ToolkitAsset_generation
 rectangle "==贴图合成、产物校验与切片预览\\n\\n按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有 CanvasDocument 并复用 CPU renderer。" <<ToolkitAsset_processing>> as ToolkitAsset_processing
+rectangle "==工程外字节暂存\\n\\n工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==诊断业务\\n\\n按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint 同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host 持有编译程序。" <<ToolkitDiagnostics>> as ToolkitDiagnostics
 rectangle "==配置来源抽象与实现\\n\\n定义只读配置来源合同；默认值由前端原生配置声明。" <<ToolkitConfig>> as ToolkitConfig
@@ -2846,11 +2864,13 @@ rectangle "==工程格式纯计算包\\n\\n提供工程格式数据合同和纯�
 
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>复用生成和评阅的输入与结果合同
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>复用候选测量及预览合同
-ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>固定候选并交付工程提交回执
+ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>暂存并释放工作区候选
+ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>复用资产能力定义
+ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>[...]
 ToolkitAsset_generation .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>[...]
-ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>验证请求和实际工作流产物
-ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>验证真实内容与切片结果
-ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>验证流式暂存和释放
+ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>[...]
+ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>[...]
+ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>[...]
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>验证公开参数和独立凭据
 ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>官方显式参数进入统一只读配置
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>编辑候选经唯一实体入口提交
@@ -2878,7 +2898,10 @@ ToolkitHost .[#8D8D8D,thickness=2].> ToolkitMcp : <color:#8D8D8D>实际调用 pa
 ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitHost : <color:#8D8D8D>[...]
 ToolkitLanguage_tests .[#8D8D8D,thickness=2].> ToolkitHost : <color:#8D8D8D>独占测试工程生命周期
 ToolkitMcp .[#8D8D8D,thickness=2].> ToolkitHost
-ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitMcp : <color:#8D8D8D>启动回环 HTTP，交由 Pi 官方 MCP 客户端消费
+ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitProject_model : <color:#8D8D8D>对照视图依赖基准
+ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitSemantic : <color:#8D8D8D>解析包内平台 SDK
+ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>装配 CPU CanvasKit 和固定字体
+ToolkitPi_plugin .[#8D8D8D,thickness=2].> ToolkitMcp : <color:#8D8D8D>启动回环 HTTP，按原生读写模式只注册其它 MCP 工具
 ToolkitLint .[#8D8D8D,thickness=2].> ToolkitScript : <color:#8D8D8D>[...]
 ToolkitLint .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>分析结果
 ToolkitLint_tests .[#8D8D8D,thickness=2].> ToolkitLint : <color:#8D8D8D>验证方法规则和完整图规则
@@ -3079,7 +3102,7 @@ PureChange_plan .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>只引
 PureChange_plan .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>只读符号表与调用图
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令
 ToolkitPreview .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>预览只读实体资源
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>固定候选并交付工程提交回执
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>持有资产任务并接入工程提交
 @enduml
 `;case`frontend`:return`@startuml
 title "03 · VS Code 前端"

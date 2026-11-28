@@ -44,9 +44,6 @@ ToolkitHost: {
 ToolkitAssets: {
   label: "生成任务与候选选择"
 }
-ToolkitAsset_candidates: {
-  label: "工程外字节暂存"
-}
 ToolkitEditing: {
   label: "编辑业务"
 }
@@ -55,6 +52,9 @@ ToolkitAsset_generation: {
 }
 ToolkitAsset_processing: {
   label: "贴图合成、产物校验与切片预览"
+}
+ToolkitAsset_candidates: {
+  label: "工程外字节暂存"
 }
 ToolkitEntities: {
   label: "第二层：工程实体"
@@ -71,10 +71,15 @@ Renderer: {
 }
 
 ToolkitMcp.Logic -> ToolkitHost.Logic
-ToolkitHost.Logic -> ToolkitAssets: "固定候选并交付工程提交回执"
+ToolkitHost.Logic -> ToolkitAssets: "持有资产任务并接入工程提交"
+ToolkitAssets -> ToolkitConfig.Logic: "复用资产能力定义"
+ToolkitHost.Logic -> ToolkitAsset_generation: "接收组合根注入的生成提供者"
 ToolkitAssets -> ToolkitAsset_generation: "复用生成和评阅的输入与结果合同"
 ToolkitAsset_generation -> ToolkitConfig.Logic: "注入的公开配置与独立凭据端口"
+ToolkitHost.Logic -> ToolkitAsset_processing: "装配本地校验和预览"
 ToolkitAssets -> ToolkitAsset_processing: "复用候选测量及预览合同"
+ToolkitHost.Logic -> ToolkitAsset_candidates: "持有并释放工作区暂存"
+ToolkitAssets -> ToolkitAsset_candidates: "暂存并释放工作区候选"
 ToolkitHost.Logic -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
 ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServices 读取状态"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
@@ -377,7 +382,7 @@ ToolkitAssetsReview -> ToolkitAsset_processingSlice: "1b · 用同一候选验�
 ToolkitHostLogicAsset_commands -> ToolkitEntitiesTransaction: "1c · 在实际 Canvas 验证主体几何、底图偏移、GUID、切片向量、按钮交互和重复写入拒绝"
 ToolkitAsset_generationEntry -> ToolkitAsset_generationTransport: "2a · 任一提供者可先交付真实中心纹理。按工作流版本验收实际节点、模型和多次生成样例"
 ToolkitHostLogicAsset_commands -> ToolkitAssetsScheduler: "2b · 用远端纹理复跑生成到 Canvas 引用，验收四并发、取消事实和释放。按已验证能力注册 MCP，复用现有 Node.js 交付"
-ToolkitAssetsScheduler -> ToolkitAsset_generationCapabilities: "3 · 按各自真实工作流、校验与 CreatAI 发布合同逐项接入图像编辑、视频或帧组、音乐、音效、图生 3D 和视觉评阅"
+ToolkitAssetsScheduler -> ToolkitAsset_generationCapabilities: "3 · 用背景、图标及 Spine 文件组验收各自产物、校验和工程引用，接入已验证的视觉评阅"
 `;case`asset_runninghub_execution`:return`direction: right
 
 ToolkitAsset_generationEntry: {
@@ -584,6 +589,10 @@ Pi_agent: {
 }
 ToolkitPi_pluginLogic: {
   label: "扩展生命周期与接入"
+
+  Native_views: {
+    label: "原生视图工具"
+  }
 }
 ToolkitConfigLogic: {
   label: "只读配置来源"
@@ -597,20 +606,15 @@ ToolkitMcpLogic: {
 ToolkitView_service: {
   label: "第三层：视图关联与交付"
 }
-ToolkitPreview: {
-  label: "Canvas 预览业务"
-}
 
 Pi_agent -> ToolkitPi_pluginLogic: "session_start：ctx.cwd 与 flags"
 ToolkitPi_pluginLogic -> ToolkitConfigLogic: "读取显式配置"
 ToolkitPi_pluginLogic -> ToolkitHostLogic: "建立 memory Host"
 ToolkitPi_pluginLogic -> ToolkitMcpLogic: "启动回环 HTTP，取得 endpoint"
-ToolkitPi_pluginLogic -> Pi_agent: "registerMcpServer：登记本会话 HTTP endpoint；连接与同名覆盖由 Pi 管理"
-Pi_agent -> ToolkitMcpLogic: "具名工具请求与取消信号"
-ToolkitMcpLogic -> ToolkitHostLogic: "受控读取或预览请求"
-ToolkitHostLogic -> ToolkitView_service: "取得 HTML/XML 具名视图"
-ToolkitHostLogic -> ToolkitPreview: "视图与完整资源到 PNG"
-ToolkitMcpLogic -> Pi_agent: "文本、PNG、结构化结果或实际错误"
+ToolkitPi_pluginLogic -> Pi_agent: "登记本会话 HTTP endpoint"
+Pi_agent -> ToolkitMcpLogic: "查询、重构及其它 MCP 请求"
+ToolkitPi_pluginLogic.Native_views -> ToolkitHostLogic: "虚拟 read、edit、write 请求与取消信号"
+ToolkitHostLogic -> ToolkitView_service: "计算具名视图"
 `;case`pi_session_shutdown`:return`direction: right
 
 Pi_agent: {
@@ -651,7 +655,7 @@ Toolkit -> Documentation.Manual: "同树版本的 MechToolkit Skill"
 `;case`pi_integration`:return`direction: down
 
 ToolkitPi_plugin: {
-  label: "Pi 官方扩展适配（搁置）"
+  label: "Pi 官方扩展适配"
 
   Logic: {
     label: "扩展生命周期与接入"
@@ -663,7 +667,10 @@ ToolkitPi_plugin: {
       label: "会话拥有的工作区资源"
     }
     Context: {
-      label: "Skills 与结果上下文"
+      label: "Skill 与系统提示词"
+    }
+    Native_views: {
+      label: "原生视图工具"
     }
   }
 }
@@ -690,10 +697,12 @@ ToolkitInvocations: {
 
 ToolkitPi_plugin.Logic.Registration -> ToolkitPi_plugin.Logic.Lifecycle: "声明会话唯一工作区资源"
 ToolkitPi_plugin.Logic.Registration -> ToolkitPi_plugin.Logic.Context: "绑定官方上下文输入"
+ToolkitPi_plugin.Logic.Registration -> ToolkitPi_plugin.Logic.Native_views: "注册接管原生文件工具"
 ToolkitPi_plugin.Logic.Lifecycle -> ToolkitHost.Logic: "绑定唯一 Host 生命周期合同"
+ToolkitPi_plugin.Logic.Native_views -> ToolkitHost.Logic: "读取并提交内存视图"
 ToolkitMcp.Logic -> ToolkitHost.Logic
 ToolkitHost.Logic -> ToolkitInvocations: "外部请求登记结果与取消；状态刷新只读取"
-ToolkitPi_plugin.Logic -> ToolkitMcp.Logic: "启动回环 HTTP，交由 Pi 官方 MCP 客户端消费"
+ToolkitPi_plugin.Logic -> ToolkitMcp.Logic: "启动回环 HTTP，按原生读写模式只注册其它 MCP 工具"
 `;case`pi_components`:return`direction: down
 
 ToolkitPi_pluginLogicRegistration: {
@@ -703,11 +712,15 @@ ToolkitPi_pluginLogicLifecycle: {
   label: "会话拥有的工作区资源"
 }
 ToolkitPi_pluginLogicContext: {
-  label: "Skills 与结果上下文"
+  label: "Skill 与系统提示词"
+}
+ToolkitPi_pluginLogicNative_views: {
+  label: "原生视图工具"
 }
 
 ToolkitPi_pluginLogicRegistration -> ToolkitPi_pluginLogicLifecycle: "声明会话唯一工作区资源"
 ToolkitPi_pluginLogicRegistration -> ToolkitPi_pluginLogicContext: "绑定官方上下文输入"
+ToolkitPi_pluginLogicRegistration -> ToolkitPi_pluginLogicNative_views: "注册接管原生文件工具"
 `;case`change_plan`:return`direction: down
 
 PureChange_plan: {
@@ -1331,7 +1344,7 @@ Canvas -> Pure: "由真实转换构造合法文档，以二进制前后比较验
 `;case`runtime`:return`direction: down
 
 ToolkitPi_plugin: {
-  label: "Pi 官方扩展适配（搁置）"
+  label: "Pi 官方扩展适配"
 }
 ToolkitLanguage_tests: {
   label: "语言查询合同测试"
@@ -1347,9 +1360,6 @@ ToolkitLint_test_support: {
 }
 ToolkitAssets: {
   label: "生成任务与候选选择"
-}
-ToolkitAsset_candidates: {
-  label: "工程外字节暂存"
 }
 ToolkitEditing: {
   label: "编辑业务"
@@ -1374,6 +1384,9 @@ ToolkitAsset_generation: {
 }
 ToolkitAsset_processing: {
   label: "贴图合成、产物校验与切片预览"
+}
+ToolkitAsset_candidates: {
+  label: "工程外字节暂存"
 }
 ToolkitView_service: {
   label: "第三层：视图关联与交付"
@@ -1411,11 +1424,13 @@ ToolkitProject_model: {
 
 ToolkitAssets -> ToolkitAsset_generation: "复用生成和评阅的输入与结果合同"
 ToolkitAssets -> ToolkitAsset_processing: "复用候选测量及预览合同"
-ToolkitHost -> ToolkitAssets: "固定候选并交付工程提交回执"
+ToolkitAssets -> ToolkitAsset_candidates: "暂存并释放工作区候选"
+ToolkitAssets -> ToolkitConfig: "复用资产能力定义"
+ToolkitHost -> ToolkitAssets: "[...]"
 ToolkitAsset_generation -> ToolkitConfig: "[...]"
-ToolkitHost -> ToolkitAsset_generation: "验证请求和实际工作流产物"
-ToolkitHost -> ToolkitAsset_processing: "验证真实内容与切片结果"
-ToolkitHost -> ToolkitAsset_candidates: "验证流式暂存和释放"
+ToolkitHost -> ToolkitAsset_generation: "[...]"
+ToolkitHost -> ToolkitAsset_processing: "[...]"
+ToolkitHost -> ToolkitAsset_candidates: "[...]"
 ToolkitHost -> ToolkitConfig: "验证公开参数和独立凭据"
 ToolkitPi_plugin -> ToolkitConfig: "官方显式参数进入统一只读配置"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
@@ -1443,7 +1458,10 @@ ToolkitHost -> ToolkitMcp: "实际调用 patch 匹配空壳验证明确失败与
 ToolkitPi_plugin -> ToolkitHost: "[...]"
 ToolkitLanguage_tests -> ToolkitHost: "独占测试工程生命周期"
 ToolkitMcp -> ToolkitHost
-ToolkitPi_plugin -> ToolkitMcp: "启动回环 HTTP，交由 Pi 官方 MCP 客户端消费"
+ToolkitPi_plugin -> ToolkitProject_model: "对照视图依赖基准"
+ToolkitPi_plugin -> ToolkitSemantic: "解析包内平台 SDK"
+ToolkitPi_plugin -> ToolkitPreview: "装配 CPU CanvasKit 和固定字体"
+ToolkitPi_plugin -> ToolkitMcp: "启动回环 HTTP，按原生读写模式只注册其它 MCP 工具"
 ToolkitLint -> ToolkitScript: "[...]"
 ToolkitLint -> ToolkitAnalysis: "分析结果"
 ToolkitLint_tests -> ToolkitLint: "验证方法规则和完整图规则"
@@ -1584,7 +1602,7 @@ PureChange_plan -> ToolkitEntities: "只引用格式实体和读取基准；不�
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
 ToolkitHost.Logic -> ToolkitPreview: "WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令"
 ToolkitPreview -> ToolkitEntities: "预览只读实体资源"
-ToolkitHost.Logic -> ToolkitAssets: "固定候选并交付工程提交回执"
+ToolkitHost.Logic -> ToolkitAssets: "持有资产任务并接入工程提交"
 `;case`frontend`:return`direction: down
 
 FrontendPackaging: {
