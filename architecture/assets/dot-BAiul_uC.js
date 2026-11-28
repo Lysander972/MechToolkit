@@ -159,7 +159,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             style=filled
         ];
         logic_1 [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.host.logic",
             likec4_level=1,
             margin="0.223,0.223",
@@ -193,7 +193,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     logic_1 -> assets [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">工作区装配及命令分发</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">固定候选并交付工程提交回执</FONT></TD></TR></TABLE>>,
         likec4_id="1utryw9",
         style=dashed,
         weight=2];
@@ -206,28 +206,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     logic_1 -> editing [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令</FONT></TD></TR></TABLE>>,
         likec4_id="82xi1i",
-        style=dashed,
-        weight=2];
-    asset_processing [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">产物校验与切片预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费具名的候选文件组及其验收要求，交付实际解码和测量结果。九宫格预览按显式参数装配现有<BR/>CanvasDocument 并复用 CPU renderer。</FONT></TD></TR></TABLE>>,
-        likec4_id="toolkit.asset_processing",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    logic_1 -> asset_processing [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">共享工作区处理服务</FONT></TD></TR></TABLE>>,
-        likec4_id="1ugzl9q",
-        style=dashed,
-        weight=2];
-    asset_candidates [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程外字节暂存</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</FONT></TD></TR></TABLE>>,
-        likec4_id="toolkit.asset_candidates",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    logic_1 -> asset_candidates [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">共享工作区暂存服务</FONT></TD></TR></TABLE>>,
-        likec4_id="2826ir",
         style=dashed,
         weight=2];
     entities [height=2.5,
@@ -248,20 +226,27 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     assets -> asset_generation [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">将生成及评阅委托给能力入口</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用生成和评阅的输入与结果合同</FONT></TD></TR></TABLE>>,
         likec4_id="1tcl29s",
         style=dashed,
         weight=2];
+    asset_processing [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">贴图合成、产物校验与切片预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有<BR/>CanvasDocument 并复用 CPU renderer。</FONT></TD></TR></TABLE>>,
+        likec4_id="toolkit.asset_processing",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
     assets -> asset_processing [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">交付候选文件组与验收要求，或选定图片与切片参数</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用候选测量及预览合同</FONT></TD></TR></TABLE>>,
         likec4_id="1kzknfx",
         style=dashed,
         weight=2];
-    assets -> asset_candidates [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">持有暂存标识并按候选寿命读取与释放</FONT></TD></TR></TABLE>>,
-        likec4_id="1pn4b5s",
-        style=dashed,
-        weight=2];
+    asset_candidates [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程外字节暂存</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</FONT></TD></TR></TABLE>>,
+        likec4_id="toolkit.asset_candidates",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
     editing -> entities [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">编辑候选经唯一实体入口提交</FONT></TD></TR></TABLE>>,
         likec4_id="7fr08b",
@@ -330,7 +315,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         ];
         entry [group="toolkit.asset_generation",
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.asset_generation.entry",
             likec4_level=1,
             margin="0.223,0.223",
@@ -351,7 +336,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             width=4.445];
         capabilities [group="toolkit.asset_generation",
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义原图、风格参考或遮罩的输入角色、必需输出、可选候选分组及可声明的质量要求。单张贴图、序列帧和互相依赖的模型文件组各由对应能力确定成员。按工作流交付的输出角色组装并检查完整性，再交给本地校验。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.asset_generation.capabilities",
             likec4_level=1,
             margin="0.223,0.223",
@@ -407,7 +392,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             width=4.445];
         contracts [group="toolkit.assets",
             height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">任务与候选合同</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">taskId 查询一次生成执行。candidateId<BR/>选择一件已经通过校验的候选。候选记录成员角色与暂存标识，整个文件组作为一个选择和导入单位。生成诊断、候选可用性与工程提交回执各自交付。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">任务与候选合同</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">taskId 查询一次生成执行。candidateId<BR/>选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品<BR/>PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.assets.contracts",
             likec4_level=1,
             margin="0.223,0.223",
@@ -424,8 +409,31 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             style=filled
         ];
         asset_import [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程资产导入准备</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费已校验的具名文件组、目标工程相对路径和写入意图。按真实 CreatAI<BR/>格式与目录基准准备统一 EntityChange，包含资源、GUID<BR/>和由明确意图要求的引用操作。复用现有实体提交，返回实际重读的资源身份。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程资产导入准备</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一<BR/>EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片<BR/>GUID 与同一原生切片向量，以实体重读交付实际结果。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.editing.asset_import",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+    }
+    subgraph cluster_asset_processing {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>贴图合成、产物校验与切片预览</B></FONT>>,
+            likec4_depth=1,
+            likec4_id="toolkit.asset_processing",
+            likec4_level=0,
+            margin=40,
+            style=filled
+        ];
+        inspection [height=2.5,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性合成与内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张<BR/>PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha<BR/>与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</FONT></TD></TR></TABLE>>,
+            likec4_id="toolkit.asset_processing.inspection",
+            likec4_level=1,
+            margin="0.223,0.223",
+            width=4.445];
+        slice [height=2.5,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG<BR/>及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer<BR/>交付多尺寸 PNG。</FONT></TD></TR></TABLE>>,
+            likec4_id="toolkit.asset_processing.slice",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
@@ -447,26 +455,12 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             margin="0.223,0.223",
             width=4.445];
     }
-    inspection [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按已分组的成员和要求解码并交付实测信息。图片核对格式、尺寸和 alpha<BR/>像素。音视频和模型组根据发布格式及真实产物选择解码与引用校验能力。</FONT></TD></TR></TABLE>>,
-        likec4_id="toolkit.asset_processing.inspection",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    slice [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">用候选图片、slicedBorderLB/RT、slicedRectLB/RT<BR/>和目标尺寸装配 CanvasDocument。文档内临时引用绑定实际图片字节。唯一 CPU<BR/>renderer 交付多尺寸 PNG。</FONT></TD></TR></TABLE>>,
-        likec4_id="toolkit.asset_processing.slice",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    inspection -> slice [style=invis];
     storage [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">暂存标识与独立字节流</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope<BR/>结束时回收所属暂存。绝对路径限文件 IO。</FONT></TD></TR></TABLE>>,
         likec4_id="toolkit.asset_candidates.storage",
         likec4_level=0,
         margin="0.223,0.223",
         width=4.445];
-    slice -> storage [style=invis];
     entry -> workflows [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">选择并绑定已验证的具体工作流</FONT></TD></TR></TABLE>>,
         likec4_id=gdbsgu,
@@ -479,7 +473,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     entry -> capabilities [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">组装并验证候选成员</FONT></TD></TR></TABLE>>,
         likec4_id="1q0orig",
-        style=dashed];
+        style=dashed,
+        weight=4];
     asset_commands -> confirmation [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">固定候选并交付工程提交回执</FONT></TD></TR></TABLE>>,
         likec4_id="1dg6e1p",
@@ -491,7 +486,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     workflows -> capabilities [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">核对能力角色与候选合同</FONT></TD></TR></TABLE>>,
         likec4_id="1vnkccc",
-        style=dashed];
+        style=dashed,
+        weight=4];
     runninghub [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">RunningHub 原生 ComfyUI</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">执行已验证的原生 API graph。使用 /proxy 或 /proxy-plus 的<BR/>upload/image、prompt、history 和<BR/>view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。</FONT></TD></TR></TABLE>>,
         likec4_id=runninghub,
@@ -514,9 +510,25 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id="4xxt3y",
         minlen=1,
         style=dashed];
+    asset_workflows [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">资产工作流与模板资源</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">随 Toolkit<BR/>交付版本化九宫格底图和遮罩，声明含透明留白的源矩形、其中的主体矩形及四侧切片边距。生产工作流按提供者登记<BR/>API graph、实际节点、模型、角色映射与验证证据。</FONT></TD></TR></TABLE>>,
+        likec4_id="resources.asset_workflows",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    capabilities -> asset_workflows [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">读取选定模板的底图、遮罩与几何</FONT></TD></TR></TABLE>>,
+        likec4_id=lkvkn7,
+        minlen=1,
+        style=dashed];
     scheduler -> contracts [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">登记独立的任务和候选事实</FONT></TD></TR></TABLE>>,
         likec4_id="1u46t24",
+        style=dashed,
+        weight=3];
+    scheduler -> inspection [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">交付选定模板与纹理，核对单张成品 PNG</FONT></TD></TR></TABLE>>,
+        likec4_id="1n8ztic",
         minlen=1,
         style=dashed];
     confirmation -> contracts [arrowhead=normal,
@@ -529,12 +541,32 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id=ehtbpt,
         minlen=1,
         style=dashed];
+    change_plan [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">变更计划纯计算</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">视图编辑、重命名、脚本与 Canvas<BR/>导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing<BR/>调用 Entities 物化内存候选，Entities<BR/>从候选及未改变依赖准备语义输入，Editing<BR/>调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</FONT></TD></TR></TABLE>>,
+        likec4_id="pure.change_plan",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    asset_import -> change_plan [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">由工程主体基准和候选几何计算独立底图</FONT></TD></TR></TABLE>>,
+        likec4_id=gzz6kc,
+        style=dashed];
     asset_import -> transaction [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用实体提交、重读及工程恢复</FONT></TD></TR></TABLE>>,
         likec4_id="11s380t",
-        minlen=1,
         style=dashed,
         weight=2];
+    slice -> change_plan [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">按目标主体宽高使用同一底图放置计算</FONT></TD></TR></TABLE>>,
+        likec4_id=uoikqu,
+        minlen=1,
+        style=dashed];
+    change_plan -> transaction [arrowhead=normal,
+        lhead=cluster_entities,
+        likec4_id="19nt3s1",
+        style=dashed,
+        weight=2,
+        xlabel=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">只引用格式实体和读取基准；不调用实体服务或建立 Tree</FONT></TD></TR></TABLE>>];
 }
 `;case`asset_generation_flow`:return`digraph {
   likec4_viewId = "asset_generation_flow";
@@ -583,7 +615,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic_1" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -607,7 +639,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "entry" [
     likec4_id = "toolkit.asset_generation.entry";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -631,7 +663,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "capabilities" [
     likec4_id = "toolkit.asset_generation.capabilities";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义原图、风格参考或遮罩的输入角色、必需输出、可选候选分组及可声明的质量要求。单张贴图、序列帧和互相依赖的模型文件组各由对应能力确定成员。按工作流交付的输出角色组装并检查完整性，再交给本地校验。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -639,7 +671,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "inspection" [
     likec4_id = "toolkit.asset_processing.inspection";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按已分组的成员和要求解码并交付实测信息。图片核对格式、尺寸和 alpha<BR/>像素。音视频和模型组根据发布格式及真实产物选择解码与引用校验能力。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性合成与内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张<BR/>PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha<BR/>与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -647,7 +679,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "contracts" [
     likec4_id = "toolkit.assets.contracts";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">任务与候选合同</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">taskId 查询一次生成执行。candidateId<BR/>选择一件已经通过校验的候选。候选记录成员角色与暂存标识，整个文件组作为一个选择和导入单位。生成诊断、候选可用性与工程提交回执各自交付。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">任务与候选合同</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">taskId 查询一次生成执行。candidateId<BR/>选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品<BR/>PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -702,18 +734,18 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   ];
   "entry" -> "capabilities" [
     likec4_id = "step-10";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>9</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按输出角色组装完整候选文件组</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>9</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按能力核对输出角色完整性</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "scheduler" -> "entry" [
     likec4_id = "step-11";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>10</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">有明确角色的候选组、验收要求和远端执行事实</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>10</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">具名待处理产物、能力参数和远端执行事实</FONT></TD></TR></TABLE>>;
     arrowtail = "normal";
     dir = "back";
   ];
   "scheduler" -> "storage" [
     likec4_id = "step-12";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>11</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">暂存各成员字节</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>11</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">暂存具名输出与所需的本地处理成品</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "scheduler" -> "inspection" [
@@ -806,7 +838,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "asset_import" [
     likec4_id = "toolkit.editing.asset_import";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程资产导入准备</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费已校验的具名文件组、目标工程相对路径和写入意图。按真实 CreatAI<BR/>格式与目录基准准备统一 EntityChange，包含资源、GUID<BR/>和由明确意图要求的引用操作。复用现有实体提交，返回实际重读的资源身份。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程资产导入准备</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一<BR/>EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片<BR/>GUID 与同一原生切片向量，以实体重读交付实际结果。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -908,7 +940,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1018,7 +1050,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic_1" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1042,7 +1074,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "slice" [
     likec4_id = "toolkit.asset_processing.slice";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">用候选图片、slicedBorderLB/RT、slicedRectLB/RT<BR/>和目标尺寸装配 CanvasDocument。文档内临时引用绑定实际图片字节。唯一 CPU<BR/>renderer 交付多尺寸 PNG。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG<BR/>及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer<BR/>交付多尺寸 PNG。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1058,14 +1090,14 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "entry_1" [
     likec4_id = "toolkit.asset_generation.entry";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
   ];
   "logic" -> "logic_1" [
     likec4_id = "step-01";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">候选标识、切片尺寸或评阅指令</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">候选标识、预览主体尺寸或评阅指令</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "logic_1" -> "review" [
@@ -1080,7 +1112,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   ];
   "review" -> "slice" [
     likec4_id = "step-04";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按原生向量及目标尺寸请求 PNG</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">用候选内原生向量、源主体及目标主体尺寸得到 PNG</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "slice" -> "entry" [
@@ -1279,7 +1311,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "inspection" [
     likec4_id = "toolkit.asset_processing.inspection";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按已分组的成员和要求解码并交付实测信息。图片核对格式、尺寸和 alpha<BR/>像素。音视频和模型组根据发布格式及真实产物选择解码与引用校验能力。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性合成与内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张<BR/>PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha<BR/>与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1295,7 +1327,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "slice" [
     likec4_id = "toolkit.asset_processing.slice";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">用候选图片、slicedBorderLB/RT、slicedRectLB/RT<BR/>和目标尺寸装配 CanvasDocument。文档内临时引用绑定实际图片字节。唯一 CPU<BR/>renderer 交付多尺寸 PNG。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG<BR/>及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer<BR/>交付多尺寸 PNG。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1319,7 +1351,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "entry" [
     likec4_id = "toolkit.asset_generation.entry";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1335,34 +1367,34 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "capabilities" [
     likec4_id = "toolkit.asset_generation.capabilities";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义原图、风格参考或遮罩的输入角色、必需输出、可选候选分组及可声明的质量要求。单张贴图、序列帧和互相依赖的模型文件组各由对应能力确定成员。按工作流交付的输出角色组装并检查完整性，再交给本地校验。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
   ];
   "scheduler" -> "inspection" [
     likec4_id = "step-01";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">1a · 用已知 PNG 定下候选文件合同，验证流式暂存、解码、尺寸及<BR/>alpha</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">1a · 用固定纹理和含不对称角饰及留白的模板验证合成、alpha、外扩及保护区</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "review" -> "slice" [
     likec4_id = "step-02";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>1</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">1b · 用同一候选验证多尺寸九宫格像素</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>1</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">1b · 用同一候选验证多尺寸下的四角、边带、中心、接缝以及越出主体的像素</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "asset_commands" -> "transaction" [
     likec4_id = "step-03";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">1c · 验证显式确认、实际 GUID、Canvas 引用和重读失败后只写一次</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">1c · 在实际 Canvas<BR/>验证主体几何、底图偏移、GUID、切片向量、按钮交互和重复写入拒绝</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "entry" -> "transport" [
     likec4_id = "step-04";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">2a · 任一提供者可先交付真实 UI<BR/>贴图。新增提供者独立验证工作流、节点、模型和产物</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">2a ·<BR/>任一提供者可先交付真实中心纹理。按工作流版本验收实际节点、模型和多次生成样例</FONT></TD></TR></TABLE>>;
     arrowhead = "normal";
   ];
   "scheduler" -> "asset_commands" [
     likec4_id = "step-05";
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>4</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">2b ·<BR/>验证显式选择、四并发、按提供者报告取消事实、释放和生成到引用。验收后按已验证能力注册<BR/>MCP。Toolkit 交付复用现有 Node.js 运行时</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>4</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">2b · 用远端纹理复跑生成到 Canvas<BR/>引用，验收四并发、取消事实和释放。按已验证能力注册 MCP，复用现有<BR/>Node.js 交付</FONT></TD></TR></TABLE>>;
     arrowtail = "normal";
     dir = "back";
   ];
@@ -1410,7 +1442,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "entry" [
     likec4_id = "toolkit.asset_generation.entry";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1486,7 +1518,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "entry" [
     likec4_id = "toolkit.asset_generation.entry";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1522,6 +1554,414 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">job ID、实际状态、具名输出与内容链接</FONT></TD></TR></TABLE>>;
     arrowtail = "normal";
     dir = "back";
+  ];
+}`;case`asset_nine_slice_flow`:return`digraph {
+  likec4_viewId = "asset_nine_slice_flow";
+  bgcolor = "transparent";
+  layout = "dot";
+  compound = true;
+  rankdir = "LR";
+  splines = "spline";
+  outputorder = "nodesfirst";
+  nodesep = 1.528;
+  ranksep = 1.667;
+  pad = 0.209;
+  fontname = "Arial";
+  ordering = "in";
+  graph [
+    fontsize = 20;
+    labeljust = "l";
+    labelloc = "t";
+  ];
+  edge [
+    arrowsize = 0.75;
+    fontname = "Arial";
+    fontsize = 14;
+    penwidth = 2;
+    color = "#8D8D8D";
+    fontcolor = "#C9C9C9";
+    style = "dashed";
+  ];
+  node [
+    fontname = "Arial";
+    shape = "rect";
+    fillcolor = "#3b82f6";
+    fontcolor = "#eff6ff";
+    color = "#2563eb";
+    style = "filled";
+    penwidth = 0;
+  ];
+  "scheduler" [
+    likec4_id = "toolkit.assets.scheduler";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成调度</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect<BR/>Semaphore<BR/>限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "entry" [
+    likec4_id = "toolkit.asset_generation.entry";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "capabilities" [
+    likec4_id = "toolkit.asset_generation.capabilities";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">能力输入与候选分组</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "asset_workflows" [
+    likec4_id = "resources.asset_workflows";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">资产工作流与模板资源</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">随 Toolkit<BR/>交付版本化九宫格底图和遮罩，声明含透明留白的源矩形、其中的主体矩形及四侧切片边距。生产工作流按提供者登记<BR/>API graph、实际节点、模型、角色映射与验证证据。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "transport" [
+    likec4_id = "toolkit.asset_generation.transport";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Comfy 提供者执行边界</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect<BR/>和 Zod 执行该提供者的 HTTP<BR/>协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "inspection" [
+    likec4_id = "toolkit.asset_processing.inspection";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">确定性合成与内容校验</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张<BR/>PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha<BR/>与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "storage" [
+    likec4_id = "toolkit.asset_candidates.storage";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">暂存标识与独立字节流</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope<BR/>结束时回收所属暂存。绝对路径限文件 IO。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "contracts" [
+    likec4_id = "toolkit.assets.contracts";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">任务与候选合同</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">taskId 查询一次生成执行。candidateId<BR/>选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品<BR/>PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "review" [
+    likec4_id = "toolkit.assets.review";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">选定候选的只读操作</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按候选身份读取已校验图片。切片预览交付<BR/>PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "slice" [
+    likec4_id = "toolkit.asset_processing.slice";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Canvas 九宫格预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG<BR/>及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer<BR/>交付多尺寸 PNG。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "change_plan" [
+    likec4_id = "pure.change_plan";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">变更计划纯计算</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">视图编辑、重命名、脚本与 Canvas<BR/>导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing<BR/>调用 Entities 物化内存候选，Entities<BR/>从候选及未改变依赖准备语义输入，Editing<BR/>调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "entry_1" [
+    likec4_id = "renderer.entry";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">唯一渲染入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">CanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG<BR/>编码，同一请求独占并释放会话。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "asset_commands" [
+    likec4_id = "toolkit.host.logic.asset_commands";
+    likec4_level = 1;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 资产命令与工程提交协调</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享<BR/>Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "confirmation" [
+    likec4_id = "toolkit.assets.confirmation";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">候选确认与保留</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "asset_import" [
+    likec4_id = "toolkit.editing.asset_import";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程资产导入准备</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一<BR/>EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片<BR/>GUID 与同一原生切片向量，以实体重读交付实际结果。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "transaction" [
+    likec4_id = "toolkit.entities.transaction";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">提交与实际重读</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接受 Editing 的唯一 EntityChange<BR/>候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向<BR/>Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  subgraph "cluster_logic" {
+    likec4_id = "toolkit.host.logic";
+    likec4_level = 0;
+    likec4_depth = 1;
+    fillcolor = "#194b9e";
+    color = "#1b3d88";
+    style = "filled";
+    margin = 32;
+    label = <<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>HOST 组合根与受控入口</B></FONT>>;
+    "asset_commands";
+  }
+  "asset_commands" -> "scheduler" [
+    likec4_id = "step-01";
+    ltail = "cluster_logic";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">UI 贴图请求：模板版本和纹理描述</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "entry" [
+    likec4_id = "step-02";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>1</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按显式提供者生成</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "entry" -> "capabilities" [
+    likec4_id = "step-03";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">取得模板、纹理规格与切片定义</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "capabilities" -> "asset_workflows" [
+    likec4_id = "step-04";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">读取底图、遮罩、源主体和源矩形</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "entry" -> "transport" [
+    likec4_id = "step-05";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>4</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">执行选定提供者上验证过的纹理工作流</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "entry" [
+    likec4_id = "step-06";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>5</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">模板、切片定义和具名纹理</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+  "scheduler" -> "inspection" [
+    likec4_id = "step-07";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>6</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">用 CanvasKit 将纹理合成进中心区域</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "inspection" [
+    likec4_id = "step-08";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>7</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">单张成品 PNG</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+  "scheduler" -> "storage" [
+    likec4_id = "step-09";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>8</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">暂存成品 PNG</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "inspection" [
+    likec4_id = "step-10";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>9</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">验证成品像素、alpha 与切片几何</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "contracts" [
+    likec4_id = "step-11";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>10</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按候选身份固定成品、切片定义及源主体</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "asset_commands" -> "review" [
+    likec4_id = "step-12";
+    ltail = "cluster_logic";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>11</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">预览同一候选在给定主体尺寸的效果</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "review" -> "slice" [
+    likec4_id = "step-13";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>12</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">交付候选 PNG、切片定义及目标主体</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "slice" -> "change_plan" [
+    likec4_id = "step-14";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>13</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按主体与四侧外扩量得到独立底图矩形</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "slice" -> "entry_1" [
+    likec4_id = "step-15";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>14</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按主体与扩展底图装配 CanvasDocument，输出 PNG</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "asset_commands" -> "confirmation" [
+    likec4_id = "step-16";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>15</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">明确确认并取得成品、切片定义及源主体</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "asset_commands" -> "asset_import" [
+    likec4_id = "step-17";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>16</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">交付资产和明确 Canvas 写入意图</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "change_plan" -> "asset_import" [
+    likec4_id = "step-18";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>17</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">以实际草图主体为基准求同一底图矩形</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+  "asset_import" -> "transaction" [
+    likec4_id = "step-19";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>18</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">持久化扩展底图与资源引用，保留原主体几何</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "asset_commands" -> "transaction" [
+    likec4_id = "step-20";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>19</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">重读并交付实际 GUID 与提交回执</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+}`;case`ui_asset_reuse_flow`:return`digraph {
+  likec4_viewId = "ui_asset_reuse_flow";
+  bgcolor = "transparent";
+  layout = "dot";
+  compound = true;
+  rankdir = "LR";
+  splines = "spline";
+  outputorder = "nodesfirst";
+  nodesep = 1.528;
+  ranksep = 1.667;
+  pad = 0.209;
+  fontname = "Arial";
+  ordering = "in";
+  graph [
+    fontsize = 20;
+    labeljust = "l";
+    labelloc = "t";
+  ];
+  edge [
+    arrowsize = 0.75;
+    fontname = "Arial";
+    fontsize = 14;
+    penwidth = 2;
+    color = "#8D8D8D";
+    fontcolor = "#C9C9C9";
+    style = "dashed";
+  ];
+  node [
+    fontname = "Arial";
+    shape = "rect";
+    fillcolor = "#3b82f6";
+    fontcolor = "#eff6ff";
+    color = "#2563eb";
+    style = "filled";
+    penwidth = 0;
+  ];
+  "scheduler" [
+    likec4_id = "toolkit.assets.scheduler";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成调度</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect<BR/>Semaphore<BR/>限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "contracts" [
+    likec4_id = "toolkit.assets.contracts";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">任务与候选合同</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">taskId 查询一次生成执行。candidateId<BR/>选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品<BR/>PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "entry" [
+    likec4_id = "toolkit.asset_generation.entry";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">生成与评阅调用入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "asset_commands" [
+    likec4_id = "toolkit.host.logic.asset_commands";
+    likec4_level = 1;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 资产命令与工程提交协调</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享<BR/>Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "asset_import" [
+    likec4_id = "toolkit.editing.asset_import";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程资产导入准备</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一<BR/>EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片<BR/>GUID 与同一原生切片向量，以实体重读交付实际结果。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  "transaction" [
+    likec4_id = "toolkit.entities.transaction";
+    likec4_level = 0;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">提交与实际重读</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">接受 Editing 的唯一 EntityChange<BR/>候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向<BR/>Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</FONT></TD></TR></TABLE>>;
+    margin = "0.223,0.223";
+    width = 4.445;
+    height = 2.5;
+  ];
+  subgraph "cluster_logic" {
+    likec4_id = "toolkit.host.logic";
+    likec4_level = 0;
+    likec4_depth = 1;
+    fillcolor = "#194b9e";
+    color = "#1b3d88";
+    style = "filled";
+    margin = 32;
+    label = <<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>HOST 组合根与受控入口</B></FONT>>;
+    "asset_commands";
+  }
+  "asset_commands" -> "scheduler" [
+    likec4_id = "step-01";
+    ltail = "cluster_logic";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>0</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">传入 Canvas 组件需求及风格版本</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "contracts" [
+    likec4_id = "step-02";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>1</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按风格、类型、语义角色及尺寸匹配实际工程资源</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "entry" [
+    likec4_id = "step-03";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>2</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">同批次归并相容角色，只生成缺项</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "scheduler" -> "entry" [
+    likec4_id = "step-04";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>3</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">返回同一风格约束下的九宫格或静态图标</FONT></TD></TR></TABLE>>;
+    arrowtail = "normal";
+    dir = "back";
+  ];
+  "asset_commands" -> "asset_import" [
+    likec4_id = "step-05";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>4</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">按目标布局复用现有 GUID 或确认新候选</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
+  ];
+  "asset_import" -> "transaction" [
+    likec4_id = "step-06";
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="3"><TR><TD><TABLE BORDER="0" CELLPADDING="6" BGCOLOR="#18191BA0"><TR><TD WIDTH="20" HEIGHT="20"><FONT POINT-SIZE="14"><B>5</B></FONT></TD></TR></TABLE></TD><TD BGCOLOR="#18191BA0" CELLPADDING="3"><FONT POINT-SIZE="14">将同一资源引用应用到各组件，保留主体布局</FONT></TD></TR></TABLE>>;
+    arrowhead = "normal";
   ];
 }`;case`canvas_render`:return`digraph {
     graph [TBbalance=min,
@@ -1789,7 +2229,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic_2" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -1934,7 +2374,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic_2" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2140,7 +2580,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             style=filled
         ];
         logic_1 [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.host.logic",
             likec4_level=1,
             margin="0.223,0.223",
@@ -2294,7 +2734,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             margin=32,
             style=filled
         ];
-        logic [height=2.5,
+        logic_1 [height=2.5,
             label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">四向格式转换</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</FONT></TD></TR></TABLE>>,
             likec4_id="pure.canvas.logic",
             likec4_level=1,
@@ -2328,12 +2768,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id="8j3odq",
         style=dashed,
         weight=3];
-    change_plan -> logic [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用 Canvas 二进制与内联转换</FONT></TD></TR></TABLE>>,
-        likec4_id="1x6ne88",
-        minlen=1,
-        style=dashed,
-        weight=4];
     local_ast [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">局部 AST</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">承载局部脚本语句与源码布局；不保存跨工程身份或进程缓存。</FONT></TD></TR></TABLE>>,
         likec4_id="toolkit.script.ast.local_ast",
@@ -2343,38 +2777,48 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     change_plan -> local_ast [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">按语义修改变量、脚本及 Canvas 调用</FONT></TD></TR></TABLE>>,
         likec4_id="1utb9fl",
-        style=dashed];
-    logic_1 [height=2.5,
+        style=dashed,
+        weight=2];
+    logic [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程设置、路径、GUID 与权威逻辑实体</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">解析工程设置、路径、GUID 与逻辑实体合同；输入由调用方提供，不读取工程。</FONT></TD></TR></TABLE>>,
         likec4_id="toolkit.project_model.logic",
         likec4_level=0,
         margin="0.223,0.223",
         width=4.445];
-    change_plan -> logic_1 [arrowhead=normal,
+    change_plan -> logic [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用实体快照与统一操作合同</FONT></TD></TR></TABLE>>,
         likec4_id="1wpfvy1",
         style=dashed,
         weight=2];
+    change_plan -> logic_1 [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用 Canvas 二进制与内联转换</FONT></TD></TR></TABLE>>,
+        likec4_id="1x6ne88",
+        style=dashed,
+        weight=5];
     device_context -> local_ast [arrowhead=normal,
         likec4_id="4lxv4v",
         style=dashed,
-        weight=3];
-    device_context -> logic_1 [arrowhead=normal,
+        weight=4];
+    device_context -> logic [arrowhead=normal,
         likec4_id="1n712sn",
         style=dashed,
         weight=2];
     analysis -> local_ast [arrowhead=normal,
         likec4_id="18grj51",
         style=dashed,
-        weight=3];
-    analysis -> logic_1 [arrowhead=normal,
+        weight=4];
+    analysis -> logic [arrowhead=normal,
         likec4_id=eyajml,
         style=dashed,
         weight=3];
-    local_ast -> logic_1 [arrowhead=normal,
+    local_ast -> logic [arrowhead=normal,
         likec4_id="27186q",
         style=dashed,
-        weight=2];
+        weight=3];
+    local_ast -> logic_1 [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">共享内联文本标记</FONT></TD></TR></TABLE>>,
+        likec4_id=gdv54z,
+        style=dashed];
 }
 `;case`frontend_canvas_display`:return`digraph {
   likec4_viewId = "frontend_canvas_display";
@@ -2415,7 +2859,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "plugin" [
     likec4_id = "frontend.plugin";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">VSCode 宿主与 Effect 组合根</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">绑定原生配置、webview 与同一 Host<BR/>生命周期；组件经具名入口获取和关闭，调用方以 try/finally<BR/>持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas<BR/>预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示<BR/>PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">VSCode 宿主与 Effect 组合根</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">绑定原生配置、webview 与同一 Host<BR/>生命周期；组件经具名入口获取和关闭，调用方以 try/finally<BR/>持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber<BR/>承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU<BR/>renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2423,7 +2867,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2529,7 +2973,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2685,7 +3129,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2781,7 +3225,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -2877,7 +3321,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -3021,7 +3465,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -3129,7 +3573,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -3230,7 +3674,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
   "logic" [
     likec4_id = "toolkit.host.logic";
     likec4_level = 0;
-    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>;
+    label = <<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>;
     margin = "0.223,0.223";
     width = 4.445;
     height = 2.5;
@@ -3708,7 +4152,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         style=dashed,
         weight=2];
     entities -> semantic [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">快照语义装配</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档</FONT></TD></TR></TABLE>>,
         likec4_id="1qb7q1p",
         style=dashed,
         weight=2];
@@ -3742,7 +4186,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         fillcolor="#3b82f6",
         fontcolor="#eff6ff",
         fontname=Arial,
-        label="\\N",
         penwidth=0,
         shape=rect,
         style=filled
@@ -3852,9 +4295,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     editing -> change_plan [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">统一变更计划与候选</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">交付同次快照、分析及读取基准，取得统一实体操作</FONT></TD></TR></TABLE>>,
         likec4_id="153fvcw",
-        minlen=0,
         style=dashed,
         weight=2];
     editing -> ts [arrowhead=normal,
@@ -3869,6 +4311,17 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         minlen=1,
         style=dashed,
         weight=2];
+    files [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">第一层：文件管理与监听</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务<BR/>IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision<BR/>的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区<BR/>Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</FONT></TD></TR></TABLE>>,
+        likec4_id="toolkit.files",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    editing -> files [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">保留编辑失败的错误对象和原始原因</FONT></TD></TR></TABLE>>,
+        likec4_id=g7kxmr,
+        style=dashed,
+        weight=3];
     editing -> logic [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">核对原始与候选的符号和调用诊断</FONT></TD></TR></TABLE>>,
         likec4_id=qpigtg,
@@ -3900,12 +4353,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">比较实际重读前后的逻辑实体事实</FONT></TD></TR></TABLE>>,
         likec4_id=fitk5c,
         style=dashed];
-    files [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">第一层：文件管理与监听</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务<BR/>IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision<BR/>的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区<BR/>Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</FONT></TD></TR></TABLE>>,
-        likec4_id="toolkit.files",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
     transaction -> state [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">提交收尾重读实际文件并更新快照或错误结果</FONT></TD></TR></TABLE>>,
         likec4_id="16nlpdl",
@@ -3914,7 +4361,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     state -> files [arrowhead=normal,
         likec4_id=s8mehu,
         ltail=cluster_entities,
-        minlen=1,
         style=dashed,
         xlabel=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">实体层唯一业务 IO；读取与提交分别授权到文件</FONT></TD></TR></TABLE>>];
 }
@@ -3939,7 +4385,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         fillcolor="#3b82f6",
         fontcolor="#eff6ff",
         fontname=Arial,
-        label="\\N",
         penwidth=0,
         shape=rect,
         style=filled
@@ -3963,14 +4408,14 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             style=filled
         ];
         logic [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.host.logic",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
     }
     plugin [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">VSCode 宿主与 Effect 组合根</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">绑定原生配置、webview 与同一 Host<BR/>生命周期；组件经具名入口获取和关闭，调用方以 try/finally<BR/>持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas<BR/>预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示<BR/>PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">VSCode 宿主与 Effect 组合根</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">绑定原生配置、webview 与同一 Host<BR/>生命周期；组件经具名入口获取和关闭，调用方以 try/finally<BR/>持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber<BR/>承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU<BR/>renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给</FONT></TD></TR></TABLE>>,
         likec4_id="frontend.plugin",
         likec4_level=0,
         margin="0.223,0.223",
@@ -4258,16 +4703,6 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         minlen=0,
         style=dashed,
         weight=4];
-    logic [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">四向格式转换</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</FONT></TD></TR></TABLE>>,
-        likec4_id="pure.canvas.logic",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    second -> logic [arrowhead=normal,
-        likec4_id="1wczzkp",
-        minlen=1,
-        style=dashed];
     second -> device_context [arrowhead=normal,
         likec4_id=ttdudh,
         style=dashed,
@@ -4276,6 +4711,15 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id="1lghoj4",
         style=dashed,
         weight=4];
+    logic [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">四向格式转换</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</FONT></TD></TR></TABLE>>,
+        likec4_id="pure.canvas.logic",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    second -> logic [arrowhead=normal,
+        likec4_id="1wczzkp",
+        style=dashed];
     second -> logic_1 [arrowhead=normal,
         likec4_id="7vf0dk",
         style=dashed,
@@ -4293,7 +4737,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     device_context -> local_ast [arrowhead=normal,
         likec4_id="4lxv4v",
         style=dashed,
-        weight=3];
+        weight=4];
     device_context -> logic_1 [arrowhead=normal,
         likec4_id="1n712sn",
         style=dashed,
@@ -4301,13 +4745,18 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     device_context -> bescript [arrowhead=normal,
         likec4_id="1ojmxt6",
         style=dashed];
+    local_ast -> logic [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">共享内联文本标记</FONT></TD></TR></TABLE>>,
+        likec4_id=gdv54z,
+        style=dashed];
     local_ast -> logic_1 [arrowhead=normal,
         likec4_id="27186q",
         style=dashed,
-        weight=2];
+        weight=3];
     local_ast -> bescript [arrowhead=normal,
         likec4_id="1p5137j",
-        style=dashed];
+        style=dashed,
+        weight=2];
 }
 `;case`bescript_third_layer`:return`digraph {
     graph [TBbalance=min,
@@ -4353,7 +4802,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             style=filled
         ];
         logic [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.host.logic",
             likec4_level=1,
             margin="0.223,0.223",
@@ -4727,8 +5176,19 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     host -> assets [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14"><B>[...]</B></FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">固定候选并交付工程提交回执</FONT></TD></TR></TABLE>>,
         likec4_id="1ifs6h",
+        style=dashed];
+    asset_candidates [height=2.5,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程外字节暂存</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</FONT></TD></TR></TABLE>>,
+        likec4_id="toolkit.asset_candidates",
+        likec4_level=0,
+        margin="0.223,0.223",
+        width=4.445];
+    host -> asset_candidates [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">验证流式暂存和释放</FONT></TD></TR></TABLE>>,
+        likec4_id=tl5egz,
+        minlen=1,
         style=dashed];
     editing [height=2.5,
         label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">编辑业务</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change<BR/>Plan 形成统一 EntityChange/Schematics<BR/>候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS<BR/>编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</FONT></TD></TR></TABLE>>,
@@ -4780,24 +5240,14 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id=rkldtv,
         style=dashed];
     asset_processing [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">产物校验与切片预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">消费具名的候选文件组及其验收要求，交付实际解码和测量结果。九宫格预览按显式参数装配现有<BR/>CanvasDocument 并复用 CPU renderer。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">贴图合成、产物校验与切片预览</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有<BR/>CanvasDocument 并复用 CPU renderer。</FONT></TD></TR></TABLE>>,
         likec4_id="toolkit.asset_processing",
         likec4_level=0,
         margin="0.223,0.223",
         width=4.445];
     host -> asset_processing [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14"><B>[...]</B></FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">验证真实内容与切片结果</FONT></TD></TR></TABLE>>,
         likec4_id=msyr8u,
-        style=dashed];
-    asset_candidates [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">工程外字节暂存</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</FONT></TD></TR></TABLE>>,
-        likec4_id="toolkit.asset_candidates",
-        likec4_level=0,
-        margin="0.223,0.223",
-        width=4.445];
-    host -> asset_candidates [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14"><B>[...]</B></FONT></TD></TR></TABLE>>,
-        likec4_id=tl5egz,
         style=dashed];
     host -> view_service [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14"><B>[...]</B></FONT></TD></TR></TABLE>>,
@@ -4867,16 +5317,12 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id=vy2zs9,
         style=dashed];
     assets -> asset_generation [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">将生成及评阅委托给能力入口</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用生成和评阅的输入与结果合同</FONT></TD></TR></TABLE>>,
         likec4_id="1tcl29s",
         style=dashed];
     assets -> asset_processing [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">交付候选文件组与验收要求，或选定图片与切片参数</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用候选测量及预览合同</FONT></TD></TR></TABLE>>,
         likec4_id="1kzknfx",
-        style=dashed];
-    assets -> asset_candidates [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">持有暂存标识并按候选寿命读取与释放</FONT></TD></TR></TABLE>>,
-        likec4_id="1pn4b5s",
         style=dashed];
     editing -> view_service [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">只读取具名视图；提交后的派生刷新由Host驱动</FONT></TD></TR></TABLE>>,
@@ -4890,6 +5336,10 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">编辑候选经唯一实体入口提交</FONT></TD></TR></TABLE>>,
         likec4_id="7fr08b",
         style=dashed];
+    editing -> files [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">保留编辑失败的错误对象和原始原因</FONT></TD></TR></TABLE>>,
+        likec4_id=g7kxmr,
+        style=dashed];
     editing -> semantic [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">验证候选零件的转换上下文</FONT></TD></TR></TABLE>>,
         likec4_id=i2tfoc,
@@ -4897,6 +5347,10 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     editing -> analysis [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">核对原始与候选的符号和调用诊断</FONT></TD></TR></TABLE>>,
         likec4_id="15chuhw",
+        style=dashed];
+    editing -> script [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">读取 BeScript 的 Canvas 引用</FONT></TD></TR></TABLE>>,
+        likec4_id=t7p17d,
         style=dashed];
     editing -> project_model [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">纯变更计划使用当前逻辑实体快照</FONT></TD></TR></TABLE>>,
@@ -4922,6 +5376,10 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">读取同次分析的绑定与调用关系</FONT></TD></TR></TABLE>>,
         likec4_id="118rh1m",
         style=dashed];
+    language -> script [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">共享调用位置的源码字段键</FONT></TD></TR></TABLE>>,
+        likec4_id="1gl1sxj",
+        style=dashed];
     language -> project_model [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">定位工程文档的来源实体</FONT></TD></TR></TABLE>>,
         likec4_id=uh3b6l,
@@ -4936,8 +5394,16 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">预览只读实体资源</FONT></TD></TR></TABLE>>,
         likec4_id="1sllrx9",
         style=dashed];
+    preview -> project_model [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">使用文件、目录和固定输入组成的完整读取基准</FONT></TD></TR></TABLE>>,
+        likec4_id="1ngc2yt",
+        style=dashed];
     mcp -> host [arrowhead=normal,
         likec4_id="8i5zec",
+        style=dashed];
+    mcp -> project_model [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用实体种类声明作为 MCP schema 输入</FONT></TD></TR></TABLE>>,
+        likec4_id="1vz4hld",
         style=dashed];
     asset_generation -> config [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14"><B>[...]</B></FONT></TD></TR></TABLE>>,
@@ -4999,7 +5465,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id=s8mehu,
         style=dashed];
     entities -> semantic [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">快照语义装配</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档</FONT></TD></TR></TABLE>>,
         likec4_id="1qb7q1p",
         style=dashed];
     entities -> analysis [arrowhead=normal,
@@ -5086,7 +5552,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
             style=filled
         ];
         logic [height=2.5,
-            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由<BR/>Host 主动分派，工程状态经实体层读取。</FONT></TD></TR></TABLE>>,
+            label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Host 组合根与受控入口</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer<BR/>装配，受控调用绑定 Host Scope<BR/>并沿用原生取消信号；工程状态通过具名读取入口查询。</FONT></TD></TR></TABLE>>,
             likec4_id="toolkit.host.logic",
             likec4_level=1,
             margin="0.223,0.223",
@@ -5164,7 +5630,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     logic -> assets [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">工作区装配及命令分发</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">固定候选并交付工程提交回执</FONT></TD></TR></TABLE>>,
         likec4_id="1utryw9",
         minlen=1,
         style=dashed,
@@ -5264,7 +5730,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         style=dashed,
         weight=3];
     editing -> change_plan [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">统一变更计划与候选</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">交付同次快照、分析及读取基准，取得统一实体操作</FONT></TD></TR></TABLE>>,
         likec4_id="153fvcw",
         style=dashed,
         weight=2];
@@ -5281,6 +5747,11 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
     editing -> entities [arrowhead=normal,
         label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">编辑候选经唯一实体入口提交</FONT></TD></TR></TABLE>>,
         likec4_id="7fr08b",
+        style=dashed,
+        weight=3];
+    editing -> files [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">保留编辑失败的错误对象和原始原因</FONT></TD></TR></TABLE>>,
+        likec4_id=g7kxmr,
         style=dashed,
         weight=3];
     editing -> semantic [arrowhead=normal,
@@ -5354,7 +5825,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         style=dashed,
         weight=3];
     entities -> semantic [arrowhead=normal,
-        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">快照语义装配</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档</FONT></TD></TR></TABLE>>,
         likec4_id="1qb7q1p",
         style=dashed,
         weight=3];
@@ -5415,7 +5886,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         margin="0.223,0.223",
         width=4.445];
     plugin [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">VSCode 宿主与 Effect 组合根</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">绑定原生配置、webview 与同一 Host<BR/>生命周期；组件经具名入口获取和关闭，调用方以 try/finally<BR/>持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas<BR/>预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示<BR/>PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">VSCode 宿主与 Effect 组合根</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">绑定原生配置、webview 与同一 Host<BR/>生命周期；组件经具名入口获取和关闭，调用方以 try/finally<BR/>持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber<BR/>承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU<BR/>renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给</FONT></TD></TR></TABLE>>,
         likec4_id="frontend.plugin",
         likec4_level=0,
         margin="0.223,0.223",
@@ -5460,6 +5931,10 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         style=dashed];
     plugin -> host_client [arrowhead=normal,
         likec4_id="1qie1ol",
+        style=dashed];
+    language -> host_client [arrowhead=normal,
+        label=<<TABLE BORDER="0" CELLPADDING="3" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">复用工作区相对路径校验</FONT></TD></TR></TABLE>>,
+        likec4_id=udnyda,
         style=dashed];
     ui -> host_client [arrowhead=normal,
         likec4_id=snk428,
@@ -5812,7 +6287,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
         likec4_id="5qyg9",
         style=dashed];
     coding [height=2.5,
-        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Java 风格规则</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">通过 TypeScript AST 校验项目编码纪律；不修改受检源码。</FONT></TD></TR></TABLE>>,
+        label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">Java 风格规则</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">通过 TypeScript AST 校验项目编码纪律并扫描重复词表；jscpd<BR/>检查源码复制。</FONT></TD></TR></TABLE>>,
         likec4_id="tools.coding",
         likec4_level=0,
         margin="0.223,0.223",
@@ -6206,209 +6681,185 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2930pt" height="1583pt"
- viewBox="0.00 0.00 2930.00 1583.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2653pt" height="1583pt"
+ viewBox="0.00 0.00 2653.00 1583.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1568.05)">
 <g id="clust1" class="cluster">
 <title>cluster_mcp</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1342.86,-1279.8 1342.86,-1545 1932.86,-1545 1932.86,-1279.8 1342.86,-1279.8"/>
-<text xml:space="preserve" text-anchor="start" x="1350.86" y="-1532.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">MCP 协议接入</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="989,-1279.8 989,-1545 1579,-1545 1579,-1279.8 989,-1279.8"/>
+<text xml:space="preserve" text-anchor="start" x="997" y="-1532.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">MCP 协议接入</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_host</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1357.86,-977.6 1357.86,-1242.8 1917.86,-1242.8 1917.86,-977.6 1357.86,-977.6"/>
-<text xml:space="preserve" text-anchor="start" x="1365.86" y="-1229.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1054,-977.6 1054,-1242.8 1514,-1242.8 1514,-977.6 1054,-977.6"/>
+<text xml:space="preserve" text-anchor="start" x="1062" y="-1229.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_config</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="659.86,-8 659.86,-273.2 1191.86,-273.2 1191.86,-8 659.86,-8"/>
-<text xml:space="preserve" text-anchor="start" x="667.86" y="-260.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">配置来源抽象与实现</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-8 8,-273.2 540,-273.2 540,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-260.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">配置来源抽象与实现</text>
 </g>
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1900.88,-1491.8 1374.83,-1491.8 1374.83,-1311.8 1900.88,-1311.8 1900.88,-1491.8"/>
-<text xml:space="preserve" text-anchor="start" x="1547.85" y="-1422.8" font-family="Arial" font-size="20.00" fill="#eff6ff">工具合同与 HTTP 接入</text>
-<text xml:space="preserve" text-anchor="start" x="1469.9" y="-1399.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">实现 HTTP 工具合同；请求生命周期受 Host 控制。patch</text>
-<text xml:space="preserve" text-anchor="start" x="1420.31" y="-1381.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host</text>
-<text xml:space="preserve" text-anchor="start" x="1394.89" y="-1363.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1547.03,-1491.8 1020.97,-1491.8 1020.97,-1311.8 1547.03,-1311.8 1547.03,-1491.8"/>
+<text xml:space="preserve" text-anchor="start" x="1193.99" y="-1422.8" font-family="Arial" font-size="20.00" fill="#eff6ff">工具合同与 HTTP 接入</text>
+<text xml:space="preserve" text-anchor="start" x="1116.04" y="-1399.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">实现 HTTP 工具合同；请求生命周期受 Host 控制。patch</text>
+<text xml:space="preserve" text-anchor="start" x="1066.46" y="-1381.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host</text>
+<text xml:space="preserve" text-anchor="start" x="1041.03" y="-1363.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。</text>
 </g>
 <!-- logic_1 -->
 <g id="node2" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1886.31,-1189.6 1389.41,-1189.6 1389.41,-1009.6 1886.31,-1009.6 1886.31,-1189.6"/>
-<text xml:space="preserve" text-anchor="start" x="1547.84" y="-1120.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="1459.46" y="-1097.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="1409.47" y="-1079.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="1520.33" y="-1061.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1482.46,-1189.6 1085.54,-1189.6 1085.54,-1009.6 1482.46,-1009.6 1482.46,-1189.6"/>
+<text xml:space="preserve" text-anchor="start" x="1193.98" y="-1120.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="1105.6" y="-1097.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="1186.88" y="-1079.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="1127.72" y="-1061.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- logic_2 -->
 <g id="node3" class="node">
 <title>logic_2</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1160.15,-220 691.57,-220 691.57,-40 1160.15,-40 1160.15,-220"/>
-<text xml:space="preserve" text-anchor="start" x="875.85" y="-151" font-family="Arial" font-size="20.00" fill="#eff6ff">只读配置来源</text>
-<text xml:space="preserve" text-anchor="start" x="728.71" y="-128" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS</text>
-<text xml:space="preserve" text-anchor="start" x="794.55" y="-110" font-family="Arial" font-size="15.00" fill="#bfdbfe">Code 的 WorkspaceConfiguration 适配由</text>
-<text xml:space="preserve" text-anchor="start" x="711.62" y="-92" font-family="Arial" font-size="15.00" fill="#bfdbfe">frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="508.29,-220 39.71,-220 39.71,-40 508.29,-40 508.29,-220"/>
+<text xml:space="preserve" text-anchor="start" x="223.99" y="-151" font-family="Arial" font-size="20.00" fill="#eff6ff">只读配置来源</text>
+<text xml:space="preserve" text-anchor="start" x="76.85" y="-128" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS</text>
+<text xml:space="preserve" text-anchor="start" x="142.69" y="-110" font-family="Arial" font-size="15.00" fill="#bfdbfe">Code 的 WorkspaceConfiguration 适配由</text>
+<text xml:space="preserve" text-anchor="start" x="59.76" y="-92" font-family="Arial" font-size="15.00" fill="#bfdbfe">frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。</text>
 </g>
 <!-- assets -->
 <g id="node4" class="node">
 <title>assets</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1373.23,-866.8 620.48,-866.8 620.48,-686.8 1373.23,-686.8 1373.23,-866.8"/>
-<text xml:space="preserve" text-anchor="start" x="921.84" y="-797.8" font-family="Arial" font-size="20.00" fill="#eff6ff">生成任务与候选选择</text>
-<text xml:space="preserve" text-anchor="start" x="943.5" y="-774.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有 Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="640.54" y="-756.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由</text>
-<text xml:space="preserve" text-anchor="start" x="923.09" y="-738.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 的工程提交链执行。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="900.38,-866.8 147.62,-866.8 147.62,-686.8 900.38,-686.8 900.38,-866.8"/>
+<text xml:space="preserve" text-anchor="start" x="448.99" y="-797.8" font-family="Arial" font-size="20.00" fill="#eff6ff">生成任务与候选选择</text>
+<text xml:space="preserve" text-anchor="start" x="470.64" y="-774.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="167.68" y="-756.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由</text>
+<text xml:space="preserve" text-anchor="start" x="450.23" y="-738.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 的工程提交链执行。</text>
 </g>
 <!-- editing -->
 <g id="node5" class="node">
 <title>editing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2405.31,-866.8 1858.4,-866.8 1858.4,-686.8 2405.31,-686.8 2405.31,-866.8"/>
-<text xml:space="preserve" text-anchor="start" x="2098.52" y="-806.8" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
-<text xml:space="preserve" text-anchor="start" x="1878.46" y="-783.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
-<text xml:space="preserve" text-anchor="start" x="2001.8" y="-765.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
-<text xml:space="preserve" text-anchor="start" x="1893.06" y="-747.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
-<text xml:space="preserve" text-anchor="start" x="1950.57" y="-729.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
-</g>
-<!-- asset_processing -->
-<g id="node6" class="node">
-<title>asset_processing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="577.72,-544 0,-544 0,-364 577.72,-364 577.72,-544"/>
-<text xml:space="preserve" text-anchor="start" x="213.84" y="-466" font-family="Arial" font-size="20.00" fill="#eff6ff">产物校验与切片预览</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-443" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费具名的候选文件组及其验收要求，交付实际解码和测量结果。九宫格预览按显式参数装配现有</text>
-<text xml:space="preserve" text-anchor="start" x="153.81" y="-425" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument 并复用 CPU renderer。</text>
-</g>
-<!-- asset_candidates -->
-<g id="node7" class="node">
-<title>asset_candidates</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2239.5,-544 1274.21,-544 1274.21,-364 2239.5,-364 2239.5,-544"/>
-<text xml:space="preserve" text-anchor="start" x="1698.51" y="-457" font-family="Arial" font-size="20.00" fill="#eff6ff">工程外字节暂存</text>
-<text xml:space="preserve" text-anchor="start" x="1294.27" y="-434" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1557.46,-866.8 1010.54,-866.8 1010.54,-686.8 1557.46,-686.8 1557.46,-866.8"/>
+<text xml:space="preserve" text-anchor="start" x="1250.66" y="-806.8" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
+<text xml:space="preserve" text-anchor="start" x="1030.6" y="-783.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
+<text xml:space="preserve" text-anchor="start" x="1153.94" y="-765.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
+<text xml:space="preserve" text-anchor="start" x="1045.2" y="-747.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
+<text xml:space="preserve" text-anchor="start" x="1102.71" y="-729.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
 </g>
 <!-- entities -->
-<g id="node8" class="node">
+<g id="node6" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2899.99,-544 2349.73,-544 2349.73,-364 2899.99,-364 2899.99,-544"/>
-<text xml:space="preserve" text-anchor="start" x="2558.18" y="-493" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="2429.83" y="-470" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="2419.82" y="-452" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2369.79" y="-434" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2489.42" y="-416" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="2584.01" y="-398" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2009.13,-544 1458.87,-544 1458.87,-364 2009.13,-364 2009.13,-544"/>
+<text xml:space="preserve" text-anchor="start" x="1667.32" y="-493" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="1538.97" y="-470" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="1528.96" y="-452" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1478.93" y="-434" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1598.56" y="-416" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="1693.15" y="-398" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- asset_generation -->
-<g id="node9" class="node">
+<g id="node7" class="node">
 <title>asset_generation</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1163.89,-544 687.82,-544 687.82,-364 1163.89,-364 1163.89,-544"/>
-<text xml:space="preserve" text-anchor="start" x="850.84" y="-484" font-family="Arial" font-size="20.00" fill="#eff6ff">生成能力与远端执行</text>
-<text xml:space="preserve" text-anchor="start" x="713.32" y="-461" font-family="Arial" font-size="15.00" fill="#bfdbfe">能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生</text>
-<text xml:space="preserve" text-anchor="start" x="796.22" y="-443" font-family="Arial" font-size="15.00" fill="#bfdbfe">graph。Toolkit 侧复用 Node.js、Effect 和</text>
-<text xml:space="preserve" text-anchor="start" x="707.88" y="-425" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地</text>
-<text xml:space="preserve" text-anchor="start" x="890.44" y="-407" font-family="Arial" font-size="15.00" fill="#bfdbfe">ComfyUI。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="512.04,-544 35.96,-544 35.96,-364 512.04,-364 512.04,-544"/>
+<text xml:space="preserve" text-anchor="start" x="198.99" y="-484" font-family="Arial" font-size="20.00" fill="#eff6ff">生成能力与远端执行</text>
+<text xml:space="preserve" text-anchor="start" x="61.46" y="-461" font-family="Arial" font-size="15.00" fill="#bfdbfe">能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生</text>
+<text xml:space="preserve" text-anchor="start" x="144.36" y="-443" font-family="Arial" font-size="15.00" fill="#bfdbfe">graph。Toolkit 侧复用 Node.js、Effect 和</text>
+<text xml:space="preserve" text-anchor="start" x="56.02" y="-425" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地</text>
+<text xml:space="preserve" text-anchor="start" x="238.58" y="-407" font-family="Arial" font-size="15.00" fill="#bfdbfe">ComfyUI。</text>
+</g>
+<!-- asset_processing -->
+<g id="node8" class="node">
+<title>asset_processing</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1262.11,-544 621.89,-544 621.89,-364 1262.11,-364 1262.11,-544"/>
+<text xml:space="preserve" text-anchor="start" x="825.31" y="-466" font-family="Arial" font-size="20.00" fill="#eff6ff">贴图合成、产物校验与切片预览</text>
+<text xml:space="preserve" text-anchor="start" x="641.94" y="-443" font-family="Arial" font-size="15.00" fill="#bfdbfe">按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有</text>
+<text xml:space="preserve" text-anchor="start" x="806.95" y="-425" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument 并复用 CPU renderer。</text>
+</g>
+<!-- asset_candidates -->
+<g id="node9" class="node">
+<title>asset_candidates</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2622.65,-1491.8 1657.35,-1491.8 1657.35,-1311.8 2622.65,-1311.8 2622.65,-1491.8"/>
+<text xml:space="preserve" text-anchor="start" x="2081.66" y="-1404.8" font-family="Arial" font-size="20.00" fill="#eff6ff">工程外字节暂存</text>
+<text xml:space="preserve" text-anchor="start" x="1677.41" y="-1381.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</text>
 </g>
 <!-- renderer -->
 <g id="node10" class="node">
 <title>renderer</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="562.71,-220 15,-220 15,-40 562.71,-40 562.71,-220"/>
-<text xml:space="preserve" text-anchor="start" x="194.94" y="-160" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas CPU 渲染引擎</text>
-<text xml:space="preserve" text-anchor="start" x="270.1" y="-137" font-family="Arial" font-size="15.00" fill="#bfdbfe">结构化</text>
-<text xml:space="preserve" text-anchor="start" x="51.29" y="-119" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经</text>
-<text xml:space="preserve" text-anchor="start" x="178.82" y="-101" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit/Skia CPU surface 输出</text>
-<text xml:space="preserve" text-anchor="start" x="35.06" y="-83" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1215.85,-220 668.15,-220 668.15,-40 1215.85,-40 1215.85,-220"/>
+<text xml:space="preserve" text-anchor="start" x="848.08" y="-160" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas CPU 渲染引擎</text>
+<text xml:space="preserve" text-anchor="start" x="923.25" y="-137" font-family="Arial" font-size="15.00" fill="#bfdbfe">结构化</text>
+<text xml:space="preserve" text-anchor="start" x="704.43" y="-119" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经</text>
+<text xml:space="preserve" text-anchor="start" x="831.96" y="-101" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit/Skia CPU surface 输出</text>
+<text xml:space="preserve" text-anchor="start" x="688.2" y="-83" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。</text>
 </g>
 <!-- logic&#45;&gt;logic_1 -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1637.86,-1311.95C1637.86,-1276.63 1637.86,-1235.84 1637.86,-1199.58"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1640.48,-1200.01 1637.86,-1192.51 1635.23,-1200.01 1640.48,-1200.01"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1284,-1311.95C1284,-1276.63 1284,-1235.84 1284,-1199.58"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1286.63,-1200.01 1284,-1192.51 1281.38,-1200.01 1286.63,-1200.01"/>
 </g>
 <!-- logic_1&#45;&gt;assets -->
 <g id="edge2" class="edge">
 <title>logic_1&#45;&gt;assets</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1460.16,-1009.67C1374.18,-966.64 1270.98,-914.99 1183.82,-871.37"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1185.22,-869.13 1177.34,-868.12 1182.87,-873.83 1185.22,-869.13"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1336.58,-926.8 1336.58,-949.6 1459.27,-949.6 1459.27,-926.8 1336.58,-926.8"/>
-<text xml:space="preserve" text-anchor="start" x="1339.58" y="-932.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">工作区装配及命令分发</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1085.81,-1014.94C981,-970.7 852.05,-916.27 744.13,-870.72"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="745.47,-868.44 737.54,-867.94 743.43,-873.27 745.47,-868.44"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="926.79,-926.8 926.79,-949.6 1084.48,-949.6 1084.48,-926.8 926.79,-926.8"/>
+<text xml:space="preserve" text-anchor="start" x="929.79" y="-932.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">固定候选并交付工程提交回执</text>
 </g>
 <!-- logic_1&#45;&gt;editing -->
 <g id="edge3" class="edge">
 <title>logic_1&#45;&gt;editing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1774.81,-1009.67C1840.66,-966.9 1919.64,-915.61 1986.55,-872.16"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1987.67,-874.56 1992.53,-868.28 1984.81,-870.16 1987.67,-874.56"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1899.67,-926.8 1899.67,-949.6 2223.86,-949.6 2223.86,-926.8 1899.67,-926.8"/>
-<text xml:space="preserve" text-anchor="start" x="1902.67" y="-932.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令</text>
-</g>
-<!-- logic_1&#45;&gt;asset_processing -->
-<g id="edge4" class="edge">
-<title>logic_1&#45;&gt;asset_processing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1389.44,-1077.67C1085.59,-1047.43 594.4,-982.12 454.84,-866.8 360.38,-788.75 319.23,-648.86 301.61,-554.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="304.23,-553.73 300.31,-546.81 299.06,-554.66 304.23,-553.73"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="454.84,-765.4 454.84,-788.2 565.86,-788.2 565.86,-765.4 454.84,-765.4"/>
-<text xml:space="preserve" text-anchor="start" x="457.84" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享工作区处理服务</text>
-</g>
-<!-- logic_1&#45;&gt;asset_candidates -->
-<g id="edge5" class="edge">
-<title>logic_1&#45;&gt;asset_candidates</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1646.18,-1009.65C1654.86,-925.85 1670.36,-797.05 1692.84,-686.8 1701.83,-642.68 1714.61,-594.59 1726.39,-553.71"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1728.87,-554.59 1728.44,-546.65 1723.83,-553.13 1728.87,-554.59"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1692.84,-765.4 1692.84,-788.2 1803.86,-788.2 1803.86,-765.4 1692.84,-765.4"/>
-<text xml:space="preserve" text-anchor="start" x="1695.84" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享工作区暂存服务</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1284,-1009.67C1284,-968.47 1284,-919.36 1284,-876.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1286.63,-877.16 1284,-869.66 1281.38,-877.16 1286.63,-877.16"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1284,-926.8 1284,-949.6 1608.19,-949.6 1608.19,-926.8 1284,-926.8"/>
+<text xml:space="preserve" text-anchor="start" x="1287" y="-932.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令</text>
 </g>
 <!-- logic_1&#45;&gt;entities -->
-<g id="edge6" class="edge">
+<g id="edge4" class="edge">
 <title>logic_1&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1886.23,-1055.29C2096.94,-1013.87 2377.72,-946.1 2459.86,-866.8 2547.05,-782.63 2589.39,-646.35 2609.08,-553.82"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2611.63,-554.45 2610.58,-546.57 2606.49,-553.38 2611.63,-554.45"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2570.44,-765.4 2570.44,-788.2 2865.07,-788.2 2865.07,-765.4 2570.44,-765.4"/>
-<text xml:space="preserve" text-anchor="start" x="2573.44" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 主动重读实体；WorkspaceServices 读取状态</text>
-</g>
-<!-- assets&#45;&gt;asset_processing -->
-<g id="edge8" class="edge">
-<title>assets&#45;&gt;asset_processing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M792.39,-686.92C747.83,-667.3 701,-646.5 657.47,-626.8 601.99,-601.69 542.04,-574 486.94,-548.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="488.08,-545.95 480.17,-545.16 485.86,-550.71 488.08,-545.95"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="657.47,-604 657.47,-626.8 931.86,-626.8 931.86,-604 657.47,-604"/>
-<text xml:space="preserve" text-anchor="start" x="660.47" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付候选文件组与验收要求，或选定图片与切片参数</text>
-</g>
-<!-- assets&#45;&gt;asset_candidates -->
-<g id="edge9" class="edge">
-<title>assets&#45;&gt;asset_candidates</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1171.07,-686.85C1227.74,-659.08 1291.28,-629.16 1350.49,-604 1395.86,-584.72 1444.66,-565.53 1492.16,-547.66"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1493.02,-550.14 1499.12,-545.05 1491.18,-545.23 1493.02,-550.14"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1350.49,-604 1350.49,-626.8 1554.86,-626.8 1554.86,-604 1350.49,-604"/>
-<text xml:space="preserve" text-anchor="start" x="1353.49" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">持有暂存标识并按候选寿命读取与释放</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1482.23,-1051.66C1538.81,-1029.34 1595.71,-996.78 1635,-949.6 1727.97,-837.96 1742.02,-663.31 1740.39,-554.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1743.02,-554.31 1740.25,-546.87 1737.77,-554.42 1743.02,-554.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1732.8,-765.4 1732.8,-788.2 2027.43,-788.2 2027.43,-765.4 1732.8,-765.4"/>
+<text xml:space="preserve" text-anchor="start" x="1735.8" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 主动重读实体；WorkspaceServices 读取状态</text>
 </g>
 <!-- assets&#45;&gt;asset_generation -->
-<g id="edge7" class="edge">
+<g id="edge5" class="edge">
 <title>assets&#45;&gt;asset_generation</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M977.18,-686.87C968.04,-645.58 957.14,-596.35 947.75,-553.9"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="950.36,-553.54 946.17,-546.79 945.23,-554.68 950.36,-553.54"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="963.49,-604 963.49,-626.8 1121.18,-626.8 1121.18,-604 963.49,-604"/>
-<text xml:space="preserve" text-anchor="start" x="966.49" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">将生成及评阅委托给能力入口</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M454.69,-686.87C422.04,-644.97 383.02,-594.9 349.61,-552.03"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="351.77,-550.52 345.09,-546.22 347.63,-553.75 351.77,-550.52"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="406.5,-604 406.5,-626.8 587.53,-626.8 587.53,-604 406.5,-604"/>
+<text xml:space="preserve" text-anchor="start" x="409.5" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用生成和评阅的输入与结果合同</text>
+</g>
+<!-- assets&#45;&gt;asset_processing -->
+<g id="edge6" class="edge">
+<title>assets&#45;&gt;asset_processing</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M639.88,-686.87C695.26,-644.36 761.61,-593.44 818.01,-550.16"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="819.5,-552.32 823.85,-545.67 816.31,-548.16 819.5,-552.32"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="745.53,-604 745.53,-626.8 879.89,-626.8 879.89,-604 745.53,-604"/>
+<text xml:space="preserve" text-anchor="start" x="748.53" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用候选测量及预览合同</text>
 </g>
 <!-- editing&#45;&gt;entities -->
-<g id="edge10" class="edge">
+<g id="edge7" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2260.14,-686.87C2299.67,-659.89 2343.5,-630.41 2384.16,-604 2411.8,-586.05 2441.48,-567.27 2470.23,-549.34"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2471.57,-551.6 2476.55,-545.41 2468.79,-547.15 2471.57,-551.6"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2384.16,-604 2384.16,-626.8 2541.86,-626.8 2541.86,-604 2384.16,-604"/>
-<text xml:space="preserve" text-anchor="start" x="2387.16" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">编辑候选经唯一实体入口提交</text>
-</g>
-<!-- asset_processing&#45;&gt;renderer -->
-<g id="edge12" class="edge">
-<title>asset_processing&#45;&gt;renderer</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M288.86,-364.16C288.86,-322.63 288.86,-273.02 288.86,-230.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="291.48,-230.36 288.86,-222.86 286.23,-230.36 291.48,-230.36"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="288.86,-281.2 288.86,-304 430.23,-304 430.23,-281.2 288.86,-281.2"/>
-<text xml:space="preserve" text-anchor="start" x="291.86" y="-287" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用 Canvas CPU 预览</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1408.75,-686.87C1468.5,-644.27 1540.1,-593.23 1600.89,-549.89"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1602.35,-552.08 1606.93,-545.59 1599.3,-547.8 1602.35,-552.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1522.49,-604 1522.49,-626.8 1680.19,-626.8 1680.19,-604 1522.49,-604"/>
+<text xml:space="preserve" text-anchor="start" x="1525.49" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">编辑候选经唯一实体入口提交</text>
 </g>
 <!-- asset_generation&#45;&gt;logic_2 -->
-<g id="edge11" class="edge">
+<g id="edge8" class="edge">
 <title>asset_generation&#45;&gt;logic_2</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M925.86,-364.16C925.86,-322.63 925.86,-273.02 925.86,-230.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="928.48,-230.36 925.86,-222.86 923.23,-230.36 928.48,-230.36"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="925.86,-281.2 925.86,-304 1095.22,-304 1095.22,-281.2 925.86,-281.2"/>
-<text xml:space="preserve" text-anchor="start" x="928.86" y="-287" font-family="Arial" font-size="14.00" fill="#c9c9c9">注入的公开配置与独立凭据端口</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M274,-364.16C274,-322.63 274,-273.02 274,-230.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="276.63,-230.36 274,-222.86 271.38,-230.36 276.63,-230.36"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="274,-281.2 274,-304 443.37,-304 443.37,-281.2 274,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="277" y="-287" font-family="Arial" font-size="14.00" fill="#c9c9c9">注入的公开配置与独立凭据端口</text>
+</g>
+<!-- asset_processing&#45;&gt;renderer -->
+<g id="edge9" class="edge">
+<title>asset_processing&#45;&gt;renderer</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M942,-364.16C942,-322.63 942,-273.02 942,-230.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="944.63,-230.36 942,-222.86 939.38,-230.36 944.63,-230.36"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="942,-281.2 942,-304 1083.37,-304 1083.37,-281.2 942,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="945" y="-287" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用 Canvas CPU 预览</text>
 </g>
 </g>
 </svg>
@@ -6418,265 +6869,330 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="8194pt" height="983pt"
- viewBox="0.00 0.00 8194.00 983.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 968.25)">
+<svg width="8540pt" height="1608pt"
+ viewBox="0.00 0.00 8540.00 1608.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1593.25)">
 <g id="clust1" class="cluster">
 <title>cluster_asset_generation</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="8,-8 8,-945.2 1827,-945.2 1827,-8 8,-8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-932.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">生成能力与远端执行</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-625 8,-1570.2 1827,-1570.2 1827,-625 8,-625"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-1557.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">生成能力与远端执行</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_host</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="5562,-672 5562,-937.2 6178,-937.2 6178,-672 5562,-672"/>
-<text xml:space="preserve" text-anchor="start" x="5570" y="-924.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="6221,-1297 6221,-1562.2 6837,-1562.2 6837,-1297 6221,-1297"/>
+<text xml:space="preserve" text-anchor="start" x="6229" y="-1549.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_assets</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="3050,-8 3050,-613.2 6353,-613.2 6353,-8 3050,-8"/>
-<text xml:space="preserve" text-anchor="start" x="3058" y="-600.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">生成任务与候选选择</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="3050,-625 3050,-1238.2 6353,-1238.2 6353,-625 3050,-625"/>
+<text xml:space="preserve" text-anchor="start" x="3058" y="-1225.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">生成任务与候选选择</text>
 </g>
 <g id="clust4" class="cluster">
 <title>cluster_editing</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="6698,-340 6698,-605.2 7240,-605.2 7240,-340 6698,-340"/>
-<text xml:space="preserve" text-anchor="start" x="6706" y="-592.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">编辑业务</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="7645,-633 7645,-898.2 8365,-898.2 8365,-633 7645,-633"/>
+<text xml:space="preserve" text-anchor="start" x="7653" y="-885.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">编辑业务</text>
 </g>
 <g id="clust5" class="cluster">
+<title>cluster_asset_processing</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="6361,-625 6361,-906.2 7555,-906.2 7555,-625 6361,-625"/>
+<text xml:space="preserve" text-anchor="start" x="6369" y="-893.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">贴图合成、产物校验与切片预览</text>
+</g>
+<g id="clust6" class="cluster">
 <title>cluster_entities</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="6361,-16 6361,-281.2 7577,-281.2 7577,-16 6361,-16"/>
-<text xml:space="preserve" text-anchor="start" x="6369" y="-268.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">第二层：工程实体</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="7286,-8 7286,-273.2 8502,-273.2 8502,-8 7286,-8"/>
+<text xml:space="preserve" text-anchor="start" x="7294" y="-260.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">第二层：工程实体</text>
 </g>
 <!-- entry -->
 <g id="node1" class="node">
 <title>entry</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1787.13,-884 996.87,-884 996.87,-704 1787.13,-704 1787.13,-884"/>
-<text xml:space="preserve" text-anchor="start" x="1316.99" y="-797" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
-<text xml:space="preserve" text-anchor="start" x="1016.93" y="-774" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1177.38,-1509 374.62,-1509 374.62,-1329 1177.38,-1329 1177.38,-1509"/>
+<text xml:space="preserve" text-anchor="start" x="700.99" y="-1422" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="394.68" y="-1399" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
 </g>
 <!-- workflows -->
 <g id="node2" class="node">
 <title>workflows</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="555.86,-552 48.14,-552 48.14,-372 555.86,-372 555.86,-552"/>
-<text xml:space="preserve" text-anchor="start" x="243.66" y="-492" font-family="Arial" font-size="20.00" fill="#eff6ff">生产工作流绑定</text>
-<text xml:space="preserve" text-anchor="start" x="220.73" y="-469" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式提供者和 workflowId</text>
-<text xml:space="preserve" text-anchor="start" x="104.02" y="-451" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub</text>
-<text xml:space="preserve" text-anchor="start" x="127.38" y="-433" font-family="Arial" font-size="15.00" fill="#bfdbfe">用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud</text>
-<text xml:space="preserve" text-anchor="start" x="68.19" y="-415" font-family="Arial" font-size="15.00" fill="#bfdbfe">核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="555.86,-1177 48.14,-1177 48.14,-997 555.86,-997 555.86,-1177"/>
+<text xml:space="preserve" text-anchor="start" x="243.66" y="-1117" font-family="Arial" font-size="20.00" fill="#eff6ff">生产工作流绑定</text>
+<text xml:space="preserve" text-anchor="start" x="220.73" y="-1094" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式提供者和 workflowId</text>
+<text xml:space="preserve" text-anchor="start" x="104.02" y="-1076" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub</text>
+<text xml:space="preserve" text-anchor="start" x="127.38" y="-1058" font-family="Arial" font-size="15.00" fill="#bfdbfe">用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud</text>
+<text xml:space="preserve" text-anchor="start" x="68.19" y="-1040" font-family="Arial" font-size="15.00" fill="#bfdbfe">核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。</text>
 </g>
 <!-- transport -->
 <g id="node3" class="node">
 <title>transport</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1787.13,-552 996.87,-552 996.87,-372 1787.13,-372 1787.13,-552"/>
-<text xml:space="preserve" text-anchor="start" x="1301.99" y="-483" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
-<text xml:space="preserve" text-anchor="start" x="1195.67" y="-460" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
-<text xml:space="preserve" text-anchor="start" x="1303.23" y="-442" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
-<text xml:space="preserve" text-anchor="start" x="1016.93" y="-424" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1787.13,-1177 996.87,-1177 996.87,-997 1787.13,-997 1787.13,-1177"/>
+<text xml:space="preserve" text-anchor="start" x="1301.99" y="-1108" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="1195.67" y="-1085" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="1303.23" y="-1067" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="1016.93" y="-1049" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
 </g>
 <!-- capabilities -->
 <g id="node4" class="node">
 <title>capabilities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1351.42,-228 98.58,-228 98.58,-48 1351.42,-48 1351.42,-228"/>
-<text xml:space="preserve" text-anchor="start" x="649.99" y="-141" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
-<text xml:space="preserve" text-anchor="start" x="118.63" y="-118" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义原图、风格参考或遮罩的输入角色、必需输出、可选候选分组及可声明的质量要求。单张贴图、序列帧和互相依赖的模型文件组各由对应能力确定成员。按工作流交付的输出角色组装并检查完整性，再交给本地校验。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1126.4,-845 173.6,-845 173.6,-665 1126.4,-665 1126.4,-845"/>
+<text xml:space="preserve" text-anchor="start" x="574.99" y="-758" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
+<text xml:space="preserve" text-anchor="start" x="193.66" y="-735" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</text>
 </g>
 <!-- asset_commands -->
 <g id="node5" class="node">
 <title>asset_commands</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6146.36,-884 5593.64,-884 5593.64,-704 6146.36,-704 6146.36,-884"/>
-<text xml:space="preserve" text-anchor="start" x="5754.98" y="-806" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 资产命令与工程提交协调</text>
-<text xml:space="preserve" text-anchor="start" x="5613.7" y="-783" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享</text>
-<text xml:space="preserve" text-anchor="start" x="5638.69" y="-765" font-family="Arial" font-size="15.00" fill="#bfdbfe">Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6805.36,-1509 6252.64,-1509 6252.64,-1329 6805.36,-1329 6805.36,-1509"/>
+<text xml:space="preserve" text-anchor="start" x="6413.98" y="-1431" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 资产命令与工程提交协调</text>
+<text xml:space="preserve" text-anchor="start" x="6272.7" y="-1408" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享</text>
+<text xml:space="preserve" text-anchor="start" x="6297.69" y="-1390" font-family="Arial" font-size="15.00" fill="#bfdbfe">Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</text>
 </g>
 <!-- scheduler -->
 <g id="node6" class="node">
 <title>scheduler</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4355.68,-552 3090.32,-552 3090.32,-372 4355.68,-372 4355.68,-552"/>
-<text xml:space="preserve" text-anchor="start" x="3689.66" y="-483" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
-<text xml:space="preserve" text-anchor="start" x="3514.61" y="-460" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
-<text xml:space="preserve" text-anchor="start" x="3684.23" y="-442" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
-<text xml:space="preserve" text-anchor="start" x="3110.38" y="-424" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4355.68,-1177 3090.32,-1177 3090.32,-997 4355.68,-997 4355.68,-1177"/>
+<text xml:space="preserve" text-anchor="start" x="3689.66" y="-1108" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
+<text xml:space="preserve" text-anchor="start" x="3514.61" y="-1085" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
+<text xml:space="preserve" text-anchor="start" x="3684.23" y="-1067" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
+<text xml:space="preserve" text-anchor="start" x="3110.38" y="-1049" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
 </g>
 <!-- confirmation -->
 <g id="node7" class="node">
 <title>confirmation</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5630.67,-552 4465.33,-552 4465.33,-372 5630.67,-372 5630.67,-552"/>
-<text xml:space="preserve" text-anchor="start" x="4989.66" y="-465" font-family="Arial" font-size="20.00" fill="#eff6ff">候选确认与保留</text>
-<text xml:space="preserve" text-anchor="start" x="4485.39" y="-442" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5630.67,-1177 4465.33,-1177 4465.33,-997 5630.67,-997 5630.67,-1177"/>
+<text xml:space="preserve" text-anchor="start" x="4989.66" y="-1090" font-family="Arial" font-size="20.00" fill="#eff6ff">候选确认与保留</text>
+<text xml:space="preserve" text-anchor="start" x="4485.39" y="-1067" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。</text>
 </g>
 <!-- review -->
 <g id="node8" class="node">
 <title>review</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6313.36,-552 5740.64,-552 5740.64,-372 6313.36,-372 6313.36,-552"/>
-<text xml:space="preserve" text-anchor="start" x="5951.99" y="-474" font-family="Arial" font-size="20.00" fill="#eff6ff">选定候选的只读操作</text>
-<text xml:space="preserve" text-anchor="start" x="5908.23" y="-451" font-family="Arial" font-size="15.00" fill="#bfdbfe">按候选身份读取已校验图片。切片预览交付</text>
-<text xml:space="preserve" text-anchor="start" x="5760.7" y="-433" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6313.36,-1177 5740.64,-1177 5740.64,-997 6313.36,-997 6313.36,-1177"/>
+<text xml:space="preserve" text-anchor="start" x="5951.99" y="-1099" font-family="Arial" font-size="20.00" fill="#eff6ff">选定候选的只读操作</text>
+<text xml:space="preserve" text-anchor="start" x="5908.23" y="-1076" font-family="Arial" font-size="15.00" fill="#bfdbfe">按候选身份读取已校验图片。切片预览交付</text>
+<text xml:space="preserve" text-anchor="start" x="5760.7" y="-1058" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。</text>
 </g>
 <!-- contracts -->
 <g id="node9" class="node">
 <title>contracts</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5486.89,-228 4609.11,-228 4609.11,-48 5486.89,-48 5486.89,-228"/>
-<text xml:space="preserve" text-anchor="start" x="4989.66" y="-150" font-family="Arial" font-size="20.00" fill="#eff6ff">任务与候选合同</text>
-<text xml:space="preserve" text-anchor="start" x="4930.86" y="-127" font-family="Arial" font-size="15.00" fill="#bfdbfe">taskId 查询一次生成执行。candidateId</text>
-<text xml:space="preserve" text-anchor="start" x="4629.17" y="-109" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择一件已经通过校验的候选。候选记录成员角色与暂存标识，整个文件组作为一个选择和导入单位。生成诊断、候选可用性与工程提交回执各自交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5359.36,-845 4736.64,-845 4736.64,-665 5359.36,-665 5359.36,-845"/>
+<text xml:space="preserve" text-anchor="start" x="4989.66" y="-776" font-family="Arial" font-size="20.00" fill="#eff6ff">任务与候选合同</text>
+<text xml:space="preserve" text-anchor="start" x="4930.86" y="-753" font-family="Arial" font-size="15.00" fill="#bfdbfe">taskId 查询一次生成执行。candidateId</text>
+<text xml:space="preserve" text-anchor="start" x="4804.2" y="-735" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品</text>
+<text xml:space="preserve" text-anchor="start" x="4756.69" y="-717" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</text>
 </g>
 <!-- asset_import -->
 <g id="node10" class="node">
 <title>asset_import</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7207.85,-552 6730.15,-552 6730.15,-372 7207.85,-372 7207.85,-552"/>
-<text xml:space="preserve" text-anchor="start" x="6902.32" y="-483" font-family="Arial" font-size="20.00" fill="#eff6ff">工程资产导入准备</text>
-<text xml:space="preserve" text-anchor="start" x="6760.2" y="-460" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费已校验的具名文件组、目标工程相对路径和写入意图。按真实 CreatAI</text>
-<text xml:space="preserve" text-anchor="start" x="6796.87" y="-442" font-family="Arial" font-size="15.00" fill="#bfdbfe">格式与目录基准准备统一 EntityChange，包含资源、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="6750.21" y="-424" font-family="Arial" font-size="15.00" fill="#bfdbfe">和由明确意图要求的引用操作。复用现有实体提交，返回实际重读的资源身份。</text>
-</g>
-<!-- transaction -->
-<g id="node11" class="node">
-<title>transaction</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7545.41,-228 6392.59,-228 6392.59,-48 7545.41,-48 7545.41,-228"/>
-<text xml:space="preserve" text-anchor="start" x="6910.66" y="-159" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
-<text xml:space="preserve" text-anchor="start" x="6863.53" y="-136" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
-<text xml:space="preserve" text-anchor="start" x="6412.64" y="-118" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
-<text xml:space="preserve" text-anchor="start" x="6763.96" y="-100" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8332.64,-845 7677.36,-845 7677.36,-665 8332.64,-665 8332.64,-845"/>
+<text xml:space="preserve" text-anchor="start" x="7938.32" y="-776" font-family="Arial" font-size="20.00" fill="#eff6ff">工程资产导入准备</text>
+<text xml:space="preserve" text-anchor="start" x="7837.88" y="-753" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一</text>
+<text xml:space="preserve" text-anchor="start" x="7697.42" y="-735" font-family="Arial" font-size="15.00" fill="#bfdbfe">EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片</text>
+<text xml:space="preserve" text-anchor="start" x="7846.64" y="-717" font-family="Arial" font-size="15.00" fill="#bfdbfe">GUID 与同一原生切片向量，以实体重读交付实际结果。</text>
 </g>
 <!-- inspection -->
-<g id="node12" class="node">
+<g id="node11" class="node">
 <title>inspection</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8130.03,-884 7673.97,-884 7673.97,-704 8130.03,-704 8130.03,-884"/>
-<text xml:space="preserve" text-anchor="start" x="7843.66" y="-806" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性内容校验</text>
-<text xml:space="preserve" text-anchor="start" x="7694.03" y="-783" font-family="Arial" font-size="15.00" fill="#bfdbfe">按已分组的成员和要求解码并交付实测信息。图片核对格式、尺寸和 alpha</text>
-<text xml:space="preserve" text-anchor="start" x="7695.71" y="-765" font-family="Arial" font-size="15.00" fill="#bfdbfe">像素。音视频和模型组根据发布格式及真实产物选择解码与引用校验能力。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6953.36,-845 6400.64,-845 6400.64,-665 6953.36,-665 6953.36,-845"/>
+<text xml:space="preserve" text-anchor="start" x="6593.65" y="-776" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性合成与内容校验</text>
+<text xml:space="preserve" text-anchor="start" x="6507.37" y="-753" font-family="Arial" font-size="15.00" fill="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张</text>
+<text xml:space="preserve" text-anchor="start" x="6486.12" y="-735" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha</text>
+<text xml:space="preserve" text-anchor="start" x="6420.7" y="-717" font-family="Arial" font-size="15.00" fill="#bfdbfe">与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</text>
 </g>
 <!-- slice -->
-<g id="node13" class="node">
+<g id="node12" class="node">
 <title>slice</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8164.2,-552 7639.8,-552 7639.8,-372 8164.2,-372 8164.2,-552"/>
-<text xml:space="preserve" text-anchor="start" x="7823.64" y="-483" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
-<text xml:space="preserve" text-anchor="start" x="7739.45" y="-460" font-family="Arial" font-size="15.00" fill="#bfdbfe">用候选图片、slicedBorderLB/RT、slicedRectLB/RT</text>
-<text xml:space="preserve" text-anchor="start" x="7659.85" y="-442" font-family="Arial" font-size="15.00" fill="#bfdbfe">和目标尺寸装配 CanvasDocument。文档内临时引用绑定实际图片字节。唯一 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="7815.72" y="-424" font-family="Arial" font-size="15.00" fill="#bfdbfe">renderer 交付多尺寸 PNG。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7514.93,-845 7063.07,-845 7063.07,-665 7514.93,-665 7514.93,-845"/>
+<text xml:space="preserve" text-anchor="start" x="7210.64" y="-776" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
+<text xml:space="preserve" text-anchor="start" x="7083.13" y="-753" font-family="Arial" font-size="15.00" fill="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="7091.44" y="-735" font-family="Arial" font-size="15.00" fill="#bfdbfe">及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer</text>
+<text xml:space="preserve" text-anchor="start" x="7233.16" y="-717" font-family="Arial" font-size="15.00" fill="#bfdbfe">交付多尺寸 PNG。</text>
+</g>
+<!-- transaction -->
+<g id="node13" class="node">
+<title>transaction</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8470.41,-220 7317.59,-220 7317.59,-40 8470.41,-40 8470.41,-220"/>
+<text xml:space="preserve" text-anchor="start" x="7835.66" y="-151" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
+<text xml:space="preserve" text-anchor="start" x="7788.53" y="-128" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
+<text xml:space="preserve" text-anchor="start" x="7337.64" y="-110" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
+<text xml:space="preserve" text-anchor="start" x="7688.96" y="-92" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
 </g>
 <!-- storage -->
 <g id="node14" class="node">
 <title>storage</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8148.36,-228 7655.64,-228 7655.64,-48 8148.36,-48 8148.36,-228"/>
-<text xml:space="preserve" text-anchor="start" x="7818.65" y="-150" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
-<text xml:space="preserve" text-anchor="start" x="7675.69" y="-127" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="7779.48" y="-109" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7408.36,-1509 6915.64,-1509 6915.64,-1329 7408.36,-1329 7408.36,-1509"/>
+<text xml:space="preserve" text-anchor="start" x="7078.65" y="-1431" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
+<text xml:space="preserve" text-anchor="start" x="6935.69" y="-1408" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="7039.48" y="-1390" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
 </g>
 <!-- runninghub -->
 <g id="node15" class="node">
 <title>runninghub</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2424.86,-228 1867.14,-228 1867.14,-48 2424.86,-48 2424.86,-228"/>
-<text xml:space="preserve" text-anchor="start" x="2029.29" y="-159" font-family="Arial" font-size="20.00" fill="#eff6ff">RunningHub 原生 ComfyUI</text>
-<text xml:space="preserve" text-anchor="start" x="1963.86" y="-136" font-family="Arial" font-size="15.00" fill="#bfdbfe">执行已验证的原生 API graph。使用 /proxy 或 /proxy&#45;plus 的</text>
-<text xml:space="preserve" text-anchor="start" x="2034.7" y="-118" font-family="Arial" font-size="15.00" fill="#bfdbfe">upload/image、prompt、history 和</text>
-<text xml:space="preserve" text-anchor="start" x="1887.2" y="-100" font-family="Arial" font-size="15.00" fill="#bfdbfe">view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2424.86,-845 1867.14,-845 1867.14,-665 2424.86,-665 2424.86,-845"/>
+<text xml:space="preserve" text-anchor="start" x="2029.29" y="-776" font-family="Arial" font-size="20.00" fill="#eff6ff">RunningHub 原生 ComfyUI</text>
+<text xml:space="preserve" text-anchor="start" x="1963.86" y="-753" font-family="Arial" font-size="15.00" fill="#bfdbfe">执行已验证的原生 API graph。使用 /proxy 或 /proxy&#45;plus 的</text>
+<text xml:space="preserve" text-anchor="start" x="2034.7" y="-735" font-family="Arial" font-size="15.00" fill="#bfdbfe">upload/image、prompt、history 和</text>
+<text xml:space="preserve" text-anchor="start" x="1887.2" y="-717" font-family="Arial" font-size="15.00" fill="#bfdbfe">view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。</text>
 </g>
 <!-- comfy_cloud -->
 <g id="node16" class="node">
 <title>comfy_cloud</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2959.61,-228 2534.39,-228 2534.39,-48 2959.61,-48 2959.61,-228"/>
-<text xml:space="preserve" text-anchor="start" x="2669.75" y="-150" font-family="Arial" font-size="20.00" fill="#eff6ff">官方 Comfy Cloud</text>
-<text xml:space="preserve" text-anchor="start" x="2554.86" y="-127" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过官方 Comfy API v2 执行工作流。使用 Bearer 凭据、assets</text>
-<text xml:space="preserve" text-anchor="start" x="2554.45" y="-109" font-family="Arial" font-size="15.00" fill="#bfdbfe">上传及下载、jobs 提交及查询。任务级取消以 job 的实际状态为准。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2959.61,-845 2534.39,-845 2534.39,-665 2959.61,-665 2959.61,-845"/>
+<text xml:space="preserve" text-anchor="start" x="2669.75" y="-767" font-family="Arial" font-size="20.00" fill="#eff6ff">官方 Comfy Cloud</text>
+<text xml:space="preserve" text-anchor="start" x="2554.86" y="-744" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过官方 Comfy API v2 执行工作流。使用 Bearer 凭据、assets</text>
+<text xml:space="preserve" text-anchor="start" x="2554.45" y="-726" font-family="Arial" font-size="15.00" fill="#bfdbfe">上传及下载、jobs 提交及查询。任务级取消以 job 的实际状态为准。</text>
+</g>
+<!-- asset_workflows -->
+<g id="node17" class="node">
+<title>asset_workflows</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="995.12,-522.2 304.88,-522.2 304.88,-342.2 995.12,-342.2 995.12,-522.2"/>
+<text xml:space="preserve" text-anchor="start" x="566.65" y="-453.2" font-family="Arial" font-size="20.00" fill="#eff6ff">资产工作流与模板资源</text>
+<text xml:space="preserve" text-anchor="start" x="619.58" y="-430.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">随 Toolkit</text>
+<text xml:space="preserve" text-anchor="start" x="324.94" y="-412.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">交付版本化九宫格底图和遮罩，声明含透明留白的源矩形、其中的主体矩形及四侧切片边距。生产工作流按提供者登记</text>
+<text xml:space="preserve" text-anchor="start" x="497.87" y="-394.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">API graph、实际节点、模型、角色映射与验证证据。</text>
+</g>
+<!-- change_plan -->
+<g id="node18" class="node">
+<title>change_plan</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7811.34,-522.2 6712.66,-522.2 6712.66,-342.2 7811.34,-342.2 7811.34,-522.2"/>
+<text xml:space="preserve" text-anchor="start" x="7203.66" y="-471.2" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="7159.47" y="-448.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="6732.72" y="-430.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
+<text xml:space="preserve" text-anchor="start" x="7152.38" y="-412.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
+<text xml:space="preserve" text-anchor="start" x="7139.05" y="-394.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
+<text xml:space="preserve" text-anchor="start" x="7012.36" y="-376.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
 </g>
 <!-- entry&#45;&gt;workflows -->
-<g id="edge3" class="edge">
+<g id="edge1" class="edge">
 <title>entry&#45;&gt;workflows</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M997.09,-752.93C861.19,-730.77 710.19,-696.59 578.63,-644 524.7,-622.44 470.18,-589.64 423.96,-557.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="425.57,-555.78 417.92,-553.66 422.58,-560.1 425.57,-555.78"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="578.63,-621.2 578.63,-644 748,-644 748,-621.2 578.63,-621.2"/>
-<text xml:space="preserve" text-anchor="start" x="581.63" y="-627" font-family="Arial" font-size="14.00" fill="#c9c9c9">选择并绑定已验证的具体工作流</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M648.35,-1329.13C583.27,-1283.82 504.1,-1228.7 437.89,-1182.6"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="439.6,-1180.6 431.95,-1178.47 436.6,-1184.91 439.6,-1180.6"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="553.21,-1246.2 553.21,-1269 722.58,-1269 722.58,-1246.2 553.21,-1246.2"/>
+<text xml:space="preserve" text-anchor="start" x="556.21" y="-1252" font-family="Arial" font-size="14.00" fill="#c9c9c9">选择并绑定已验证的具体工作流</text>
 </g>
 <!-- entry&#45;&gt;transport -->
-<g id="edge4" class="edge">
+<g id="edge2" class="edge">
 <title>entry&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1392,-704.13C1392,-660.3 1392,-607.28 1392,-562.14"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1394.63,-562.27 1392,-554.77 1389.38,-562.27 1394.63,-562.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1392,-621.2 1392,-644 1573.03,-644 1573.03,-621.2 1392,-621.2"/>
-<text xml:space="preserve" text-anchor="start" x="1395" y="-627" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付原生执行输入并接收远端输出</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M941.89,-1329.13C1026.98,-1283.55 1130.61,-1228.03 1216.98,-1181.76"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1218.04,-1184.17 1223.42,-1178.31 1215.57,-1179.54 1218.04,-1184.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1084,-1246.2 1084,-1269 1265.03,-1269 1265.03,-1246.2 1084,-1246.2"/>
+<text xml:space="preserve" text-anchor="start" x="1087" y="-1252" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付原生执行输入并接收远端输出</text>
 </g>
 <!-- entry&#45;&gt;capabilities -->
-<g id="edge5" class="edge">
+<g id="edge3" class="edge">
 <title>entry&#45;&gt;capabilities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M997.07,-724.5C934.73,-698.44 876.08,-662.57 830.98,-613.2 737.37,-510.74 720.31,-344.12 720.07,-238.13"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="722.69,-238.28 720.09,-230.77 717.44,-238.26 722.69,-238.28"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="830.98,-450.6 830.98,-473.4 942,-473.4 942,-450.6 830.98,-450.6"/>
-<text xml:space="preserve" text-anchor="start" x="833.98" y="-456.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">组装并验证候选成员</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M763.43,-1329.13C759.42,-1302.43 754.77,-1273.08 750,-1246.2 725.84,-1110.12 693.08,-953.82 671.74,-855.01"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="674.31,-854.48 670.16,-847.7 669.18,-855.59 674.31,-854.48"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="747.38,-1075.6 747.38,-1098.4 858.4,-1098.4 858.4,-1075.6 747.38,-1075.6"/>
+<text xml:space="preserve" text-anchor="start" x="750.38" y="-1081.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">组装并验证候选成员</text>
 </g>
 <!-- workflows&#45;&gt;capabilities -->
-<g id="edge8" class="edge">
+<g id="edge6" class="edge">
 <title>workflows&#45;&gt;capabilities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M418.71,-372.16C475.11,-329.22 542.86,-277.65 600.28,-233.94"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="601.52,-236.29 605.9,-229.66 598.34,-232.12 601.52,-236.29"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="526.18,-289.2 526.18,-312 660.54,-312 660.54,-289.2 526.18,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="529.18" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对能力角色与候选合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M395.72,-997.13C443.11,-952.19 500.68,-897.6 549.05,-851.73"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="550.59,-853.89 554.22,-846.82 546.97,-850.08 550.59,-853.89"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="476,-914.2 476,-937 610.36,-937 610.36,-914.2 476,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="479" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对能力角色与候选合同</text>
 </g>
 <!-- transport&#45;&gt;runninghub -->
-<g id="edge9" class="edge">
+<g id="edge7" class="edge">
 <title>transport&#45;&gt;runninghub</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1631.53,-372.08C1703.55,-344.19 1782.43,-312.49 1854,-281.2 1888.62,-266.06 1925.13,-249.11 1960.15,-232.32"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1961.16,-234.75 1966.78,-229.14 1958.88,-230.02 1961.16,-234.75"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1829.51,-289.2 1829.51,-312 2138.92,-312 2138.92,-289.2 1829.51,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="1832.51" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">原生代理上传、prompt、history、view 与公开模型事实</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1634.65,-997.02C1705.95,-969.41 1783.66,-937.87 1854,-906.2 1892.5,-888.86 1933.16,-868.99 1971.51,-849.49"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1972.5,-851.93 1977.99,-846.19 1970.12,-847.25 1972.5,-851.93"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1829.62,-914.2 1829.62,-937 2139.03,-937 2139.03,-914.2 1829.62,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="1832.62" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">原生代理上传、prompt、history、view 与公开模型事实</text>
 </g>
 <!-- transport&#45;&gt;comfy_cloud -->
-<g id="edge10" class="edge">
+<g id="edge8" class="edge">
 <title>transport&#45;&gt;comfy_cloud</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1786.94,-427.05C1996.82,-401.25 2256.85,-356.78 2480,-281.2 2517.37,-268.54 2555.81,-251.07 2591.46,-232.69"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2592.34,-235.19 2597.78,-229.4 2589.91,-230.53 2592.34,-235.19"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2451.96,-289.2 2451.96,-312 2714.71,-312 2714.71,-289.2 2451.96,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="2454.96" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">Comfy API v2 的 assets、jobs 与任务级取消</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1787.01,-1054.2C1997.21,-1029 2257.51,-984.43 2480,-906.2 2520.99,-891.79 2563.01,-871.28 2601.23,-850.03"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2602.46,-852.35 2607.71,-846.39 2599.89,-847.77 2602.46,-852.35"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2452.07,-914.2 2452.07,-937 2714.81,-937 2714.81,-914.2 2452.07,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="2455.07" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">Comfy API v2 的 assets、jobs 与任务级取消</text>
+</g>
+<!-- capabilities&#45;&gt;asset_workflows -->
+<g id="edge9" class="edge">
+<title>capabilities&#45;&gt;asset_workflows</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M650,-665.07C650,-623.87 650,-574.76 650,-532.37"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="652.63,-532.56 650,-525.06 647.38,-532.56 652.63,-532.56"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="650,-582.2 650,-605 831.03,-605 831.03,-582.2 650,-582.2"/>
+<text xml:space="preserve" text-anchor="start" x="653" y="-588" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取选定模板的底图、遮罩与几何</text>
 </g>
 <!-- asset_commands&#45;&gt;confirmation -->
-<g id="edge6" class="edge">
+<g id="edge4" class="edge">
 <title>asset_commands&#45;&gt;confirmation</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5648.37,-704.02C5534.13,-658.16 5394.91,-602.27 5279.31,-555.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5280.36,-553.46 5272.43,-553.1 5278.41,-558.33 5280.36,-553.46"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5483.65,-621.2 5483.65,-644 5641.34,-644 5641.34,-621.2 5483.65,-621.2"/>
-<text xml:space="preserve" text-anchor="start" x="5486.65" y="-627" font-family="Arial" font-size="14.00" fill="#c9c9c9">固定候选并交付工程提交回执</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6252.95,-1360.65C6088.18,-1326.04 5874.91,-1280.58 5686,-1238.2 5603.18,-1219.62 5514.45,-1199.12 5430.3,-1179.39"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5430.91,-1176.83 5423.01,-1177.68 5429.71,-1181.94 5430.91,-1176.83"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5823.71,-1246.2 5823.71,-1269 5981.41,-1269 5981.41,-1246.2 5823.71,-1246.2"/>
+<text xml:space="preserve" text-anchor="start" x="5826.71" y="-1252" font-family="Arial" font-size="14.00" fill="#c9c9c9">固定候选并交付工程提交回执</text>
 </g>
 <!-- asset_commands&#45;&gt;asset_import -->
-<g id="edge7" class="edge">
+<g id="edge5" class="edge">
 <title>asset_commands&#45;&gt;asset_import</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6146.26,-710.05C6322.78,-657.04 6549.75,-588.89 6720.58,-537.6"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6721.13,-540.17 6727.56,-535.5 6719.62,-535.14 6721.13,-540.17"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6419.5,-621.2 6419.5,-644 6590.42,-644 6590.42,-621.2 6419.5,-621.2"/>
-<text xml:space="preserve" text-anchor="start" x="6422.5" y="-627" font-family="Arial" font-size="14.00" fill="#c9c9c9">由 Host 准备导入并走共享提交</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6727.29,-1329.06C7006.47,-1203.85 7512.98,-976.68 7797.21,-849.2"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7798.28,-851.59 7804.05,-846.13 7796.13,-846.8 7798.28,-851.59"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7461.73,-1075.6 7461.73,-1098.4 7632.65,-1098.4 7632.65,-1075.6 7461.73,-1075.6"/>
+<text xml:space="preserve" text-anchor="start" x="7464.73" y="-1081.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">由 Host 准备导入并走共享提交</text>
 </g>
 <!-- scheduler&#45;&gt;contracts -->
-<g id="edge11" class="edge">
+<g id="edge10" class="edge">
 <title>scheduler&#45;&gt;contracts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4089.01,-372.05C4270.37,-327.98 4489.07,-274.83 4671.8,-230.42"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4672.24,-233.02 4678.9,-228.7 4671,-227.92 4672.24,-233.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4425.23,-289.2 4425.23,-312 4571.26,-312 4571.26,-289.2 4425.23,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="4428.23" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">登记独立的任务和候选事实</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4080.25,-997.02C4281.69,-946.85 4531.3,-884.69 4726.57,-836.05"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4727.12,-838.62 4733.77,-834.26 4725.85,-833.53 4727.12,-838.62"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4385.5,-914.2 4385.5,-937 4531.53,-937 4531.53,-914.2 4385.5,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="4388.5" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">登记独立的任务和候选事实</text>
+</g>
+<!-- scheduler&#45;&gt;inspection -->
+<g id="edge11" class="edge">
+<title>scheduler&#45;&gt;inspection</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4355.42,-1002.07C4373.8,-1000.27 4392.03,-998.58 4410,-997 4846.57,-958.73 5956.17,-1017.65 6380,-906.2 6428.36,-893.48 6477.96,-872.2 6522.44,-849.6"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6523.4,-852.06 6528.87,-846.29 6521,-847.39 6523.4,-852.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6325.94,-914.2 6325.94,-937 6552.87,-937 6552.87,-914.2 6325.94,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="6328.94" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付选定模板与纹理，核对单张成品 PNG</text>
 </g>
 <!-- confirmation&#45;&gt;contracts -->
 <g id="edge12" class="edge">
 <title>confirmation&#45;&gt;contracts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5048,-372.16C5048,-330.63 5048,-281.02 5048,-238.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5050.63,-238.36 5048,-230.86 5045.38,-238.36 5050.63,-238.36"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5048,-289.2 5048,-312 5240.7,-312 5240.7,-289.2 5048,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="5051" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">按候选标识协调消费及关联工程提交</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5048,-997.13C5048,-953.3 5048,-900.28 5048,-855.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5050.63,-855.27 5048,-847.77 5045.38,-855.27 5050.63,-855.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5048,-914.2 5048,-937 5240.7,-937 5240.7,-914.2 5048,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="5051" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">按候选标识协调消费及关联工程提交</text>
 </g>
 <!-- review&#45;&gt;contracts -->
 <g id="edge13" class="edge">
 <title>review&#45;&gt;contracts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5779.65,-372.06C5748.19,-361.09 5716.38,-350.17 5686,-340 5576.14,-303.22 5455.02,-264.58 5348.09,-231.12"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5348.95,-228.63 5341.01,-228.9 5347.39,-233.65 5348.95,-228.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5599.63,-289.2 5599.63,-312 5687.31,-312 5687.31,-289.2 5599.63,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="5602.63" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">选择已校验候选</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5763.04,-997.02C5626.43,-950.98 5459.84,-894.82 5321.83,-848.3"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5322.76,-845.85 5314.81,-845.94 5321.08,-850.82 5322.76,-845.85"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5566.85,-914.2 5566.85,-937 5654.54,-937 5654.54,-914.2 5566.85,-914.2"/>
+<text xml:space="preserve" text-anchor="start" x="5569.85" y="-920" font-family="Arial" font-size="14.00" fill="#c9c9c9">选择已校验候选</text>
 </g>
 <!-- asset_import&#45;&gt;transaction -->
-<g id="edge14" class="edge">
+<g id="edge15" class="edge">
 <title>asset_import&#45;&gt;transaction</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6969,-372.16C6969,-330.63 6969,-281.02 6969,-238.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6971.63,-238.36 6969,-230.86 6966.38,-238.36 6971.63,-238.36"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6969,-289.2 6969,-312 7138.37,-312 7138.37,-289.2 6969,-289.2"/>
-<text xml:space="preserve" text-anchor="start" x="6972" y="-295" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体提交、重读及工程恢复</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7989.16,-665.07C7968.65,-550 7933.04,-350.1 7911.68,-230.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7914.28,-229.85 7910.38,-222.93 7909.11,-230.77 7914.28,-229.85"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7963.7,-420.8 7963.7,-443.6 8133.06,-443.6 8133.06,-420.8 7963.7,-420.8"/>
+<text xml:space="preserve" text-anchor="start" x="7966.7" y="-426.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体提交、重读及工程恢复</text>
 </g>
-<!-- inspection&#45;&gt;slice -->
-<!-- slice&#45;&gt;storage -->
+<!-- asset_import&#45;&gt;change_plan -->
+<g id="edge14" class="edge">
+<title>asset_import&#45;&gt;change_plan</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7799.02,-665.07C7698.96,-621.86 7578.77,-569.97 7477.49,-526.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7478.76,-523.93 7470.84,-523.37 7476.68,-528.75 7478.76,-523.93"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7655.78,-582.2 7655.78,-605 7871.82,-605 7871.82,-582.2 7655.78,-582.2"/>
+<text xml:space="preserve" text-anchor="start" x="7658.78" y="-588" font-family="Arial" font-size="14.00" fill="#c9c9c9">由工程主体基准和候选几何计算独立底图</text>
+</g>
+<!-- slice&#45;&gt;change_plan -->
+<g id="edge16" class="edge">
+<title>slice&#45;&gt;change_plan</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7281.51,-665.07C7278.05,-623.87 7273.91,-574.76 7270.35,-532.37"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7272.98,-532.3 7269.73,-525.05 7267.74,-532.74 7272.98,-532.3"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7276.31,-582.2 7276.31,-605 7480.68,-605 7480.68,-582.2 7276.31,-582.2"/>
+<text xml:space="preserve" text-anchor="start" x="7279.31" y="-588" font-family="Arial" font-size="14.00" fill="#c9c9c9">按目标主体宽高使用同一底图放置计算</text>
+</g>
+<!-- change_plan&#45;&gt;transaction -->
+<g id="edge17" class="edge">
+<title>change_plan&#45;&gt;transaction</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7449.06,-342.35C7492,-321.95 7538.77,-299.73 7585.33,-277.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7586.26,-280.08 7591.9,-274.5 7584,-275.34 7586.26,-280.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7214.68,-307.82 7214.68,-330.62 7521.74,-330.62 7521.74,-307.82 7214.68,-307.82"/>
+<text xml:space="preserve" text-anchor="start" x="7217.68" y="-313.62" font-family="Arial" font-size="14.00" fill="#c9c9c9">只引用格式实体和读取基准；不调用实体服务或建立 Tree</text>
+</g>
 </g>
 </svg>
 `;case`asset_generation_flow`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -6685,8 +7201,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="6044pt" height="1118pt"
- viewBox="0.00 0.00 6044.00 1118.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="5545pt" height="1118pt"
+ viewBox="0.00 0.00 5545.00 1118.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1103.05)">
 <!-- logic -->
 <g id="node1" class="node">
@@ -6700,83 +7216,85 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_1 -->
 <g id="node2" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1368.65,-642 871.76,-642 871.76,-462 1368.65,-462 1368.65,-642"/>
-<text xml:space="preserve" text-anchor="start" x="1030.18" y="-573" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="941.8" y="-550" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="891.81" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="1002.68" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1268.67,-642 871.76,-642 871.76,-462 1268.67,-462 1268.67,-642"/>
+<text xml:space="preserve" text-anchor="start" x="980.19" y="-573" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="891.81" y="-550" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="973.1" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="913.93" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- scheduler -->
 <g id="node3" class="node">
 <title>scheduler</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2997.4,-642 1732.05,-642 1732.05,-462 2997.4,-462 2997.4,-642"/>
-<text xml:space="preserve" text-anchor="start" x="2331.38" y="-573" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
-<text xml:space="preserve" text-anchor="start" x="2156.33" y="-550" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
-<text xml:space="preserve" text-anchor="start" x="2325.95" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
-<text xml:space="preserve" text-anchor="start" x="1752.1" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2897.42,-642 1632.07,-642 1632.07,-462 2897.42,-462 2897.42,-642"/>
+<text xml:space="preserve" text-anchor="start" x="2231.41" y="-573" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
+<text xml:space="preserve" text-anchor="start" x="2056.36" y="-550" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
+<text xml:space="preserve" text-anchor="start" x="2225.97" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
+<text xml:space="preserve" text-anchor="start" x="1652.13" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
 </g>
 <!-- storage -->
 <g id="node4" class="node">
 <title>storage</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4094.27,-1088 3601.54,-1088 3601.54,-908 4094.27,-908 4094.27,-1088"/>
-<text xml:space="preserve" text-anchor="start" x="3764.56" y="-1010" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
-<text xml:space="preserve" text-anchor="start" x="3621.6" y="-987" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="3725.38" y="-969" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3933.45,-1088 3440.72,-1088 3440.72,-908 3933.45,-908 3933.45,-1088"/>
+<text xml:space="preserve" text-anchor="start" x="3603.74" y="-1010" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
+<text xml:space="preserve" text-anchor="start" x="3460.78" y="-987" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="3564.56" y="-969" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
 </g>
 <!-- entry -->
 <g id="node5" class="node">
 <title>entry</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4243.04,-782 3452.78,-782 3452.78,-602 4243.04,-602 4243.04,-782"/>
-<text xml:space="preserve" text-anchor="start" x="3772.89" y="-695" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
-<text xml:space="preserve" text-anchor="start" x="3472.83" y="-672" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4088.47,-782 3285.71,-782 3285.71,-602 4088.47,-602 4088.47,-782"/>
+<text xml:space="preserve" text-anchor="start" x="3612.07" y="-695" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="3305.76" y="-672" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
 </g>
 <!-- workflows -->
 <g id="node6" class="node">
 <title>workflows</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5641.14,-1076 5133.42,-1076 5133.42,-896 5641.14,-896 5641.14,-1076"/>
-<text xml:space="preserve" text-anchor="start" x="5328.94" y="-1016" font-family="Arial" font-size="20.00" fill="#eff6ff">生产工作流绑定</text>
-<text xml:space="preserve" text-anchor="start" x="5306.01" y="-993" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式提供者和 workflowId</text>
-<text xml:space="preserve" text-anchor="start" x="5189.3" y="-975" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub</text>
-<text xml:space="preserve" text-anchor="start" x="5212.66" y="-957" font-family="Arial" font-size="15.00" fill="#bfdbfe">用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud</text>
-<text xml:space="preserve" text-anchor="start" x="5153.47" y="-939" font-family="Arial" font-size="15.00" fill="#bfdbfe">核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5292.79,-1076 4785.06,-1076 4785.06,-896 5292.79,-896 5292.79,-1076"/>
+<text xml:space="preserve" text-anchor="start" x="4980.58" y="-1016" font-family="Arial" font-size="20.00" fill="#eff6ff">生产工作流绑定</text>
+<text xml:space="preserve" text-anchor="start" x="4957.65" y="-993" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式提供者和 workflowId</text>
+<text xml:space="preserve" text-anchor="start" x="4840.95" y="-975" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择已验证条目，绑定输入角色、模型节点及输出角色。RunningHub</text>
+<text xml:space="preserve" text-anchor="start" x="4864.3" y="-957" font-family="Arial" font-size="15.00" fill="#bfdbfe">用实际模型清单、账户收藏及六个月窗口校核。Comfy Cloud</text>
+<text xml:space="preserve" text-anchor="start" x="4805.12" y="-939" font-family="Arial" font-size="15.00" fill="#bfdbfe">核对其托管节点、模型和实际产物。向执行边界交付 graph、上传描述和输出映射。</text>
 </g>
 <!-- transport -->
 <g id="node7" class="node">
 <title>transport</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5782.41,-773 4992.15,-773 4992.15,-593 5782.41,-593 5782.41,-773"/>
-<text xml:space="preserve" text-anchor="start" x="5297.27" y="-704" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
-<text xml:space="preserve" text-anchor="start" x="5190.96" y="-681" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
-<text xml:space="preserve" text-anchor="start" x="5298.52" y="-663" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
-<text xml:space="preserve" text-anchor="start" x="5012.21" y="-645" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5434.05,-773 4643.79,-773 4643.79,-593 5434.05,-593 5434.05,-773"/>
+<text xml:space="preserve" text-anchor="start" x="4948.91" y="-704" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="4842.6" y="-681" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="4950.16" y="-663" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="4663.85" y="-645" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
 </g>
 <!-- capabilities -->
 <g id="node8" class="node">
 <title>capabilities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6013.71,-474 4760.86,-474 4760.86,-294 6013.71,-294 6013.71,-474"/>
-<text xml:space="preserve" text-anchor="start" x="5312.27" y="-387" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
-<text xml:space="preserve" text-anchor="start" x="4780.91" y="-364" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义原图、风格参考或遮罩的输入角色、必需输出、可选候选分组及可声明的质量要求。单张贴图、序列帧和互相依赖的模型文件组各由对应能力确定成员。按工作流交付的输出角色组装并检查完整性，再交给本地校验。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5515.32,-474 4562.53,-474 4562.53,-294 5515.32,-294 5515.32,-474"/>
+<text xml:space="preserve" text-anchor="start" x="4963.91" y="-387" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
+<text xml:space="preserve" text-anchor="start" x="4582.59" y="-364" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</text>
 </g>
 <!-- inspection -->
 <g id="node9" class="node">
 <title>inspection</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4075.94,-479 3619.88,-479 3619.88,-299 4075.94,-299 4075.94,-479"/>
-<text xml:space="preserve" text-anchor="start" x="3789.56" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性内容校验</text>
-<text xml:space="preserve" text-anchor="start" x="3639.94" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">按已分组的成员和要求解码并交付实测信息。图片核对格式、尺寸和 alpha</text>
-<text xml:space="preserve" text-anchor="start" x="3641.62" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">像素。音视频和模型组根据发布格式及真实产物选择解码与引用校验能力。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3963.44,-479 3410.73,-479 3410.73,-299 3963.44,-299 3963.44,-479"/>
+<text xml:space="preserve" text-anchor="start" x="3603.74" y="-410" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性合成与内容校验</text>
+<text xml:space="preserve" text-anchor="start" x="3517.46" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张</text>
+<text xml:space="preserve" text-anchor="start" x="3496.2" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha</text>
+<text xml:space="preserve" text-anchor="start" x="3430.79" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</text>
 </g>
 <!-- contracts -->
 <g id="node10" class="node">
 <title>contracts</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4286.8,-180 3409.02,-180 3409.02,0 4286.8,0 4286.8,-180"/>
-<text xml:space="preserve" text-anchor="start" x="3789.56" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">任务与候选合同</text>
-<text xml:space="preserve" text-anchor="start" x="3730.77" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">taskId 查询一次生成执行。candidateId</text>
-<text xml:space="preserve" text-anchor="start" x="3429.08" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择一件已经通过校验的候选。候选记录成员角色与暂存标识，整个文件组作为一个选择和导入单位。生成诊断、候选可用性与工程提交回执各自交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3998.45,-180 3375.72,-180 3375.72,0 3998.45,0 3998.45,-180"/>
+<text xml:space="preserve" text-anchor="start" x="3628.74" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">任务与候选合同</text>
+<text xml:space="preserve" text-anchor="start" x="3569.95" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">taskId 查询一次生成执行。candidateId</text>
+<text xml:space="preserve" text-anchor="start" x="3443.29" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品</text>
+<text xml:space="preserve" text-anchor="start" x="3395.78" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</text>
 </g>
 <!-- logic&#45;&gt;logic_1 -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M525.84,-552C632.52,-552 755.5,-552 861.73,-552"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="861.43,-554.63 868.93,-552 861.43,-549.38 861.43,-554.63"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M526,-552C634.74,-552 759.13,-552 861.41,-552"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="861.34,-554.63 868.84,-552 861.34,-549.38 861.34,-554.63"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="589.05,-555 589.05,-587.8 613.05,-587.8 613.05,-555 589.05,-555"/>
 <text xml:space="preserve" text-anchor="start" x="597.16" y="-568.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="616.05,-555 616.05,-587.8 808.76,-587.8 808.76,-555 616.05,-555"/>
@@ -6785,7 +7303,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic&#45;&gt;logic_1 -->
 <g id="edge17" class="edge">
 <title>logic&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M535.67,-492.48C552.66,-490 569.56,-487.87 586.05,-486.2 685.86,-476.11 712,-475.64 811.76,-486.2 831.43,-488.28 851.7,-491.09 872,-494.39"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M535.67,-492.48C552.66,-490 569.56,-487.87 586.05,-486.2 685.86,-476.11 712.23,-473.68 811.76,-486.2 831.44,-488.68 851.77,-492.18 871.98,-496.29"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="535.68,-489.83 528.65,-493.53 536.45,-495.02 535.68,-489.83"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="608.6,-489.2 608.6,-522 640.18,-522 640.18,-489.2 608.6,-489.2"/>
 <text xml:space="preserve" text-anchor="start" x="616.6" y="-502.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">16</text>
@@ -6795,152 +7313,152 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_1&#45;&gt;scheduler -->
 <g id="edge2" class="edge">
 <title>logic_1&#45;&gt;scheduler</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1368.44,-586.99C1388.78,-589.01 1409.04,-590.73 1428.65,-592 1523.4,-598.14 1623.61,-599.39 1721.85,-597.67"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1721.8,-600.29 1729.25,-597.53 1721.7,-595.04 1721.8,-600.29"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1487.17,-601.36 1487.17,-634.16 1511.17,-634.16 1511.17,-601.36 1487.17,-601.36"/>
-<text xml:space="preserve" text-anchor="start" x="1495.28" y="-614.56" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1514.17,-601.36 1514.17,-634.16 1613.52,-634.16 1613.52,-601.36 1514.17,-601.36"/>
-<text xml:space="preserve" text-anchor="start" x="1517.17" y="-612.16" font-family="Arial" font-size="14.00" fill="#c9c9c9">提交给工作区任务</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1268.35,-585.8C1288.67,-588.33 1309.06,-590.49 1328.67,-592 1423.34,-599.31 1523.5,-601.2 1621.73,-599.76"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1621.66,-602.39 1629.12,-599.64 1621.58,-597.14 1621.66,-602.39"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1387.2,-603.21 1387.2,-636.01 1411.2,-636.01 1411.2,-603.21 1387.2,-603.21"/>
+<text xml:space="preserve" text-anchor="start" x="1395.3" y="-616.41" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1414.2,-603.21 1414.2,-636.01 1513.55,-636.01 1513.55,-603.21 1414.2,-603.21"/>
+<text xml:space="preserve" text-anchor="start" x="1417.2" y="-614.01" font-family="Arial" font-size="14.00" fill="#c9c9c9">提交给工作区任务</text>
 </g>
 <!-- logic_1&#45;&gt;scheduler -->
 <g id="edge4" class="edge">
 <title>logic_1&#45;&gt;scheduler</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1379.06,-528.78C1395.83,-527.75 1412.47,-526.88 1428.65,-526.2 1526.71,-522.09 1630.59,-521.36 1732.08,-522.64"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1378.94,-526.15 1371.62,-529.24 1379.27,-531.39 1378.94,-526.15"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1472.39,-529.2 1472.39,-562 1496.39,-562 1496.39,-529.2 1472.39,-529.2"/>
-<text xml:space="preserve" text-anchor="start" x="1480.49" y="-542.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1499.39,-529.2 1499.39,-562 1628.31,-562 1628.31,-529.2 1499.39,-529.2"/>
-<text xml:space="preserve" text-anchor="start" x="1502.39" y="-540" font-family="Arial" font-size="14.00" fill="#c9c9c9">接受后立即返回 taskId</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1279.01,-529.38C1295.8,-528.1 1312.51,-527.01 1328.67,-526.2 1426.8,-521.3 1530.78,-520.15 1632.35,-521.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1278.85,-526.76 1271.57,-529.96 1279.26,-531.99 1278.85,-526.76"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1372.41,-529.2 1372.41,-562 1396.41,-562 1396.41,-529.2 1372.41,-529.2"/>
+<text xml:space="preserve" text-anchor="start" x="1380.52" y="-542.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1399.41,-529.2 1399.41,-562 1528.34,-562 1528.34,-529.2 1399.41,-529.2"/>
+<text xml:space="preserve" text-anchor="start" x="1402.41" y="-540" font-family="Arial" font-size="14.00" fill="#c9c9c9">接受后立即返回 taskId</text>
 </g>
 <!-- logic_1&#45;&gt;scheduler -->
 <g id="edge16" class="edge">
 <title>logic_1&#45;&gt;scheduler</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1368.46,-467.96C1388.65,-463.24 1408.89,-459.21 1428.65,-456.2 1588.39,-431.89 1764.44,-440.71 1920.3,-460.68"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1919.75,-463.26 1927.53,-461.62 1920.43,-458.05 1919.75,-463.26"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1431.65,-459.2 1431.65,-492 1463.22,-492 1463.22,-459.2 1431.65,-459.2"/>
-<text xml:space="preserve" text-anchor="start" x="1439.65" y="-472.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">15</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1466.22,-459.2 1466.22,-492 1669.05,-492 1669.05,-459.2 1466.22,-459.2"/>
-<text xml:space="preserve" text-anchor="start" x="1469.22" y="-470" font-family="Arial" font-size="14.00" fill="#c9c9c9">按 taskId 查询实际状态或已登记候选</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1268.43,-469.79C1288.51,-463.86 1308.82,-458.81 1328.67,-455.2 1501.49,-423.79 1694.26,-435.89 1859.67,-460.48"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1859.22,-463.07 1867.03,-461.59 1860,-457.88 1859.22,-463.07"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1331.67,-458.2 1331.67,-491 1363.25,-491 1363.25,-458.2 1331.67,-458.2"/>
+<text xml:space="preserve" text-anchor="start" x="1339.67" y="-471.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">15</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1366.25,-458.2 1366.25,-491 1569.07,-491 1569.07,-458.2 1366.25,-458.2"/>
+<text xml:space="preserve" text-anchor="start" x="1369.25" y="-469" font-family="Arial" font-size="14.00" fill="#c9c9c9">按 taskId 查询实际状态或已登记候选</text>
 </g>
 <!-- scheduler&#45;&gt;storage -->
 <g id="edge3" class="edge">
 <title>scheduler&#45;&gt;storage</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2508.04,-641.92C2643.79,-723.17 2856.75,-839.07 3057.4,-900 3231.17,-952.77 3434.72,-977.19 3591.61,-988.45"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3591.19,-991.05 3598.86,-988.96 3591.56,-985.82 3591.19,-991.05"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3145.87,-963.31 3145.87,-996.11 3169.87,-996.11 3169.87,-963.31 3145.87,-963.31"/>
-<text xml:space="preserve" text-anchor="start" x="3153.98" y="-976.51" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3172.87,-963.31 3172.87,-996.11 3260.55,-996.11 3260.55,-963.31 3172.87,-963.31"/>
-<text xml:space="preserve" text-anchor="start" x="3175.87" y="-974.11" font-family="Arial" font-size="14.00" fill="#c9c9c9">接管请求输入流</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2408.86,-641.85C2544.74,-722.74 2757.4,-838.14 2957.42,-900 3110.6,-947.37 3288.89,-971.85 3430.77,-984.49"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3430.2,-987.08 3437.9,-985.12 3430.66,-981.85 3430.2,-987.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3034.22,-960.66 3034.22,-993.46 3058.22,-993.46 3058.22,-960.66 3034.22,-960.66"/>
+<text xml:space="preserve" text-anchor="start" x="3042.33" y="-973.86" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3061.22,-960.66 3061.22,-993.46 3148.91,-993.46 3148.91,-960.66 3061.22,-960.66"/>
+<text xml:space="preserve" text-anchor="start" x="3064.22" y="-971.46" font-family="Arial" font-size="14.00" fill="#c9c9c9">接管请求输入流</text>
 </g>
 <!-- scheduler&#45;&gt;storage -->
 <g id="edge12" class="edge">
 <title>scheduler&#45;&gt;storage</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2691.06,-641.99C2883.05,-695.93 3130.48,-766.92 3349.02,-834.2 3428.25,-858.59 3514.15,-886.37 3591.93,-912.03"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3591.04,-914.5 3598.99,-914.36 3592.69,-909.52 3591.04,-914.5"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3142.08,-837.2 3142.08,-870 3173.65,-870 3173.65,-837.2 3142.08,-837.2"/>
-<text xml:space="preserve" text-anchor="start" x="3150.08" y="-850.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">11</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3176.65,-837.2 3176.65,-870 3264.34,-870 3264.34,-837.2 3176.65,-837.2"/>
-<text xml:space="preserve" text-anchor="start" x="3179.65" y="-848" font-family="Arial" font-size="14.00" fill="#c9c9c9">暂存各成员字节</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2588.21,-641.93C2775.17,-695.28 3014.63,-765.68 3225.71,-834.2 3292.81,-855.98 3364.9,-880.9 3431.65,-904.61"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3430.66,-907.05 3438.61,-907.09 3432.42,-902.1 3430.66,-907.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2977.93,-837.2 2977.93,-870 3009.5,-870 3009.5,-837.2 2977.93,-837.2"/>
+<text xml:space="preserve" text-anchor="start" x="2985.93" y="-850.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">11</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3012.5,-837.2 3012.5,-870 3205.2,-870 3205.2,-837.2 3012.5,-837.2"/>
+<text xml:space="preserve" text-anchor="start" x="3015.5" y="-848" font-family="Arial" font-size="14.00" fill="#c9c9c9">暂存具名输出与所需的本地处理成品</text>
 </g>
 <!-- scheduler&#45;&gt;entry -->
 <g id="edge5" class="edge">
 <title>scheduler&#45;&gt;entry</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2997.37,-611.7C3148.18,-625.96 3305.16,-640.79 3442.54,-653.78"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3442.09,-656.37 3449.8,-654.47 3442.58,-651.15 3442.09,-656.37"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3087.52,-645.72 3087.52,-678.52 3111.52,-678.52 3111.52,-645.72 3087.52,-645.72"/>
-<text xml:space="preserve" text-anchor="start" x="3095.63" y="-658.92" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3114.52,-645.72 3114.52,-678.52 3318.9,-678.52 3318.9,-645.72 3114.52,-645.72"/>
-<text xml:space="preserve" text-anchor="start" x="3117.52" y="-656.52" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得执行许可后交付工作区持有的输入</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2897.26,-614.25C3025.56,-626.89 3157.33,-639.88 3275.53,-651.53"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3275.1,-654.13 3282.82,-652.25 3275.61,-648.9 3275.1,-654.13"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2975.88,-645.72 2975.88,-678.52 2999.88,-678.52 2999.88,-645.72 2975.88,-645.72"/>
+<text xml:space="preserve" text-anchor="start" x="2983.99" y="-658.92" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3002.88,-645.72 3002.88,-678.52 3207.25,-678.52 3207.25,-645.72 3002.88,-645.72"/>
+<text xml:space="preserve" text-anchor="start" x="3005.88" y="-656.52" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得执行许可后交付工作区持有的输入</text>
 </g>
 <!-- scheduler&#45;&gt;entry -->
 <g id="edge11" class="edge">
 <title>scheduler&#45;&gt;entry</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3007.59,-526.87C3121.69,-529.58 3239.14,-537.05 3349.02,-552.2 3424.51,-562.6 3504.67,-581.48 3578.11,-602.06"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3007.86,-524.25 3000.3,-526.7 3007.74,-529.5 3007.86,-524.25"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3060.4,-555.2 3060.4,-588 3091.97,-588 3091.97,-555.2 3060.4,-555.2"/>
-<text xml:space="preserve" text-anchor="start" x="3068.4" y="-568.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">10</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3094.97,-555.2 3094.97,-588 3346.02,-588 3346.02,-555.2 3094.97,-555.2"/>
-<text xml:space="preserve" text-anchor="start" x="3097.97" y="-566" font-family="Arial" font-size="14.00" fill="#c9c9c9">有明确角色的候选组、验收要求和远端执行事实</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2907.61,-529.74C3014.24,-533.22 3123.37,-541.19 3225.71,-556.2 3292.39,-565.98 3362.89,-583.13 3428.13,-602.02"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2907.91,-527.12 2900.33,-529.51 2907.74,-532.37 2907.91,-527.12"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2960.42,-559.2 2960.42,-592 2992,-592 2992,-559.2 2960.42,-559.2"/>
+<text xml:space="preserve" text-anchor="start" x="2968.42" y="-572.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">10</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2995,-559.2 2995,-592 3222.71,-592 3222.71,-559.2 2995,-559.2"/>
+<text xml:space="preserve" text-anchor="start" x="2998" y="-570" font-family="Arial" font-size="14.00" fill="#c9c9c9">具名待处理产物、能力参数和远端执行事实</text>
 </g>
 <!-- scheduler&#45;&gt;inspection -->
 <g id="edge13" class="edge">
 <title>scheduler&#45;&gt;inspection</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2997.02,-470.05C3017.38,-467.7 3037.55,-465.41 3057.4,-463.2 3242.67,-442.61 3452.82,-423.04 3609.7,-409.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3609.7,-411.81 3616.94,-408.54 3609.24,-406.58 3609.7,-411.81"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3089.57,-466.2 3089.57,-499 3121.14,-499 3121.14,-466.2 3089.57,-466.2"/>
-<text xml:space="preserve" text-anchor="start" x="3097.57" y="-479.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">12</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3124.14,-466.2 3124.14,-499 3316.85,-499 3316.85,-466.2 3124.14,-466.2"/>
-<text xml:space="preserve" text-anchor="start" x="3127.14" y="-477" font-family="Arial" font-size="14.00" fill="#c9c9c9">暂存提供的独立读取流、角色与要求</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2897.09,-473.21C2917.44,-470.82 2937.59,-468.48 2957.42,-466.2 3103.38,-449.42 3265.95,-432.06 3400.43,-418.07"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3400.68,-420.69 3407.87,-417.3 3400.14,-415.46 3400.68,-420.69"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2977.93,-469.2 2977.93,-502 3009.5,-502 3009.5,-469.2 2977.93,-469.2"/>
+<text xml:space="preserve" text-anchor="start" x="2985.93" y="-482.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">12</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3012.5,-469.2 3012.5,-502 3205.2,-502 3205.2,-469.2 3012.5,-469.2"/>
+<text xml:space="preserve" text-anchor="start" x="3015.5" y="-480" font-family="Arial" font-size="14.00" fill="#c9c9c9">暂存提供的独立读取流、角色与要求</text>
 </g>
 <!-- scheduler&#45;&gt;inspection -->
 <g id="edge14" class="edge">
 <title>scheduler&#45;&gt;inspection</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2648.45,-459.08C2772.46,-422.98 2920.65,-386.06 3057.4,-368.2 3185.92,-351.42 3219.44,-365.49 3349.02,-368.2 3437.68,-370.05 3535.16,-373.75 3620.18,-377.53"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2647.8,-456.54 2641.34,-461.16 2649.27,-461.58 2647.8,-456.54"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3147.92,-371.2 3147.92,-404 3179.49,-404 3179.49,-371.2 3147.92,-371.2"/>
-<text xml:space="preserve" text-anchor="start" x="3155.92" y="-384.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">13</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3182.49,-371.2 3182.49,-404 3258.5,-404 3258.5,-371.2 3182.49,-371.2"/>
-<text xml:space="preserve" text-anchor="start" x="3185.49" y="-382" font-family="Arial" font-size="14.00" fill="#c9c9c9">实测校验结果</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2553.49,-459.19C2676.51,-424.13 2822.58,-388.53 2957.42,-371.2 3075.69,-356 3106.49,-368.9 3225.71,-371.2 3285.59,-372.36 3349.82,-374.36 3410.74,-376.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2552.95,-456.62 2546.46,-461.21 2554.39,-461.67 2552.95,-456.62"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3036.27,-374.2 3036.27,-407 3067.84,-407 3067.84,-374.2 3036.27,-374.2"/>
+<text xml:space="preserve" text-anchor="start" x="3044.27" y="-387.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">13</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3070.84,-374.2 3070.84,-407 3146.86,-407 3146.86,-374.2 3070.84,-374.2"/>
+<text xml:space="preserve" text-anchor="start" x="3073.84" y="-385" font-family="Arial" font-size="14.00" fill="#c9c9c9">实测校验结果</text>
 </g>
 <!-- scheduler&#45;&gt;contracts -->
 <g id="edge15" class="edge">
 <title>scheduler&#45;&gt;contracts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2589.13,-462.02C2723.62,-409.54 2898.95,-344.07 3057.4,-294.2 3186.06,-253.71 3328.29,-215.07 3456.19,-182.52"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3456.6,-185.12 3463.22,-180.73 3455.3,-180.04 3456.6,-185.12"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3101.24,-297.2 3101.24,-330 3132.81,-330 3132.81,-297.2 3101.24,-297.2"/>
-<text xml:space="preserve" text-anchor="start" x="3109.24" y="-310.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">14</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3135.81,-297.2 3135.81,-330 3305.18,-330 3305.18,-297.2 3135.81,-297.2"/>
-<text xml:space="preserve" text-anchor="start" x="3138.81" y="-308" font-family="Arial" font-size="14.00" fill="#c9c9c9">全批通过后登记候选标识及成员</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2497.59,-462.1C2631.2,-411.51 2802.82,-348.58 2957.42,-298.2 3090.31,-254.9 3238.39,-211.68 3366.16,-175.94"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3366.67,-178.52 3373.19,-173.97 3365.26,-173.46 3366.67,-178.52"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2989.6,-301.2 2989.6,-334 3021.17,-334 3021.17,-301.2 2989.6,-301.2"/>
+<text xml:space="preserve" text-anchor="start" x="2997.6" y="-314.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">14</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3024.17,-301.2 3024.17,-334 3193.53,-334 3193.53,-301.2 3024.17,-301.2"/>
+<text xml:space="preserve" text-anchor="start" x="3027.17" y="-312" font-family="Arial" font-size="14.00" fill="#c9c9c9">全批通过后登记候选标识及成员</text>
 </g>
 <!-- entry&#45;&gt;workflows -->
 <g id="edge6" class="edge">
 <title>entry&#45;&gt;workflows</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4113.45,-781.97C4171.24,-803.64 4231.61,-827.85 4286.8,-853 4314.49,-865.62 4317.72,-877.02 4346.8,-886 4602.78,-965.01 4909.58,-986.13 5123.25,-989.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5123.1,-992.48 5130.64,-989.98 5123.19,-987.23 5123.1,-992.48"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4425.64,-960.44 4425.64,-993.24 4449.64,-993.24 4449.64,-960.44 4425.64,-960.44"/>
-<text xml:space="preserve" text-anchor="start" x="4433.75" y="-973.64" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4452.64,-960.44 4452.64,-993.24 4622.01,-993.24 4622.01,-960.44 4452.64,-960.44"/>
-<text xml:space="preserve" text-anchor="start" x="4455.64" y="-971.24" font-family="Arial" font-size="14.00" fill="#c9c9c9">匹配能力、输入角色及模型节点</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3925.4,-781.94C3979.53,-803.96 4036.42,-828.33 4088.47,-853 4115.97,-866.03 4119.46,-876.79 4148.47,-886 4352.6,-950.8 4594.74,-974.81 4774.79,-983.17"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4774.58,-985.79 4782.19,-983.51 4774.81,-980.55 4774.58,-985.79"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4227.32,-960.54 4227.32,-993.34 4251.32,-993.34 4251.32,-960.54 4227.32,-960.54"/>
+<text xml:space="preserve" text-anchor="start" x="4235.42" y="-973.74" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4254.32,-960.54 4254.32,-993.34 4423.68,-993.34 4423.68,-960.54 4254.32,-960.54"/>
+<text xml:space="preserve" text-anchor="start" x="4257.32" y="-971.34" font-family="Arial" font-size="14.00" fill="#c9c9c9">匹配能力、输入角色及模型节点</text>
 </g>
 <!-- entry&#45;&gt;workflows -->
 <g id="edge7" class="edge">
 <title>entry&#45;&gt;workflows</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4253.21,-745.41C4395.21,-766.13 4555.54,-791.75 4700.86,-820.2 4845.03,-848.43 5004.65,-886.62 5133.55,-919.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4253.81,-742.84 4246.01,-744.36 4253.05,-748.04 4253.81,-742.84"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4417.46,-823.2 4417.46,-856 4441.46,-856 4441.46,-823.2 4417.46,-823.2"/>
-<text xml:space="preserve" text-anchor="start" x="4425.57" y="-836.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4444.46,-823.2 4444.46,-856 4630.19,-856 4630.19,-823.2 4444.46,-823.2"/>
-<text xml:space="preserve" text-anchor="start" x="4447.46" y="-834" font-family="Arial" font-size="14.00" fill="#c9c9c9">原生 graph、上传描述、输出映射</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4098.37,-744.79C4228.38,-764.66 4372.16,-789.92 4502.53,-820.2 4595.89,-841.88 4696.67,-871.43 4785.34,-899.57"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4099.04,-742.23 4091.23,-743.7 4098.25,-747.42 4099.04,-742.23"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4219.14,-823.2 4219.14,-856 4243.14,-856 4243.14,-823.2 4219.14,-823.2"/>
+<text xml:space="preserve" text-anchor="start" x="4227.24" y="-836.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4246.14,-823.2 4246.14,-856 4431.86,-856 4431.86,-823.2 4246.14,-823.2"/>
+<text xml:space="preserve" text-anchor="start" x="4249.14" y="-834" font-family="Arial" font-size="14.00" fill="#c9c9c9">原生 graph、上传描述、输出映射</text>
 </g>
 <!-- entry&#45;&gt;transport -->
 <g id="edge8" class="edge">
 <title>entry&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4242.93,-673.15C4278.05,-671.96 4313.06,-670.94 4346.8,-670.2 4556.3,-665.62 4789.6,-667.82 4982,-671.6"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4981.72,-674.22 4989.27,-671.75 4981.82,-668.97 4981.72,-674.22"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4464.14,-673.2 4464.14,-706 4488.14,-706 4488.14,-673.2 4464.14,-673.2"/>
-<text xml:space="preserve" text-anchor="start" x="4472.25" y="-686.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4491.14,-673.2 4491.14,-706 4583.51,-706 4583.51,-673.2 4491.14,-673.2"/>
-<text xml:space="preserve" text-anchor="start" x="4494.14" y="-684" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行具体 graph</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4088.23,-671.91C4108.6,-671.24 4128.77,-670.67 4148.47,-670.2 4306.94,-666.45 4481.32,-667.76 4633.38,-670.69"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4633.25,-673.31 4640.8,-670.83 4633.35,-668.06 4633.25,-673.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4265.81,-673.2 4265.81,-706 4289.81,-706 4289.81,-673.2 4265.81,-673.2"/>
+<text xml:space="preserve" text-anchor="start" x="4273.92" y="-686.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4292.81,-673.2 4292.81,-706 4385.18,-706 4385.18,-673.2 4292.81,-673.2"/>
+<text xml:space="preserve" text-anchor="start" x="4295.81" y="-684" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行具体 graph</text>
 </g>
 <!-- entry&#45;&gt;transport -->
 <g id="edge9" class="edge">
 <title>entry&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4253.06,-612.89C4284.68,-608.6 4316.21,-604.94 4346.8,-602.2 4559.99,-583.13 4798.02,-598.91 4992.45,-621.43"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4252.85,-610.27 4245.78,-613.89 4253.57,-615.47 4252.85,-610.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4349.8,-605.2 4349.8,-638 4373.8,-638 4373.8,-605.2 4349.8,-605.2"/>
-<text xml:space="preserve" text-anchor="start" x="4357.9" y="-618.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4376.8,-605.2 4376.8,-638 4697.86,-638 4697.86,-605.2 4376.8,-605.2"/>
-<text xml:space="preserve" text-anchor="start" x="4379.8" y="-616" font-family="Arial" font-size="14.00" fill="#c9c9c9">由选定提供者返回远端任务标识、执行事实与具名输出字节流</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4098.21,-607.87C4115.15,-605.71 4131.95,-603.8 4148.47,-602.2 4310.62,-586.53 4489.48,-597.34 4644.04,-615.52"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4098.32,-605.21 4091.22,-608.78 4099,-610.42 4098.32,-605.21"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4151.47,-605.2 4151.47,-638 4175.47,-638 4175.47,-605.2 4151.47,-605.2"/>
+<text xml:space="preserve" text-anchor="start" x="4159.57" y="-618.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4178.47,-605.2 4178.47,-638 4499.53,-638 4499.53,-605.2 4178.47,-605.2"/>
+<text xml:space="preserve" text-anchor="start" x="4181.47" y="-616" font-family="Arial" font-size="14.00" fill="#c9c9c9">由选定提供者返回远端任务标识、执行事实与具名输出字节流</text>
 </g>
 <!-- entry&#45;&gt;capabilities -->
 <g id="edge10" class="edge">
 <title>entry&#45;&gt;capabilities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4092.7,-602.09C4172.78,-575.17 4262.8,-547.67 4346.8,-528.2 4476.44,-498.14 4616.74,-473.49 4751.05,-453.62"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4751.09,-456.27 4758.12,-452.58 4750.32,-451.07 4751.09,-456.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4425.64,-531.2 4425.64,-564 4449.64,-564 4449.64,-531.2 4425.64,-531.2"/>
-<text xml:space="preserve" text-anchor="start" x="4433.75" y="-544.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4452.64,-531.2 4452.64,-564 4622.01,-564 4622.01,-531.2 4452.64,-531.2"/>
-<text xml:space="preserve" text-anchor="start" x="4455.64" y="-542" font-family="Arial" font-size="14.00" fill="#c9c9c9">按输出角色组装完整候选文件组</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3916.86,-602.06C3990.01,-575.75 4071.89,-548.82 4148.47,-529.2 4278.09,-495.98 4420.37,-468.76 4552.39,-447.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4552.72,-449.83 4559.7,-446.04 4551.87,-444.65 4552.72,-449.83"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4238.98,-532.2 4238.98,-565 4262.98,-565 4262.98,-532.2 4238.98,-532.2"/>
+<text xml:space="preserve" text-anchor="start" x="4247.09" y="-545.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4265.98,-532.2 4265.98,-565 4412.01,-565 4412.01,-532.2 4265.98,-532.2"/>
+<text xml:space="preserve" text-anchor="start" x="4268.98" y="-543" font-family="Arial" font-size="14.00" fill="#c9c9c9">按能力核对输出角色完整性</text>
 </g>
 </g>
 </svg>
@@ -6980,11 +7498,11 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- asset_import -->
 <g id="node4" class="node">
 <title>asset_import</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2688.92,-729 2211.22,-729 2211.22,-549 2688.92,-549 2688.92,-729"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2777.71,-729 2122.43,-729 2122.43,-549 2777.71,-549 2777.71,-729"/>
 <text xml:space="preserve" text-anchor="start" x="2383.39" y="-660" font-family="Arial" font-size="20.00" fill="#eff6ff">工程资产导入准备</text>
-<text xml:space="preserve" text-anchor="start" x="2241.28" y="-637" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费已校验的具名文件组、目标工程相对路径和写入意图。按真实 CreatAI</text>
-<text xml:space="preserve" text-anchor="start" x="2277.94" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">格式与目录基准准备统一 EntityChange，包含资源、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="2231.28" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">和由明确意图要求的引用操作。复用现有实体提交，返回实际重读的资源身份。</text>
+<text xml:space="preserve" text-anchor="start" x="2282.95" y="-637" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一</text>
+<text xml:space="preserve" text-anchor="start" x="2142.49" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片</text>
+<text xml:space="preserve" text-anchor="start" x="2291.71" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">GUID 与同一原生切片向量，以实体重读交付实际结果。</text>
 </g>
 <!-- transaction -->
 <g id="node5" class="node">
@@ -7048,8 +7566,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- asset_commands&#45;&gt;asset_import -->
 <g id="edge3" class="edge">
 <title>asset_commands&#45;&gt;asset_import</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1462.91,-601.68C1483.36,-600.69 1503.68,-599.84 1523.36,-599.2 1752.95,-591.75 2014.44,-604.99 2200.81,-618.16"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2200.61,-620.78 2208.28,-618.7 2200.98,-615.54 2200.61,-620.78"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1462.91,-601.68C1483.36,-600.69 1503.68,-599.84 1523.36,-599.2 1718.43,-592.87 1936.54,-601.48 2112.03,-612.29"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2111.8,-614.9 2119.44,-612.75 2112.12,-609.66 2111.8,-614.9"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1552.4,-602.2 1552.4,-635 1576.4,-635 1576.4,-602.2 1552.4,-602.2"/>
 <text xml:space="preserve" text-anchor="start" x="1560.51" y="-615.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1579.4,-602.2 1579.4,-635 1778.36,-635 1778.36,-602.2 1579.4,-602.2"/>
@@ -7078,8 +7596,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- asset_import&#45;&gt;transaction -->
 <g id="edge4" class="edge">
 <title>asset_import&#45;&gt;transaction</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2688.67,-613.87C2860.45,-595.7 3100.32,-570.33 3321.84,-546.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3321.85,-549.54 3329.03,-546.15 3321.3,-544.32 3321.85,-549.54"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2777.4,-604.49C2937.83,-587.52 3136.15,-566.54 3321.63,-546.93"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3321.66,-549.56 3328.85,-546.17 3321.11,-544.34 3321.66,-549.56"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3095.74,-569.62 3095.74,-602.42 3119.74,-602.42 3119.74,-569.62 3095.74,-569.62"/>
 <text xml:space="preserve" text-anchor="start" x="3103.84" y="-582.82" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3122.74,-569.62 3122.74,-602.42 3268.76,-602.42 3268.76,-569.62 3122.74,-569.62"/>
@@ -7093,100 +7611,100 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="4815pt" height="642pt"
- viewBox="0.00 0.00 4815.00 642.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 626.5)">
+<svg width="4715pt" height="643pt"
+ viewBox="0.00 0.00 4715.00 643.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 627.88)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-598 0,-598 0,-418 496.89,-418 496.89,-598"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-529" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-506" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-488" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-470" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-598 0,-598 0,-418 396.92,-418 396.92,-598"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-529" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-506" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-488" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-470" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- scheduler -->
 <g id="node2" class="node">
 <title>scheduler</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2114.2,-470 848.85,-470 848.85,-290 2114.2,-290 2114.2,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1448.18" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
-<text xml:space="preserve" text-anchor="start" x="1273.13" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
-<text xml:space="preserve" text-anchor="start" x="1442.75" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
-<text xml:space="preserve" text-anchor="start" x="868.9" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2014.22,-470 748.87,-470 748.87,-290 2014.22,-290 2014.22,-470"/>
+<text xml:space="preserve" text-anchor="start" x="1348.21" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
+<text xml:space="preserve" text-anchor="start" x="1173.15" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
+<text xml:space="preserve" text-anchor="start" x="1342.77" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
+<text xml:space="preserve" text-anchor="start" x="768.93" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
 </g>
 <!-- transport -->
 <g id="node3" class="node">
 <title>transport</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3285.17,-470 2494.91,-470 2494.91,-290 3285.17,-290 3285.17,-470"/>
-<text xml:space="preserve" text-anchor="start" x="2800.02" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
-<text xml:space="preserve" text-anchor="start" x="2693.71" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
-<text xml:space="preserve" text-anchor="start" x="2801.27" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
-<text xml:space="preserve" text-anchor="start" x="2514.96" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3185.19,-470 2394.93,-470 2394.93,-290 3185.19,-290 3185.19,-470"/>
+<text xml:space="preserve" text-anchor="start" x="2700.05" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="2593.73" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="2701.29" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="2414.99" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
 </g>
 <!-- storage -->
 <g id="node4" class="node">
 <title>storage</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3136.4,-180 2643.67,-180 2643.67,0 3136.4,0 3136.4,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2806.69" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
-<text xml:space="preserve" text-anchor="start" x="2663.73" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="2767.51" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3036.42,-180 2543.7,-180 2543.7,0 3036.42,0 3036.42,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2706.71" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
+<text xml:space="preserve" text-anchor="start" x="2563.75" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="2667.54" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
 </g>
 <!-- confirmation -->
 <g id="node5" class="node">
 <title>confirmation</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4784.53,-453 3619.2,-453 3619.2,-273 4784.53,-273 4784.53,-453"/>
-<text xml:space="preserve" text-anchor="start" x="4143.52" y="-366" font-family="Arial" font-size="20.00" fill="#eff6ff">候选确认与保留</text>
-<text xml:space="preserve" text-anchor="start" x="3639.26" y="-343" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4684.56,-453 3519.22,-453 3519.22,-273 4684.56,-273 4684.56,-453"/>
+<text xml:space="preserve" text-anchor="start" x="4043.54" y="-366" font-family="Arial" font-size="20.00" fill="#eff6ff">候选确认与保留</text>
+<text xml:space="preserve" text-anchor="start" x="3539.28" y="-343" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。</text>
 </g>
 <!-- logic&#45;&gt;scheduler -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;scheduler</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.72,-482.29C596.59,-471.91 716.9,-459.4 838.59,-446.74"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="838.66,-449.38 845.85,-445.99 838.12,-444.15 838.66,-449.38"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-476.67 559.89,-509.47 583.89,-509.47 583.89,-476.67 559.89,-476.67"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-489.87" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-476.67 586.89,-509.47 785.85,-509.47 785.85,-476.67 586.89,-476.67"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-487.47" font-family="Arial" font-size="14.00" fill="#c9c9c9">显式取消生成，或关闭 Host Scope</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.81,-486.61C492.85,-476.2 614.32,-463.04 738.84,-449.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="738.78,-452.19 745.96,-448.77 738.22,-446.97 738.78,-452.19"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-480.07 459.92,-512.87 483.92,-512.87 483.92,-480.07 459.92,-480.07"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-493.27" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-480.07 486.92,-512.87 685.87,-512.87 685.87,-480.07 486.92,-480.07"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-490.87" font-family="Arial" font-size="14.00" fill="#c9c9c9">显式取消生成，或关闭 Host Scope</text>
 </g>
 <!-- logic&#45;&gt;confirmation -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;confirmation</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.79,-535.12C517.11,-536.68 537.34,-538.02 556.89,-539 659.85,-544.18 685.76,-539.29 788.85,-539 1898.33,-535.89 2180.2,-625.11 3285.17,-525 3444.27,-510.59 3617.18,-483.11 3769.47,-454.82"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3769.6,-457.47 3776.49,-453.52 3768.64,-452.31 3769.6,-457.47"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2253.04,-575.65 2253.04,-608.45 2277.04,-608.45 2277.04,-575.65 2253.04,-575.65"/>
-<text xml:space="preserve" text-anchor="start" x="2261.15" y="-588.85" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2280.04,-575.65 2280.04,-608.45 2356.06,-608.45 2356.06,-575.65 2280.04,-575.65"/>
-<text xml:space="preserve" text-anchor="start" x="2283.04" y="-586.45" font-family="Arial" font-size="14.00" fill="#c9c9c9">明确丢弃候选</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.68,-537.57C416.98,-539.79 437.34,-541.68 456.92,-543 559.77,-549.96 585.78,-543.37 688.87,-543 1798.37,-539 2080.29,-626 3185.19,-525 3343.98,-510.48 3516.55,-483.06 3668.63,-454.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3668.75,-457.49 3675.64,-453.53 3667.79,-452.32 3668.75,-457.49"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2153.07,-577.03 2153.07,-609.83 2177.07,-609.83 2177.07,-577.03 2153.07,-577.03"/>
+<text xml:space="preserve" text-anchor="start" x="2161.18" y="-590.23" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2180.07,-577.03 2180.07,-609.83 2256.08,-609.83 2256.08,-577.03 2180.07,-577.03"/>
+<text xml:space="preserve" text-anchor="start" x="2183.07" y="-587.83" font-family="Arial" font-size="14.00" fill="#c9c9c9">明确丢弃候选</text>
 </g>
 <!-- scheduler&#45;&gt;transport -->
 <g id="edge2" class="edge">
 <title>scheduler&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2114.04,-380C2240.02,-380 2369.1,-380 2484.89,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2484.81,-382.63 2492.31,-380 2484.81,-377.38 2484.81,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2177.2,-383 2177.2,-415.8 2201.2,-415.8 2201.2,-383 2177.2,-383"/>
-<text xml:space="preserve" text-anchor="start" x="2185.3" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2204.2,-383 2204.2,-415.8 2431.91,-415.8 2431.91,-383 2204.2,-383"/>
-<text xml:space="preserve" text-anchor="start" x="2207.2" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">停止本地执行，返回已核实的远端停止事实</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2014.06,-380C2140.04,-380 2269.13,-380 2384.92,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2384.84,-382.63 2392.34,-380 2384.84,-377.38 2384.84,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2077.22,-383 2077.22,-415.8 2101.22,-415.8 2101.22,-383 2077.22,-383"/>
+<text xml:space="preserve" text-anchor="start" x="2085.33" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2104.22,-383 2104.22,-415.8 2331.93,-415.8 2331.93,-383 2104.22,-383"/>
+<text xml:space="preserve" text-anchor="start" x="2107.22" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">停止本地执行，返回已核实的远端停止事实</text>
 </g>
 <!-- scheduler&#45;&gt;storage -->
 <g id="edge3" class="edge">
 <title>scheduler&#45;&gt;storage</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1918.88,-290.03C2153.36,-241.68 2434.31,-183.76 2633.39,-142.71"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2633.92,-145.28 2640.73,-141.2 2632.86,-140.14 2633.92,-145.28"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2218.04,-238 2218.04,-270.8 2242.04,-270.8 2242.04,-238 2218.04,-238"/>
-<text xml:space="preserve" text-anchor="start" x="2226.14" y="-251.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2245.04,-238 2245.04,-270.8 2391.07,-270.8 2391.07,-238 2245.04,-238"/>
-<text xml:space="preserve" text-anchor="start" x="2248.04" y="-248.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">释放上传输入与未交付产物</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1818.9,-290.03C2053.38,-241.68 2334.34,-183.76 2533.41,-142.71"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2533.94,-145.28 2540.76,-141.2 2532.88,-140.14 2533.94,-145.28"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2118.06,-238 2118.06,-270.8 2142.06,-270.8 2142.06,-238 2118.06,-238"/>
+<text xml:space="preserve" text-anchor="start" x="2126.17" y="-251.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2145.06,-238 2145.06,-270.8 2291.09,-270.8 2291.09,-238 2145.06,-238"/>
+<text xml:space="preserve" text-anchor="start" x="2148.06" y="-248.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">释放上传输入与未交付产物</text>
 </g>
 <!-- storage&#45;&gt;confirmation -->
 <g id="edge5" class="edge">
 <title>storage&#45;&gt;confirmation</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3146.48,-143.24C3323.32,-180.1 3563.03,-230.06 3769.21,-273.03"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3147.09,-140.69 3139.22,-141.73 3146.02,-145.83 3147.09,-140.69"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3348.17,-229.5 3348.17,-262.3 3372.17,-262.3 3372.17,-229.5 3348.17,-229.5"/>
-<text xml:space="preserve" text-anchor="start" x="3356.27" y="-242.7" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3375.17,-229.5 3375.17,-262.3 3556.2,-262.3 3556.2,-229.5 3375.17,-229.5"/>
-<text xml:space="preserve" text-anchor="start" x="3378.17" y="-240.3" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得消费许可后释放候选所属字节</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3046.5,-143.24C3223.34,-180.1 3463.06,-230.06 3669.24,-273.03"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3047.12,-140.69 3039.24,-141.73 3046.05,-145.83 3047.12,-140.69"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3248.19,-229.5 3248.19,-262.3 3272.19,-262.3 3272.19,-229.5 3248.19,-229.5"/>
+<text xml:space="preserve" text-anchor="start" x="3256.3" y="-242.7" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3275.19,-229.5 3275.19,-262.3 3456.22,-262.3 3456.22,-229.5 3275.19,-229.5"/>
+<text xml:space="preserve" text-anchor="start" x="3278.19" y="-240.3" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得消费许可后释放候选所属字节</text>
 </g>
 </g>
 </svg>
@@ -7196,8 +7714,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="4220pt" height="790pt"
- viewBox="0.00 0.00 4220.00 790.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="4237pt" height="790pt"
+ viewBox="0.00 0.00 4237.00 790.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 775.05)">
 <!-- logic -->
 <g id="node1" class="node">
@@ -7211,66 +7729,66 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_1 -->
 <g id="node2" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1418.44,-470 921.54,-470 921.54,-290 1418.44,-290 1418.44,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1079.97" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="991.58" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="941.6" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="1052.46" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1318.46,-470 921.54,-470 921.54,-290 1318.46,-290 1318.46,-470"/>
+<text xml:space="preserve" text-anchor="start" x="1029.98" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="941.6" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="1022.89" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="963.72" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- review -->
 <g id="node3" class="node">
 <title>review</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2266.84,-470 1694.12,-470 1694.12,-290 2266.84,-290 2266.84,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1905.47" y="-392" font-family="Arial" font-size="20.00" fill="#eff6ff">选定候选的只读操作</text>
-<text xml:space="preserve" text-anchor="start" x="1861.71" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">按候选身份读取已校验图片。切片预览交付</text>
-<text xml:space="preserve" text-anchor="start" x="1714.18" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2166.86,-470 1594.15,-470 1594.15,-290 2166.86,-290 2166.86,-470"/>
+<text xml:space="preserve" text-anchor="start" x="1805.49" y="-392" font-family="Arial" font-size="20.00" fill="#eff6ff">选定候选的只读操作</text>
+<text xml:space="preserve" text-anchor="start" x="1761.73" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">按候选身份读取已校验图片。切片预览交付</text>
+<text xml:space="preserve" text-anchor="start" x="1614.21" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。</text>
 </g>
 <!-- storage -->
 <g id="node4" class="node">
 <title>storage</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3242.37,-760 2749.64,-760 2749.64,-580 3242.37,-580 3242.37,-760"/>
-<text xml:space="preserve" text-anchor="start" x="2912.65" y="-682" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
-<text xml:space="preserve" text-anchor="start" x="2769.7" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="2873.48" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3252.88,-760 2760.16,-760 2760.16,-580 3252.88,-580 3252.88,-760"/>
+<text xml:space="preserve" text-anchor="start" x="2923.17" y="-682" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
+<text xml:space="preserve" text-anchor="start" x="2780.21" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="2884" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
 </g>
 <!-- slice -->
 <g id="node5" class="node">
 <title>slice</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3258.2,-470 2733.8,-470 2733.8,-290 3258.2,-290 3258.2,-470"/>
-<text xml:space="preserve" text-anchor="start" x="2917.64" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
-<text xml:space="preserve" text-anchor="start" x="2833.45" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">用候选图片、slicedBorderLB/RT、slicedRectLB/RT</text>
-<text xml:space="preserve" text-anchor="start" x="2753.86" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">和目标尺寸装配 CanvasDocument。文档内临时引用绑定实际图片字节。唯一 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="2909.73" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">renderer 交付多尺寸 PNG。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3232.45,-470 2780.59,-470 2780.59,-290 3232.45,-290 3232.45,-470"/>
+<text xml:space="preserve" text-anchor="start" x="2928.16" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
+<text xml:space="preserve" text-anchor="start" x="2800.65" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="2808.96" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer</text>
+<text xml:space="preserve" text-anchor="start" x="2950.68" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">交付多尺寸 PNG。</text>
 </g>
 <!-- entry -->
 <g id="node6" class="node">
 <title>entry</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4189.71,-470 3770.32,-470 3770.32,-290 4189.71,-290 4189.71,-470"/>
-<text xml:space="preserve" text-anchor="start" x="3930" y="-392" font-family="Arial" font-size="20.00" fill="#eff6ff">唯一渲染入口</text>
-<text xml:space="preserve" text-anchor="start" x="3790.37" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG</text>
-<text xml:space="preserve" text-anchor="start" x="3886.24" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">编码，同一请求独占并释放会话。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4206.48,-470 3787.09,-470 3787.09,-290 4206.48,-290 4206.48,-470"/>
+<text xml:space="preserve" text-anchor="start" x="3946.77" y="-392" font-family="Arial" font-size="20.00" fill="#eff6ff">唯一渲染入口</text>
+<text xml:space="preserve" text-anchor="start" x="3807.14" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="3903.01" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">编码，同一请求独占并释放会话。</text>
 </g>
 <!-- entry_1 -->
 <g id="node7" class="node">
 <title>entry_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3391.13,-180 2600.87,-180 2600.87,0 3391.13,0 3391.13,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2920.99" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
-<text xml:space="preserve" text-anchor="start" x="2620.93" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3407.9,-180 2605.14,-180 2605.14,0 3407.9,0 3407.9,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2931.51" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="2625.2" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
 </g>
 <!-- logic&#45;&gt;logic_1 -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M525.78,-380C647.01,-380 790.59,-380 911.31,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="911.28,-382.63 918.78,-380 911.28,-377.38 911.28,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="625.61,-383 625.61,-415.8 649.61,-415.8 649.61,-383 625.61,-383"/>
-<text xml:space="preserve" text-anchor="start" x="633.72" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="652.61,-383 652.61,-415.8 821.98,-415.8 821.98,-383 652.61,-383"/>
-<text xml:space="preserve" text-anchor="start" x="655.61" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">候选标识、切片尺寸或评阅指令</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M525.77,-380C649.57,-380 795.3,-380 911.35,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="911.24,-382.63 918.74,-380 911.24,-377.38 911.24,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="613.95,-383 613.95,-415.8 637.95,-415.8 637.95,-383 613.95,-383"/>
+<text xml:space="preserve" text-anchor="start" x="622.05" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="640.95,-383 640.95,-415.8 833.65,-415.8 833.65,-383 640.95,-383"/>
+<text xml:space="preserve" text-anchor="start" x="643.95" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">候选标识、预览主体尺寸或评阅指令</text>
 </g>
 <!-- logic&#45;&gt;logic_1 -->
 <g id="edge7" class="edge">
 <title>logic&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M535.67,-320.48C552.66,-318 569.56,-315.87 586.05,-314.2 707.87,-301.88 739.78,-301.32 861.54,-314.2 881.22,-316.28 901.49,-319.09 921.79,-322.39"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M535.67,-320.48C552.66,-318 569.56,-315.87 586.05,-314.2 707.87,-301.88 740.06,-298.92 861.54,-314.2 881.22,-316.68 901.56,-320.18 921.77,-324.29"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="535.68,-317.83 528.65,-321.53 536.45,-323.02 535.68,-317.83"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="589.05,-317.2 589.05,-350 613.05,-350 613.05,-317.2 589.05,-317.2"/>
 <text xml:space="preserve" text-anchor="start" x="597.16" y="-330.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
@@ -7280,52 +7798,52 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_1&#45;&gt;review -->
 <g id="edge2" class="edge">
 <title>logic_1&#45;&gt;review</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1418.23,-380C1502.09,-380 1596.62,-380 1683.86,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1683.66,-382.63 1691.16,-380 1683.66,-377.38 1683.66,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1481.44,-383 1481.44,-415.8 1505.44,-415.8 1505.44,-383 1481.44,-383"/>
-<text xml:space="preserve" text-anchor="start" x="1489.54" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1508.44,-383 1508.44,-415.8 1631.12,-415.8 1631.12,-383 1508.44,-383"/>
-<text xml:space="preserve" text-anchor="start" x="1511.44" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已校验的选定候选</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1318.31,-380C1399.35,-380 1494.93,-380 1584.01,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1583.75,-382.63 1591.25,-380 1583.75,-377.38 1583.75,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1381.46,-383 1381.46,-415.8 1405.46,-415.8 1405.46,-383 1381.46,-383"/>
+<text xml:space="preserve" text-anchor="start" x="1389.57" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1408.46,-383 1408.46,-415.8 1531.15,-415.8 1531.15,-383 1408.46,-383"/>
+<text xml:space="preserve" text-anchor="start" x="1411.46" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已校验的选定候选</text>
 </g>
 <!-- review&#45;&gt;storage -->
 <g id="edge3" class="edge">
 <title>review&#45;&gt;storage</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2266.84,-461.65C2415.5,-504.19 2595.8,-555.77 2739.79,-596.98"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2738.82,-599.43 2746.75,-598.97 2740.26,-594.38 2738.82,-599.43"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2353.18,-536.7 2353.18,-569.5 2377.18,-569.5 2377.18,-536.7 2353.18,-536.7"/>
-<text xml:space="preserve" text-anchor="start" x="2361.28" y="-549.9" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2380.18,-536.7 2380.18,-569.5 2514.54,-569.5 2514.54,-536.7 2380.18,-536.7"/>
-<text xml:space="preserve" text-anchor="start" x="2383.18" y="-547.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">打开本次操作独立字节流</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2166.6,-453.55C2346.35,-499.93 2576.5,-559.31 2750.26,-604.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2749.46,-606.65 2757.38,-605.98 2750.77,-601.56 2749.46,-606.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2305.32,-553.97 2305.32,-586.77 2329.32,-586.77 2329.32,-553.97 2305.32,-553.97"/>
+<text xml:space="preserve" text-anchor="start" x="2313.43" y="-567.17" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2332.32,-553.97 2332.32,-586.77 2466.68,-586.77 2466.68,-553.97 2332.32,-553.97"/>
+<text xml:space="preserve" text-anchor="start" x="2335.32" y="-564.77" font-family="Arial" font-size="14.00" fill="#c9c9c9">打开本次操作独立字节流</text>
 </g>
 <!-- review&#45;&gt;slice -->
 <g id="edge4" class="edge">
 <title>review&#45;&gt;slice</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2266.84,-380C2410.06,-380 2582.65,-380 2723.85,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2723.43,-382.63 2730.93,-380 2723.43,-377.38 2723.43,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2330.23,-383 2330.23,-415.8 2354.23,-415.8 2354.23,-383 2330.23,-383"/>
-<text xml:space="preserve" text-anchor="start" x="2338.34" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2357.23,-383 2357.23,-415.8 2537.48,-415.8 2537.48,-383 2357.23,-383"/>
-<text xml:space="preserve" text-anchor="start" x="2360.23" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">按原生向量及目标尺寸请求 PNG</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2166.6,-380C2353.44,-380 2594.72,-380 2770.53,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2770.43,-382.63 2777.93,-380 2770.43,-377.38 2770.43,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2229.86,-383 2229.86,-415.8 2253.86,-415.8 2253.86,-383 2229.86,-383"/>
+<text xml:space="preserve" text-anchor="start" x="2237.97" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2256.86,-383 2256.86,-415.8 2542.14,-415.8 2542.14,-383 2256.86,-383"/>
+<text xml:space="preserve" text-anchor="start" x="2259.86" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">用候选内原生向量、源主体及目标主体尺寸得到 PNG</text>
 </g>
 <!-- review&#45;&gt;entry_1 -->
 <g id="edge6" class="edge">
 <title>review&#45;&gt;entry_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2266.84,-298.35C2392.51,-262.39 2540.8,-219.96 2670.65,-182.81"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2671.36,-185.33 2677.85,-180.75 2669.92,-180.29 2671.36,-185.33"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2329.84,-280.92 2329.84,-313.72 2353.84,-313.72 2353.84,-280.92 2329.84,-280.92"/>
-<text xml:space="preserve" text-anchor="start" x="2337.95" y="-294.12" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2356.84,-280.92 2356.84,-313.72 2537.87,-313.72 2537.87,-280.92 2356.84,-280.92"/>
-<text xml:space="preserve" text-anchor="start" x="2359.84" y="-291.72" font-family="Arial" font-size="14.00" fill="#c9c9c9">按明确工作流请求独立的视觉评阅</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2166.6,-306.45C2312.41,-268.82 2491.39,-222.65 2646.53,-182.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2647.17,-185.17 2653.78,-180.75 2645.86,-180.08 2647.17,-185.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2281.98,-289.2 2281.98,-322 2305.98,-322 2305.98,-289.2 2281.98,-289.2"/>
+<text xml:space="preserve" text-anchor="start" x="2290.09" y="-302.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2308.98,-289.2 2308.98,-322 2490.02,-322 2490.02,-289.2 2308.98,-289.2"/>
+<text xml:space="preserve" text-anchor="start" x="2311.98" y="-300" font-family="Arial" font-size="14.00" fill="#c9c9c9">按明确工作流请求独立的视觉评阅</text>
 </g>
 <!-- slice&#45;&gt;entry -->
 <g id="edge5" class="edge">
 <title>slice&#45;&gt;entry</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3257.91,-380C3414.68,-380 3611.9,-380 3760.44,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3760.07,-382.63 3767.57,-380 3760.07,-377.38 3760.07,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3454.13,-383 3454.13,-415.8 3478.13,-415.8 3478.13,-383 3454.13,-383"/>
-<text xml:space="preserve" text-anchor="start" x="3462.24" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3481.13,-383 3481.13,-415.8 3707.32,-415.8 3707.32,-383 3481.13,-383"/>
-<text xml:space="preserve" text-anchor="start" x="3484.13" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">渲染绑定候选图片的 CanvasDocument</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3232.39,-380C3395.72,-380 3615.54,-380 3777.36,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3776.92,-382.63 3784.42,-380 3776.92,-377.38 3776.92,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3470.9,-383 3470.9,-415.8 3494.9,-415.8 3494.9,-383 3470.9,-383"/>
+<text xml:space="preserve" text-anchor="start" x="3479.01" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3497.9,-383 3497.9,-415.8 3724.09,-415.8 3724.09,-383 3497.9,-383"/>
+<text xml:space="preserve" text-anchor="start" x="3500.9" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">渲染绑定候选图片的 CanvasDocument</text>
 </g>
 </g>
 </svg>
@@ -7491,8 +8009,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="4887pt" height="1370pt"
- viewBox="0.00 0.00 4887.00 1370.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="4536pt" height="1370pt"
+ viewBox="0.00 0.00 4536.00 1370.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1355.05)">
 <!-- scheduler -->
 <g id="node1" class="node">
@@ -7506,10 +8024,11 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- inspection -->
 <g id="node2" class="node">
 <title>inspection</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2768.9,-760 2312.84,-760 2312.84,-580 2768.9,-580 2768.9,-760"/>
-<text xml:space="preserve" text-anchor="start" x="2482.53" y="-682" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性内容校验</text>
-<text xml:space="preserve" text-anchor="start" x="2332.9" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">按已分组的成员和要求解码并交付实测信息。图片核对格式、尺寸和 alpha</text>
-<text xml:space="preserve" text-anchor="start" x="2334.58" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">像素。音视频和模型组根据发布格式及真实产物选择解码与引用校验能力。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2620.52,-760 2067.81,-760 2067.81,-580 2620.52,-580 2620.52,-760"/>
+<text xml:space="preserve" text-anchor="start" x="2260.82" y="-691" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性合成与内容校验</text>
+<text xml:space="preserve" text-anchor="start" x="2174.54" y="-668" font-family="Arial" font-size="15.00" fill="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张</text>
+<text xml:space="preserve" text-anchor="start" x="2153.28" y="-650" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha</text>
+<text xml:space="preserve" text-anchor="start" x="2087.87" y="-632" font-family="Arial" font-size="15.00" fill="#bfdbfe">与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</text>
 </g>
 <!-- review -->
 <g id="node3" class="node">
@@ -7522,116 +8041,116 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- slice -->
 <g id="node4" class="node">
 <title>slice</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2803.07,-1050 2278.67,-1050 2278.67,-870 2803.07,-870 2803.07,-1050"/>
-<text xml:space="preserve" text-anchor="start" x="2462.51" y="-981" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
-<text xml:space="preserve" text-anchor="start" x="2378.32" y="-958" font-family="Arial" font-size="15.00" fill="#bfdbfe">用候选图片、slicedBorderLB/RT、slicedRectLB/RT</text>
-<text xml:space="preserve" text-anchor="start" x="2298.73" y="-940" font-family="Arial" font-size="15.00" fill="#bfdbfe">和目标尺寸装配 CanvasDocument。文档内临时引用绑定实际图片字节。唯一 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="2454.6" y="-922" font-family="Arial" font-size="15.00" fill="#bfdbfe">renderer 交付多尺寸 PNG。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2570.1,-1050 2118.24,-1050 2118.24,-870 2570.1,-870 2570.1,-1050"/>
+<text xml:space="preserve" text-anchor="start" x="2265.81" y="-981" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
+<text xml:space="preserve" text-anchor="start" x="2138.29" y="-958" font-family="Arial" font-size="15.00" fill="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="2146.6" y="-940" font-family="Arial" font-size="15.00" fill="#bfdbfe">及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer</text>
+<text xml:space="preserve" text-anchor="start" x="2288.32" y="-922" font-family="Arial" font-size="15.00" fill="#bfdbfe">交付多尺寸 PNG。</text>
 </g>
 <!-- asset_commands -->
 <g id="node5" class="node">
 <title>asset_commands</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2817.23,-470 2264.52,-470 2264.52,-290 2817.23,-290 2817.23,-470"/>
-<text xml:space="preserve" text-anchor="start" x="2425.85" y="-392" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 资产命令与工程提交协调</text>
-<text xml:space="preserve" text-anchor="start" x="2284.57" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享</text>
-<text xml:space="preserve" text-anchor="start" x="2309.57" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2620.52,-470 2067.81,-470 2067.81,-290 2620.52,-290 2620.52,-470"/>
+<text xml:space="preserve" text-anchor="start" x="2229.14" y="-392" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 资产命令与工程提交协调</text>
+<text xml:space="preserve" text-anchor="start" x="2087.87" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享</text>
+<text xml:space="preserve" text-anchor="start" x="2112.86" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</text>
 </g>
 <!-- transaction -->
 <g id="node6" class="node">
 <title>transaction</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4856.43,-470 3703.61,-470 3703.61,-290 4856.43,-290 4856.43,-470"/>
-<text xml:space="preserve" text-anchor="start" x="4221.68" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
-<text xml:space="preserve" text-anchor="start" x="4174.55" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
-<text xml:space="preserve" text-anchor="start" x="3723.66" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
-<text xml:space="preserve" text-anchor="start" x="4074.98" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4505.79,-470 3352.96,-470 3352.96,-290 4505.79,-290 4505.79,-470"/>
+<text xml:space="preserve" text-anchor="start" x="3871.03" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
+<text xml:space="preserve" text-anchor="start" x="3823.91" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
+<text xml:space="preserve" text-anchor="start" x="3373.02" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
+<text xml:space="preserve" text-anchor="start" x="3724.33" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
 </g>
 <!-- entry -->
 <g id="node7" class="node">
 <title>entry</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1027.8,-1340 237.55,-1340 237.55,-1160 1027.8,-1160 1027.8,-1340"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1034.06,-1340 231.3,-1340 231.3,-1160 1034.06,-1160 1034.06,-1340"/>
 <text xml:space="preserve" text-anchor="start" x="557.66" y="-1253" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
-<text xml:space="preserve" text-anchor="start" x="257.6" y="-1230" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+<text xml:space="preserve" text-anchor="start" x="251.35" y="-1230" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
 </g>
 <!-- transport -->
 <g id="node8" class="node">
 <title>transport</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2936,-1340 2145.74,-1340 2145.74,-1160 2936,-1160 2936,-1340"/>
-<text xml:space="preserve" text-anchor="start" x="2450.86" y="-1271" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
-<text xml:space="preserve" text-anchor="start" x="2344.55" y="-1248" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
-<text xml:space="preserve" text-anchor="start" x="2452.11" y="-1230" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
-<text xml:space="preserve" text-anchor="start" x="2165.8" y="-1212" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2739.3,-1340 1949.04,-1340 1949.04,-1160 2739.3,-1160 2739.3,-1340"/>
+<text xml:space="preserve" text-anchor="start" x="2254.15" y="-1271" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="2147.84" y="-1248" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="2255.4" y="-1230" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="1969.09" y="-1212" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
 </g>
 <!-- capabilities -->
 <g id="node9" class="node">
 <title>capabilities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3167.3,-180 1914.45,-180 1914.45,0 3167.3,0 3167.3,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2465.86" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
-<text xml:space="preserve" text-anchor="start" x="1934.5" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义原图、风格参考或遮罩的输入角色、必需输出、可选候选分组及可声明的质量要求。单张贴图、序列帧和互相依赖的模型文件组各由对应能力确定成员。按工作流交付的输出角色组装并检查完整性，再交给本地校验。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2820.56,-180 1867.77,-180 1867.77,0 2820.56,0 2820.56,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2269.15" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
+<text xml:space="preserve" text-anchor="start" x="1887.83" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</text>
 </g>
 <!-- scheduler&#45;&gt;inspection -->
 <g id="edge1" class="edge">
 <title>scheduler&#45;&gt;inspection</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1225.06,-469.97C1588.64,-525.28 2034.69,-593.14 2302.63,-633.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2302.08,-636.48 2309.89,-635.01 2302.87,-631.29 2302.08,-636.48"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1392.91,-562.5 1392.91,-602.1 1416.91,-602.1 1416.91,-562.5 1392.91,-562.5"/>
-<text xml:space="preserve" text-anchor="start" x="1401.02" y="-579.1" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1419.91,-562.5 1419.91,-602.1 1786.88,-602.1 1786.88,-562.5 1419.91,-562.5"/>
-<text xml:space="preserve" text-anchor="start" x="1422.91" y="-585.1" font-family="Arial" font-size="14.00" fill="#c9c9c9">1a · 用已知 PNG 定下候选文件合同，验证流式暂存、解码、尺寸及</text>
-<text xml:space="preserve" text-anchor="start" x="1586.27" y="-568.3" font-family="Arial" font-size="14.00" fill="#c9c9c9">alpha</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1164.03,-469.97C1459.19,-520.04 1814.96,-580.39 2057.98,-621.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2057.21,-624.15 2065.04,-622.82 2058.08,-618.98 2057.21,-624.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1342.33,-579.2 1342.33,-612 1366.33,-612 1366.33,-579.2 1342.33,-579.2"/>
+<text xml:space="preserve" text-anchor="start" x="1350.44" y="-592.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1369.33,-579.2 1369.33,-612 1790.79,-612 1790.79,-579.2 1369.33,-579.2"/>
+<text xml:space="preserve" text-anchor="start" x="1372.33" y="-590" font-family="Arial" font-size="14.00" fill="#c9c9c9">1a · 用固定纹理和含不对称角饰及留白的模板验证合成、alpha、外扩及保护区</text>
 </g>
 <!-- scheduler&#45;&gt;asset_commands -->
 <g id="edge5" class="edge">
 <title>scheduler&#45;&gt;asset_commands</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1275.55,-380C1612.16,-380 2006.95,-380 2264.66,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1275.63,-377.38 1268.13,-380 1275.63,-382.63 1275.63,-377.38"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1328.35,-383 1328.35,-439.4 1352.35,-439.4 1352.35,-383 1328.35,-383"/>
-<text xml:space="preserve" text-anchor="start" x="1336.46" y="-408" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1355.35,-383 1355.35,-439.4 1851.45,-439.4 1851.45,-383 1355.35,-383"/>
-<text xml:space="preserve" text-anchor="start" x="1589.78" y="-422.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">2b ·</text>
-<text xml:space="preserve" text-anchor="start" x="1358.35" y="-405.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证显式选择、四并发、按提供者报告取消事实、释放和生成到引用。验收后按已验证能力注册</text>
-<text xml:space="preserve" text-anchor="start" x="1479.31" y="-388.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">MCP。Toolkit 交付复用现有 Node.js 运行时</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1275.21,-380C1549.07,-380 1854.13,-380 2067.86,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1275.59,-377.38 1268.09,-380 1275.59,-382.63 1275.59,-377.38"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1357.53,-383 1357.53,-439.4 1381.53,-439.4 1381.53,-383 1357.53,-383"/>
+<text xml:space="preserve" text-anchor="start" x="1365.63" y="-408" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1384.53,-383 1384.53,-439.4 1775.6,-439.4 1775.6,-383 1384.53,-383"/>
+<text xml:space="preserve" text-anchor="start" x="1480.47" y="-422.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">2b · 用远端纹理复跑生成到 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="1387.53" y="-405.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">引用，验收四并发、取消事实和释放。按已验证能力注册 MCP，复用现有</text>
+<text xml:space="preserve" text-anchor="start" x="1542.71" y="-388.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">Node.js 交付</text>
 </g>
 <!-- scheduler&#45;&gt;capabilities -->
 <g id="edge6" class="edge">
 <title>scheduler&#45;&gt;capabilities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1225.06,-290.03C1451.8,-255.53 1710.61,-216.16 1938.29,-181.52"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1938.41,-184.16 1945.43,-180.44 1937.62,-178.97 1938.41,-184.16"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1373.86,-272.5 1373.86,-312.1 1397.86,-312.1 1397.86,-272.5 1373.86,-272.5"/>
-<text xml:space="preserve" text-anchor="start" x="1381.97" y="-289.1" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1400.86,-272.5 1400.86,-312.1 1805.94,-312.1 1805.94,-272.5 1400.86,-272.5"/>
-<text xml:space="preserve" text-anchor="start" x="1496.04" y="-295.1" font-family="Arial" font-size="14.00" fill="#c9c9c9">3 · 按各自真实工作流、校验与 CreatAI</text>
-<text xml:space="preserve" text-anchor="start" x="1403.86" y="-278.3" font-family="Arial" font-size="14.00" fill="#c9c9c9">发布合同逐项接入图像编辑、视频或帧组、音乐、音效、图生 3D 和视觉评阅</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1164.03,-290.03C1385.51,-252.46 1641.1,-209.1 1857.59,-172.37"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1857.93,-174.98 1864.88,-171.14 1857.05,-169.8 1857.93,-174.98"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1350.52,-263.97 1350.52,-303.57 1374.52,-303.57 1374.52,-263.97 1350.52,-263.97"/>
+<text xml:space="preserve" text-anchor="start" x="1358.63" y="-280.57" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1377.52,-263.97 1377.52,-303.57 1782.6,-303.57 1782.6,-263.97 1377.52,-263.97"/>
+<text xml:space="preserve" text-anchor="start" x="1472.7" y="-286.57" font-family="Arial" font-size="14.00" fill="#c9c9c9">3 · 按各自真实工作流、校验与 CreatAI</text>
+<text xml:space="preserve" text-anchor="start" x="1380.52" y="-269.77" font-family="Arial" font-size="14.00" fill="#c9c9c9">发布合同逐项接入图像编辑、视频或帧组、音乐、音效、图生 3D 和视觉评阅</text>
 </g>
 <!-- review&#45;&gt;slice -->
 <g id="edge2" class="edge">
 <title>review&#45;&gt;slice</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M918.79,-960C1283.45,-960 1910.46,-960 2268.42,-960"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2268.4,-962.63 2275.9,-960 2268.4,-957.38 2268.4,-962.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1470.32,-963 1470.32,-995.8 1494.32,-995.8 1494.32,-963 1470.32,-963"/>
-<text xml:space="preserve" text-anchor="start" x="1478.42" y="-976.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1497.32,-963 1497.32,-995.8 1709.48,-995.8 1709.48,-963 1497.32,-963"/>
-<text xml:space="preserve" text-anchor="start" x="1500.32" y="-973.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">1b · 用同一候选验证多尺寸九宫格像素</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M918.84,-960C1252.17,-960 1797.59,-960 2107.84,-960"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2107.8,-962.63 2115.3,-960 2107.8,-957.38 2107.8,-962.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1347.79,-963 1347.79,-995.8 1371.79,-995.8 1371.79,-963 1347.79,-963"/>
+<text xml:space="preserve" text-anchor="start" x="1355.9" y="-976.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1374.79,-963 1374.79,-995.8 1785.33,-995.8 1785.33,-963 1374.79,-963"/>
+<text xml:space="preserve" text-anchor="start" x="1377.79" y="-973.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">1b · 用同一候选验证多尺寸下的四角、边带、中心、接缝以及越出主体的像素</text>
 </g>
 <!-- asset_commands&#45;&gt;transaction -->
 <g id="edge3" class="edge">
 <title>asset_commands&#45;&gt;transaction</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2817.13,-380C3051.84,-380 3397.29,-380 3693.45,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3693.44,-382.63 3700.94,-380 3693.44,-377.38 3693.44,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3230.3,-383 3230.3,-415.8 3254.3,-415.8 3254.3,-383 3230.3,-383"/>
-<text xml:space="preserve" text-anchor="start" x="3238.4" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3257.3,-383 3257.3,-415.8 3640.61,-415.8 3640.61,-383 3257.3,-383"/>
-<text xml:space="preserve" text-anchor="start" x="3260.3" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">1c · 验证显式确认、实际 GUID、Canvas 引用和重读失败后只写一次</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2620.49,-380C2819.45,-380 3095.59,-380 3342.88,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3342.62,-382.63 3350.12,-380 3342.62,-377.38 3342.62,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2883.56,-383 2883.56,-422.6 2907.56,-422.6 2907.56,-383 2883.56,-383"/>
+<text xml:space="preserve" text-anchor="start" x="2891.67" y="-399.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2910.56,-383 2910.56,-422.6 3289.96,-422.6 3289.96,-383 2910.56,-383"/>
+<text xml:space="preserve" text-anchor="start" x="3041.91" y="-405.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">1c · 在实际 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="2913.56" y="-388.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证主体几何、底图偏移、GUID、切片向量、按钮交互和重复写入拒绝</text>
 </g>
 <!-- entry&#45;&gt;transport -->
 <g id="edge4" class="edge">
 <title>entry&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1027.77,-1250C1351.77,-1250 1809.06,-1250 2135.76,-1250"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2135.34,-1252.63 2142.84,-1250 2135.34,-1247.38 2135.34,-1252.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1433.37,-1253 1433.37,-1292.6 1457.37,-1292.6 1457.37,-1253 1433.37,-1253"/>
-<text xml:space="preserve" text-anchor="start" x="1441.48" y="-1269.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1460.37,-1253 1460.37,-1292.6 1746.43,-1292.6 1746.43,-1253 1460.37,-1253"/>
-<text xml:space="preserve" text-anchor="start" x="1514.71" y="-1275.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">2a · 任一提供者可先交付真实 UI</text>
-<text xml:space="preserve" text-anchor="start" x="1463.37" y="-1258.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">贴图。新增提供者独立验证工作流、节点、模型和产物</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1033.94,-1250C1306.24,-1250 1665.34,-1250 1938.56,-1250"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1938.53,-1252.63 1946.03,-1250 1938.53,-1247.38 1938.53,-1252.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1328.35,-1253 1328.35,-1292.6 1352.35,-1292.6 1352.35,-1253 1328.35,-1253"/>
+<text xml:space="preserve" text-anchor="start" x="1336.46" y="-1269.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1355.35,-1253 1355.35,-1292.6 1804.77,-1292.6 1804.77,-1253 1355.35,-1253"/>
+<text xml:space="preserve" text-anchor="start" x="1566.44" y="-1275.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">2a ·</text>
+<text xml:space="preserve" text-anchor="start" x="1358.35" y="-1258.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">任一提供者可先交付真实中心纹理。按工作流版本验收实际节点、模型和多次生成样例</text>
 </g>
 </g>
 </svg>
@@ -7641,63 +8160,63 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3022pt" height="210pt"
- viewBox="0.00 0.00 3022.00 210.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="3034pt" height="210pt"
+ viewBox="0.00 0.00 3034.00 210.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 195.05)">
 <!-- entry -->
 <g id="node1" class="node">
 <title>entry</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="790.26,-180 0,-180 0,0 790.26,0 790.26,-180"/>
-<text xml:space="preserve" text-anchor="start" x="320.11" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="802.76,-180 0,-180 0,0 802.76,0 802.76,-180"/>
+<text xml:space="preserve" text-anchor="start" x="326.37" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
 </g>
 <!-- transport -->
 <g id="node2" class="node">
 <title>transport</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2019.64,-180 1229.38,-180 1229.38,0 2019.64,0 2019.64,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1534.5" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
-<text xml:space="preserve" text-anchor="start" x="1428.19" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
-<text xml:space="preserve" text-anchor="start" x="1535.74" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
-<text xml:space="preserve" text-anchor="start" x="1249.44" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2032.14,-180 1241.88,-180 1241.88,0 2032.14,0 2032.14,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1547" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="1440.69" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="1548.25" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="1261.94" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
 </g>
 <!-- runninghub -->
 <g id="node3" class="node">
 <title>runninghub</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2991.57,-180 2433.86,-180 2433.86,0 2991.57,0 2991.57,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2596" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">RunningHub 原生 ComfyUI</text>
-<text xml:space="preserve" text-anchor="start" x="2530.57" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">执行已验证的原生 API graph。使用 /proxy 或 /proxy&#45;plus 的</text>
-<text xml:space="preserve" text-anchor="start" x="2601.41" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">upload/image、prompt、history 和</text>
-<text xml:space="preserve" text-anchor="start" x="2453.92" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3004.08,-180 2446.36,-180 2446.36,0 3004.08,0 3004.08,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2608.51" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">RunningHub 原生 ComfyUI</text>
+<text xml:space="preserve" text-anchor="start" x="2543.08" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">执行已验证的原生 API graph。使用 /proxy 或 /proxy&#45;plus 的</text>
+<text xml:space="preserve" text-anchor="start" x="2613.92" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">upload/image、prompt、history 和</text>
+<text xml:space="preserve" text-anchor="start" x="2466.42" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">view。公共模型清单仅供核对，账户收藏是独立事实。远端取消以已核实的任务级接口为准。</text>
 </g>
 <!-- entry&#45;&gt;transport -->
 <g id="edge1" class="edge">
 <title>entry&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M789.97,-90C927.1,-90 1081.12,-90 1219.09,-90"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1218.9,-92.63 1226.4,-90 1218.9,-87.38 1218.9,-92.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="853.26,-93 853.26,-125.8 877.26,-125.8 877.26,-93 853.26,-93"/>
-<text xml:space="preserve" text-anchor="start" x="861.37" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="880.26,-93 880.26,-125.8 1166.38,-125.8 1166.38,-93 880.26,-93"/>
-<text xml:space="preserve" text-anchor="start" x="883.26" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">显式选择 RunningHub 和对应已验证的 API graph</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M802.48,-90C939.94,-90 1093.86,-90 1231.66,-90"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1231.45,-92.63 1238.95,-90 1231.45,-87.38 1231.45,-92.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="865.76,-93 865.76,-125.8 889.76,-125.8 889.76,-93 865.76,-93"/>
+<text xml:space="preserve" text-anchor="start" x="873.87" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="892.76,-93 892.76,-125.8 1178.88,-125.8 1178.88,-93 892.76,-93"/>
+<text xml:space="preserve" text-anchor="start" x="895.76" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">显式选择 RunningHub 和对应已验证的 API graph</text>
 </g>
 <!-- transport&#45;&gt;runninghub -->
 <g id="edge2" class="edge">
 <title>transport&#45;&gt;runninghub</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2019.58,-90C2153.15,-90 2299.77,-90 2423.54,-90"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2423.4,-92.63 2430.9,-90 2423.4,-87.38 2423.4,-92.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2082.64,-93 2082.64,-125.8 2106.64,-125.8 2106.64,-93 2082.64,-93"/>
-<text xml:space="preserve" text-anchor="start" x="2090.75" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2109.64,-93 2109.64,-125.8 2370.86,-125.8 2370.86,-93 2109.64,-93"/>
-<text xml:space="preserve" text-anchor="start" x="2112.64" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">upload/image → prompt → history → view</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2032.08,-90C2165.66,-90 2312.27,-90 2436.04,-90"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2435.9,-92.63 2443.4,-90 2435.9,-87.38 2435.9,-92.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2095.14,-93 2095.14,-125.8 2119.14,-125.8 2119.14,-93 2095.14,-93"/>
+<text xml:space="preserve" text-anchor="start" x="2103.25" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2122.14,-93 2122.14,-125.8 2383.36,-125.8 2383.36,-93 2122.14,-93"/>
+<text xml:space="preserve" text-anchor="start" x="2125.14" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">upload/image → prompt → history → view</text>
 </g>
 <!-- transport&#45;&gt;runninghub -->
 <g id="edge3" class="edge">
 <title>transport&#45;&gt;runninghub</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2029.77,-27.22C2141.29,-17.32 2262.29,-13.44 2373.86,-24.2 2393.49,-26.09 2413.67,-28.59 2433.94,-31.51"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2029.6,-24.6 2022.36,-27.89 2030.07,-29.83 2029.6,-24.6"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2112.61,-27.2 2112.61,-60 2136.61,-60 2136.61,-27.2 2112.61,-27.2"/>
-<text xml:space="preserve" text-anchor="start" x="2120.72" y="-40.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2139.61,-27.2 2139.61,-60 2340.89,-60 2340.89,-27.2 2139.61,-27.2"/>
-<text xml:space="preserve" text-anchor="start" x="2142.61" y="-38" font-family="Arial" font-size="14.00" fill="#c9c9c9">promptId、执行事实与具名节点输出</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2042.27,-27.22C2153.79,-17.32 2274.79,-13.44 2386.36,-24.2 2405.99,-26.09 2426.17,-28.59 2446.44,-31.51"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2042.1,-24.6 2034.87,-27.89 2042.57,-29.83 2042.1,-24.6"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2125.11,-27.2 2125.11,-60 2149.11,-60 2149.11,-27.2 2125.11,-27.2"/>
+<text xml:space="preserve" text-anchor="start" x="2133.22" y="-40.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2152.11,-27.2 2152.11,-60 2353.39,-60 2353.39,-27.2 2152.11,-27.2"/>
+<text xml:space="preserve" text-anchor="start" x="2155.11" y="-38" font-family="Arial" font-size="14.00" fill="#c9c9c9">promptId、执行事实与具名节点输出</text>
 </g>
 </g>
 </svg>
@@ -7707,62 +8226,541 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2919pt" height="210pt"
- viewBox="0.00 0.00 2919.00 210.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2931pt" height="210pt"
+ viewBox="0.00 0.00 2931.00 210.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 195.05)">
 <!-- entry -->
 <g id="node1" class="node">
 <title>entry</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="790.26,-180 0,-180 0,0 790.26,0 790.26,-180"/>
-<text xml:space="preserve" text-anchor="start" x="320.11" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成将输出角色交给能力分组。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="802.76,-180 0,-180 0,0 802.76,0 802.76,-180"/>
+<text xml:space="preserve" text-anchor="start" x="326.37" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
 </g>
 <!-- transport -->
 <g id="node2" class="node">
 <title>transport</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2022.72,-180 1232.46,-180 1232.46,0 2022.72,0 2022.72,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1537.58" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
-<text xml:space="preserve" text-anchor="start" x="1431.27" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
-<text xml:space="preserve" text-anchor="start" x="1538.83" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
-<text xml:space="preserve" text-anchor="start" x="1252.52" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2035.23,-180 1244.97,-180 1244.97,0 2035.23,0 2035.23,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1550.08" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="1443.77" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="1551.33" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="1265.02" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
 </g>
 <!-- comfy_cloud -->
 <g id="node3" class="node">
 <title>comfy_cloud</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2888.58,-180 2463.36,-180 2463.36,0 2888.58,0 2888.58,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2598.72" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">官方 Comfy Cloud</text>
-<text xml:space="preserve" text-anchor="start" x="2483.83" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过官方 Comfy API v2 执行工作流。使用 Bearer 凭据、assets</text>
-<text xml:space="preserve" text-anchor="start" x="2483.42" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">上传及下载、jobs 提交及查询。任务级取消以 job 的实际状态为准。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2901.08,-180 2475.87,-180 2475.87,0 2901.08,0 2901.08,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2611.23" y="-102" font-family="Arial" font-size="20.00" fill="#eff6ff">官方 Comfy Cloud</text>
+<text xml:space="preserve" text-anchor="start" x="2496.34" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过官方 Comfy API v2 执行工作流。使用 Bearer 凭据、assets</text>
+<text xml:space="preserve" text-anchor="start" x="2495.92" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">上传及下载、jobs 提交及查询。任务级取消以 job 的实际状态为准。</text>
 </g>
 <!-- entry&#45;&gt;transport -->
 <g id="edge1" class="edge">
 <title>entry&#45;&gt;transport</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M790.11,-90C928.14,-90 1083.32,-90 1222.19,-90"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1222.06,-92.63 1229.56,-90 1222.06,-87.38 1222.06,-92.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="853.26,-93 853.26,-125.8 877.26,-125.8 877.26,-93 853.26,-93"/>
-<text xml:space="preserve" text-anchor="start" x="861.37" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="880.26,-93 880.26,-125.8 1169.46,-125.8 1169.46,-93 880.26,-93"/>
-<text xml:space="preserve" text-anchor="start" x="883.26" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">显式选择 Comfy Cloud 和对应已验证的 API graph</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M802.63,-90C940.99,-90 1096.07,-90 1234.76,-90"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1234.61,-92.63 1242.11,-90 1234.61,-87.38 1234.61,-92.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="865.76,-93 865.76,-125.8 889.76,-125.8 889.76,-93 865.76,-93"/>
+<text xml:space="preserve" text-anchor="start" x="873.87" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="892.76,-93 892.76,-125.8 1181.97,-125.8 1181.97,-93 892.76,-93"/>
+<text xml:space="preserve" text-anchor="start" x="895.76" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">显式选择 Comfy Cloud 和对应已验证的 API graph</text>
 </g>
 <!-- transport&#45;&gt;comfy_cloud -->
 <g id="edge2" class="edge">
 <title>transport&#45;&gt;comfy_cloud</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2022.69,-90C2168.21,-90 2327.95,-90 2452.92,-90"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2452.85,-92.63 2460.35,-90 2452.85,-87.38 2452.85,-92.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2085.72,-93 2085.72,-125.8 2109.72,-125.8 2109.72,-93 2085.72,-93"/>
-<text xml:space="preserve" text-anchor="start" x="2093.83" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2112.72,-93 2112.72,-125.8 2400.36,-125.8 2400.36,-93 2112.72,-93"/>
-<text xml:space="preserve" text-anchor="start" x="2115.72" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">上传 assets、提交 jobs、按 job ID 查询并下载输出</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2035.2,-90C2180.72,-90 2340.45,-90 2465.42,-90"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2465.35,-92.63 2472.85,-90 2465.35,-87.38 2465.35,-92.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2098.23,-93 2098.23,-125.8 2122.23,-125.8 2122.23,-93 2098.23,-93"/>
+<text xml:space="preserve" text-anchor="start" x="2106.33" y="-106.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2125.23,-93 2125.23,-125.8 2412.87,-125.8 2412.87,-93 2125.23,-93"/>
+<text xml:space="preserve" text-anchor="start" x="2128.23" y="-103.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">上传 assets、提交 jobs、按 job ID 查询并下载输出</text>
 </g>
 <!-- transport&#45;&gt;comfy_cloud -->
 <g id="edge3" class="edge">
 <title>transport&#45;&gt;comfy_cloud</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2032.7,-24.58C2152.21,-13.62 2283.21,-9.85 2403.36,-24.2 2423,-26.54 2443.26,-29.81 2463.46,-33.64"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2032.51,-21.96 2025.29,-25.27 2033,-27.18 2032.51,-21.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2120.74,-27.2 2120.74,-60 2144.74,-60 2144.74,-27.2 2120.74,-27.2"/>
-<text xml:space="preserve" text-anchor="start" x="2128.85" y="-40.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2147.74,-27.2 2147.74,-60 2365.35,-60 2365.35,-27.2 2147.74,-27.2"/>
-<text xml:space="preserve" text-anchor="start" x="2150.74" y="-38" font-family="Arial" font-size="14.00" fill="#c9c9c9">job ID、实际状态、具名输出与内容链接</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2045.2,-24.58C2164.72,-13.62 2295.72,-9.85 2415.87,-24.2 2435.5,-26.54 2455.76,-29.81 2475.96,-33.64"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2045.01,-21.96 2037.79,-25.27 2045.5,-27.18 2045.01,-21.96"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2133.24,-27.2 2133.24,-60 2157.24,-60 2157.24,-27.2 2133.24,-27.2"/>
+<text xml:space="preserve" text-anchor="start" x="2141.35" y="-40.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2160.24,-27.2 2160.24,-60 2377.85,-60 2377.85,-27.2 2160.24,-27.2"/>
+<text xml:space="preserve" text-anchor="start" x="2163.24" y="-38" font-family="Arial" font-size="14.00" fill="#c9c9c9">job ID、实际状态、具名输出与内容链接</text>
+</g>
+</g>
+</svg>
+`;case`asset_nine_slice_flow`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 15.0.0 (0)
+ -->
+<!-- Pages: 1 -->
+<svg width="7618pt" height="2245pt"
+ viewBox="0.00 0.00 7618.00 2245.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 2230.05)">
+<g id="clust1" class="cluster">
+<title>cluster_logic</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-415 8,-680 624.71,-680 624.71,-415 8,-415"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-667.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">HOST 组合根与受控入口</text>
+</g>
+<!-- scheduler -->
+<g id="node1" class="node">
+<title>scheduler</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2234.68,-1574 969.33,-1574 969.33,-1394 2234.68,-1394 2234.68,-1574"/>
+<text xml:space="preserve" text-anchor="start" x="1568.66" y="-1505" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
+<text xml:space="preserve" text-anchor="start" x="1393.61" y="-1482" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
+<text xml:space="preserve" text-anchor="start" x="1563.23" y="-1464" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
+<text xml:space="preserve" text-anchor="start" x="989.38" y="-1446" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
+</g>
+<!-- entry -->
+<g id="node2" class="node">
+<title>entry</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3414.05,-2036 2611.29,-2036 2611.29,-1856 3414.05,-1856 3414.05,-2036"/>
+<text xml:space="preserve" text-anchor="start" x="2937.66" y="-1949" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="2631.35" y="-1926" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+</g>
+<!-- capabilities -->
+<g id="node3" class="node">
+<title>capabilities</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4907.44,-2215 3954.65,-2215 3954.65,-2035 4907.44,-2035 4907.44,-2215"/>
+<text xml:space="preserve" text-anchor="start" x="4356.03" y="-2128" font-family="Arial" font-size="20.00" fill="#eff6ff">能力输入与候选分组</text>
+<text xml:space="preserve" text-anchor="start" x="3974.71" y="-2105" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义风格版本、组件语义角色及验收要求。九宫格模板确定切片与主体，静态图标以动作或内容命名。缺项才用所属风格的工作流生成，远端九宫格纹理经本地合成。</text>
+</g>
+<!-- asset_workflows -->
+<g id="node4" class="node">
+<title>asset_workflows</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6035.57,-2215 5345.33,-2215 5345.33,-2035 6035.57,-2035 6035.57,-2215"/>
+<text xml:space="preserve" text-anchor="start" x="5607.1" y="-2146" font-family="Arial" font-size="20.00" fill="#eff6ff">资产工作流与模板资源</text>
+<text xml:space="preserve" text-anchor="start" x="5660.02" y="-2123" font-family="Arial" font-size="15.00" fill="#bfdbfe">随 Toolkit</text>
+<text xml:space="preserve" text-anchor="start" x="5365.39" y="-2105" font-family="Arial" font-size="15.00" fill="#bfdbfe">交付版本化九宫格底图和遮罩，声明含透明留白的源矩形、其中的主体矩形及四侧切片边距。生产工作流按提供者登记</text>
+<text xml:space="preserve" text-anchor="start" x="5538.32" y="-2087" font-family="Arial" font-size="15.00" fill="#bfdbfe">API graph、实际节点、模型、角色映射与验证证据。</text>
+</g>
+<!-- transport -->
+<g id="node5" class="node">
+<title>transport</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4826.18,-1925 4035.92,-1925 4035.92,-1745 4826.18,-1745 4826.18,-1925"/>
+<text xml:space="preserve" text-anchor="start" x="4341.03" y="-1856" font-family="Arial" font-size="20.00" fill="#eff6ff">Comfy 提供者执行边界</text>
+<text xml:space="preserve" text-anchor="start" x="4234.72" y="-1833" font-family="Arial" font-size="15.00" fill="#bfdbfe">按显式配置调用一个提供者，以 Node fetch、AbortSignal、Effect</text>
+<text xml:space="preserve" text-anchor="start" x="4342.28" y="-1815" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Zod 执行该提供者的 HTTP</text>
+<text xml:space="preserve" text-anchor="start" x="4055.98" y="-1797" font-family="Arial" font-size="15.00" fill="#bfdbfe">协议。交付带提供者身份的远端任务标识、执行及取消事实、具名输出字节流。提供者错误原样进入本次执行结果，选择不会自动切换。</text>
+</g>
+<!-- inspection -->
+<g id="node6" class="node">
+<title>inspection</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3289.03,-1651 2736.31,-1651 2736.31,-1471 3289.03,-1471 3289.03,-1651"/>
+<text xml:space="preserve" text-anchor="start" x="2929.32" y="-1582" font-family="Arial" font-size="20.00" fill="#eff6ff">确定性合成与内容校验</text>
+<text xml:space="preserve" text-anchor="start" x="2843.05" y="-1559" font-family="Arial" font-size="15.00" fill="#bfdbfe">九宫格按模板和实解码纹理，用 CanvasKit 遮罩合成为单张</text>
+<text xml:space="preserve" text-anchor="start" x="2821.79" y="-1541" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG。验证主体位置、扩展区域位于固定边距、正面积中心、alpha</text>
+<text xml:space="preserve" text-anchor="start" x="2756.37" y="-1523" font-family="Arial" font-size="15.00" fill="#bfdbfe">与保护区，实测超出主体的可见像素及纹理生效范围。音视频和模型组按实际发布格式校验。</text>
+</g>
+<!-- storage -->
+<g id="node7" class="node">
+<title>storage</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3259.03,-1352 2766.31,-1352 2766.31,-1172 3259.03,-1172 3259.03,-1352"/>
+<text xml:space="preserve" text-anchor="start" x="2929.32" y="-1274" font-family="Arial" font-size="20.00" fill="#eff6ff">暂存标识与独立字节流</text>
+<text xml:space="preserve" text-anchor="start" x="2786.36" y="-1251" font-family="Arial" font-size="15.00" fill="#bfdbfe">单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="2890.15" y="-1233" font-family="Arial" font-size="15.00" fill="#bfdbfe">结束时回收所属暂存。绝对路径限文件 IO。</text>
+</g>
+<!-- contracts -->
+<g id="node8" class="node">
+<title>contracts</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3324.03,-1062 2701.31,-1062 2701.31,-882 3324.03,-882 3324.03,-1062"/>
+<text xml:space="preserve" text-anchor="start" x="2954.33" y="-993" font-family="Arial" font-size="20.00" fill="#eff6ff">任务与候选合同</text>
+<text xml:space="preserve" text-anchor="start" x="2895.53" y="-970" font-family="Arial" font-size="15.00" fill="#bfdbfe">taskId 查询一次生成执行。candidateId</text>
+<text xml:space="preserve" text-anchor="start" x="2768.87" y="-952" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品</text>
+<text xml:space="preserve" text-anchor="start" x="2721.36" y="-934" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</text>
+</g>
+<!-- review -->
+<g id="node9" class="node">
+<title>review</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1888.36,-917 1315.64,-917 1315.64,-737 1888.36,-737 1888.36,-917"/>
+<text xml:space="preserve" text-anchor="start" x="1526.99" y="-839" font-family="Arial" font-size="20.00" fill="#eff6ff">选定候选的只读操作</text>
+<text xml:space="preserve" text-anchor="start" x="1483.23" y="-816" font-family="Arial" font-size="15.00" fill="#bfdbfe">按候选身份读取已校验图片。切片预览交付</text>
+<text xml:space="preserve" text-anchor="start" x="1335.7" y="-798" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。</text>
+</g>
+<!-- slice -->
+<g id="node10" class="node">
+<title>slice</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3238.6,-772 2786.74,-772 2786.74,-592 3238.6,-592 3238.6,-772"/>
+<text xml:space="preserve" text-anchor="start" x="2934.31" y="-703" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 九宫格预览</text>
+<text xml:space="preserve" text-anchor="start" x="2806.8" y="-680" font-family="Arial" font-size="15.00" fill="#bfdbfe">输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="2815.11" y="-662" font-family="Arial" font-size="15.00" fill="#bfdbfe">及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer</text>
+<text xml:space="preserve" text-anchor="start" x="2956.83" y="-644" font-family="Arial" font-size="15.00" fill="#bfdbfe">交付多尺寸 PNG。</text>
+</g>
+<!-- change_plan -->
+<g id="node11" class="node">
+<title>change_plan</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4980.39,-917 3881.71,-917 3881.71,-737 4980.39,-737 4980.39,-917"/>
+<text xml:space="preserve" text-anchor="start" x="4372.7" y="-866" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="4328.52" y="-843" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="3901.77" y="-825" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
+<text xml:space="preserve" text-anchor="start" x="4321.43" y="-807" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
+<text xml:space="preserve" text-anchor="start" x="4308.1" y="-789" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
+<text xml:space="preserve" text-anchor="start" x="4181.41" y="-771" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
+</g>
+<!-- entry_1 -->
+<g id="node12" class="node">
+<title>entry_1</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4640.74,-627 4221.35,-627 4221.35,-447 4640.74,-447 4640.74,-627"/>
+<text xml:space="preserve" text-anchor="start" x="4381.04" y="-549" font-family="Arial" font-size="20.00" fill="#eff6ff">唯一渲染入口</text>
+<text xml:space="preserve" text-anchor="start" x="4241.41" y="-526" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="4337.28" y="-508" font-family="Arial" font-size="15.00" fill="#bfdbfe">编码，同一请求独占并释放会话。</text>
+</g>
+<!-- asset_commands -->
+<g id="node13" class="node">
+<title>asset_commands</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="592.71,-627 40,-627 40,-447 592.71,-447 592.71,-627"/>
+<text xml:space="preserve" text-anchor="start" x="201.33" y="-549" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 资产命令与工程提交协调</text>
+<text xml:space="preserve" text-anchor="start" x="60.06" y="-526" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享</text>
+<text xml:space="preserve" text-anchor="start" x="85.05" y="-508" font-family="Arial" font-size="15.00" fill="#bfdbfe">Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</text>
+</g>
+<!-- confirmation -->
+<g id="node14" class="node">
+<title>confirmation</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2184.67,-627 1019.34,-627 1019.34,-447 2184.67,-447 2184.67,-627"/>
+<text xml:space="preserve" text-anchor="start" x="1543.66" y="-540" font-family="Arial" font-size="20.00" fill="#eff6ff">候选确认与保留</text>
+<text xml:space="preserve" text-anchor="start" x="1039.39" y="-517" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。</text>
+</g>
+<!-- asset_import -->
+<g id="node15" class="node">
+<title>asset_import</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6018.09,-371 5362.81,-371 5362.81,-191 6018.09,-191 6018.09,-371"/>
+<text xml:space="preserve" text-anchor="start" x="5623.77" y="-302" font-family="Arial" font-size="20.00" fill="#eff6ff">工程资产导入准备</text>
+<text xml:space="preserve" text-anchor="start" x="5523.33" y="-279" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一</text>
+<text xml:space="preserve" text-anchor="start" x="5382.87" y="-261" font-family="Arial" font-size="15.00" fill="#bfdbfe">EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片</text>
+<text xml:space="preserve" text-anchor="start" x="5532.09" y="-243" font-family="Arial" font-size="15.00" fill="#bfdbfe">GUID 与同一原生切片向量，以实体重读交付实际结果。</text>
+</g>
+<!-- transaction -->
+<g id="node16" class="node">
+<title>transaction</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7588.35,-180 6435.52,-180 6435.52,0 7588.35,0 7588.35,-180"/>
+<text xml:space="preserve" text-anchor="start" x="6953.59" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
+<text xml:space="preserve" text-anchor="start" x="6906.47" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
+<text xml:space="preserve" text-anchor="start" x="6455.58" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
+<text xml:space="preserve" text-anchor="start" x="6806.89" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
+</g>
+<!-- scheduler&#45;&gt;entry -->
+<g id="edge2" class="edge">
+<title>scheduler&#45;&gt;entry</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1710.12,-1573.86C1839.31,-1676.22 2067.55,-1838.43 2294.68,-1909 2391.49,-1939.08 2499.15,-1953.78 2601,-1959.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2600.82,-1962.46 2608.45,-1960.26 2601.12,-1957.22 2600.82,-1962.46"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2359.81,-1958.64 2359.81,-1991.44 2383.81,-1991.44 2383.81,-1958.64 2359.81,-1958.64"/>
+<text xml:space="preserve" text-anchor="start" x="2367.91" y="-1971.84" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2386.81,-1958.64 2386.81,-1991.44 2486.16,-1991.44 2486.16,-1958.64 2386.81,-1958.64"/>
+<text xml:space="preserve" text-anchor="start" x="2389.81" y="-1969.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">按显式提供者生成</text>
+</g>
+<!-- scheduler&#45;&gt;entry -->
+<g id="edge6" class="edge">
+<title>scheduler&#45;&gt;entry</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1886.99,-1577.14C2134.91,-1658.45 2492.38,-1775.69 2737.38,-1856.04"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1887.93,-1574.69 1879.99,-1574.84 1886.3,-1579.68 1887.93,-1574.69"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2336.47,-1786.38 2336.47,-1819.18 2360.47,-1819.18 2360.47,-1786.38 2336.47,-1786.38"/>
+<text xml:space="preserve" text-anchor="start" x="2344.58" y="-1799.58" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2363.47,-1786.38 2363.47,-1819.18 2509.5,-1819.18 2509.5,-1786.38 2363.47,-1786.38"/>
+<text xml:space="preserve" text-anchor="start" x="2366.47" y="-1797.18" font-family="Arial" font-size="14.00" fill="#c9c9c9">模板、切片定义和具名纹理</text>
+</g>
+<!-- scheduler&#45;&gt;inspection -->
+<g id="edge7" class="edge">
+<title>scheduler&#45;&gt;inspection</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2070.45,-1573.98C2145.18,-1585.21 2221.86,-1594.88 2294.68,-1601 2408.33,-1610.54 2437.35,-1605.94 2551.29,-1601 2607.91,-1598.55 2668.33,-1594.4 2726.14,-1589.68"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2726.25,-1592.31 2733.51,-1589.08 2725.82,-1587.08 2726.25,-1592.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2306.51,-1609.56 2306.51,-1642.36 2330.51,-1642.36 2330.51,-1609.56 2306.51,-1609.56"/>
+<text xml:space="preserve" text-anchor="start" x="2314.62" y="-1622.76" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2333.51,-1609.56 2333.51,-1642.36 2539.46,-1642.36 2539.46,-1609.56 2333.51,-1609.56"/>
+<text xml:space="preserve" text-anchor="start" x="2336.51" y="-1620.36" font-family="Arial" font-size="14.00" fill="#c9c9c9">用 CanvasKit 将纹理合成进中心区域</text>
+</g>
+<!-- scheduler&#45;&gt;inspection -->
+<g id="edge8" class="edge">
+<title>scheduler&#45;&gt;inspection</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2244.8,-1518.47C2347.31,-1524.03 2452.21,-1529.75 2551.29,-1535.2 2611.24,-1538.5 2675.58,-1542.08 2736.58,-1545.49"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2245.22,-1515.87 2237.59,-1518.08 2244.93,-1521.11 2245.22,-1515.87"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2366.03,-1538.2 2366.03,-1571 2390.03,-1571 2390.03,-1538.2 2366.03,-1538.2"/>
+<text xml:space="preserve" text-anchor="start" x="2374.14" y="-1551.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2393.03,-1538.2 2393.03,-1571 2479.93,-1571 2479.93,-1538.2 2393.03,-1538.2"/>
+<text xml:space="preserve" text-anchor="start" x="2396.03" y="-1549" font-family="Arial" font-size="14.00" fill="#c9c9c9">单张成品 PNG</text>
+</g>
+<!-- scheduler&#45;&gt;inspection -->
+<g id="edge10" class="edge">
+<title>scheduler&#45;&gt;inspection</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2234.63,-1440.66C2340.56,-1440.49 2449.2,-1444.73 2551.29,-1456.2 2608.47,-1462.63 2668.9,-1473.41 2726.5,-1485.67"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2725.62,-1488.17 2733.51,-1487.18 2726.73,-1483.03 2725.62,-1488.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2317.4,-1459.2 2317.4,-1492 2341.4,-1492 2341.4,-1459.2 2317.4,-1459.2"/>
+<text xml:space="preserve" text-anchor="start" x="2325.5" y="-1472.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2344.4,-1459.2 2344.4,-1492 2528.57,-1492 2528.57,-1459.2 2344.4,-1459.2"/>
+<text xml:space="preserve" text-anchor="start" x="2347.4" y="-1470" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证成品像素、alpha 与切片几何</text>
+</g>
+<!-- scheduler&#45;&gt;storage -->
+<g id="edge9" class="edge">
+<title>scheduler&#45;&gt;storage</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2173.93,-1394.02C2376.18,-1362.15 2593.67,-1327.87 2756.35,-1302.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2756.51,-1304.87 2763.51,-1301.11 2755.69,-1299.68 2756.51,-1304.87"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2366.03,-1376 2366.03,-1408.8 2390.03,-1408.8 2390.03,-1376 2366.03,-1376"/>
+<text xml:space="preserve" text-anchor="start" x="2374.14" y="-1389.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2393.03,-1376 2393.03,-1408.8 2479.93,-1408.8 2479.93,-1376 2393.03,-1376"/>
+<text xml:space="preserve" text-anchor="start" x="2396.03" y="-1386.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">暂存成品 PNG</text>
+</g>
+<!-- scheduler&#45;&gt;contracts -->
+<g id="edge11" class="edge">
+<title>scheduler&#45;&gt;contracts</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1849.77,-1394.05C2053.88,-1319.69 2351.37,-1211.37 2611.29,-1117 2657.2,-1100.33 2706.09,-1082.61 2753.35,-1065.48"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2754.09,-1068.01 2760.25,-1062.98 2752.3,-1063.07 2754.09,-1068.01"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2297.68,-1230.82 2297.68,-1263.62 2329.25,-1263.62 2329.25,-1230.82 2297.68,-1230.82"/>
+<text xml:space="preserve" text-anchor="start" x="2305.68" y="-1244.02" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">10</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2332.25,-1230.82 2332.25,-1263.62 2548.29,-1263.62 2548.29,-1230.82 2332.25,-1230.82"/>
+<text xml:space="preserve" text-anchor="start" x="2335.25" y="-1241.62" font-family="Arial" font-size="14.00" fill="#c9c9c9">按候选身份固定成品、切片定义及源主体</text>
+</g>
+<!-- entry&#45;&gt;capabilities -->
+<g id="edge3" class="edge">
+<title>entry&#45;&gt;capabilities</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3413.87,-1996.58C3578.89,-2017.43 3771.63,-2041.79 3944.62,-2063.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3944.16,-2066.24 3951.93,-2064.58 3944.82,-2061.03 3944.16,-2066.24"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3549.7,-2049.22 3549.7,-2082.02 3573.7,-2082.02 3573.7,-2049.22 3549.7,-2049.22"/>
+<text xml:space="preserve" text-anchor="start" x="3557.81" y="-2062.42" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3576.7,-2049.22 3576.7,-2082.02 3746.06,-2082.02 3746.06,-2049.22 3576.7,-2049.22"/>
+<text xml:space="preserve" text-anchor="start" x="3579.7" y="-2060.02" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得模板、纹理规格与切片定义</text>
+</g>
+<!-- entry&#45;&gt;transport -->
+<g id="edge5" class="edge">
+<title>entry&#45;&gt;transport</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3413.91,-1887.42C3434.23,-1885.15 3454.36,-1883.06 3474.05,-1881.2 3654.71,-1864.16 3855.21,-1853.25 4025.74,-1846.34"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4025.74,-1848.97 4033.13,-1846.04 4025.53,-1843.72 4025.74,-1848.97"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3532.2,-1884.2 3532.2,-1917 3556.2,-1917 3556.2,-1884.2 3532.2,-1884.2"/>
+<text xml:space="preserve" text-anchor="start" x="3540.3" y="-1897.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3559.2,-1884.2 3559.2,-1917 3763.57,-1917 3763.57,-1884.2 3559.2,-1884.2"/>
+<text xml:space="preserve" text-anchor="start" x="3562.2" y="-1895" font-family="Arial" font-size="14.00" fill="#c9c9c9">执行选定提供者上验证过的纹理工作流</text>
+</g>
+<!-- capabilities&#45;&gt;asset_workflows -->
+<g id="edge4" class="edge">
+<title>capabilities&#45;&gt;asset_workflows</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4907.42,-2125C5049.42,-2125 5202.53,-2125 5335.31,-2125"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5335.12,-2127.63 5342.62,-2125 5335.12,-2122.38 5335.12,-2127.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5058.84,-2128 5058.84,-2160.8 5082.84,-2160.8 5082.84,-2128 5058.84,-2128"/>
+<text xml:space="preserve" text-anchor="start" x="5066.95" y="-2141.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5085.84,-2128 5085.84,-2160.8 5266.88,-2160.8 5266.88,-2128 5085.84,-2128"/>
+<text xml:space="preserve" text-anchor="start" x="5088.84" y="-2138.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取底图、遮罩、源主体和源矩形</text>
+</g>
+<!-- review&#45;&gt;slice -->
+<g id="edge13" class="edge">
+<title>review&#45;&gt;slice</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1888.07,-797.66C2149.51,-770.75 2532.13,-731.36 2776.52,-706.2"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2776.77,-708.82 2783.96,-705.44 2776.23,-703.6 2776.77,-708.82"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2303.9,-757.5 2303.9,-790.3 2335.47,-790.3 2335.47,-757.5 2303.9,-757.5"/>
+<text xml:space="preserve" text-anchor="start" x="2311.9" y="-770.7" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">12</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2338.47,-757.5 2338.47,-790.3 2542.07,-790.3 2542.07,-757.5 2338.47,-757.5"/>
+<text xml:space="preserve" text-anchor="start" x="2341.47" y="-768.3" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付候选 PNG、切片定义及目标主体</text>
+</g>
+<!-- slice&#45;&gt;change_plan -->
+<g id="edge14" class="edge">
+<title>slice&#45;&gt;change_plan</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3238.49,-705.02C3408.8,-722.45 3650.46,-747.19 3871.67,-769.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3871.12,-772.42 3878.85,-770.57 3871.65,-767.2 3871.12,-772.42"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3528.41,-766.18 3528.41,-798.98 3559.98,-798.98 3559.98,-766.18 3528.41,-766.18"/>
+<text xml:space="preserve" text-anchor="start" x="3536.41" y="-779.38" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">13</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3562.98,-766.18 3562.98,-798.98 3767.35,-798.98 3767.35,-766.18 3562.98,-766.18"/>
+<text xml:space="preserve" text-anchor="start" x="3565.98" y="-776.98" font-family="Arial" font-size="14.00" fill="#c9c9c9">按主体与四侧外扩量得到独立底图矩形</text>
+</g>
+<!-- slice&#45;&gt;entry_1 -->
+<g id="edge15" class="edge">
+<title>slice&#45;&gt;entry_1</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3238.49,-658.98C3505.33,-631.67 3947.3,-586.42 4211.4,-559.38"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4211.29,-562.03 4218.49,-558.66 4210.76,-556.81 4211.29,-562.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3477.05,-633.96 3477.05,-666.76 3508.62,-666.76 3508.62,-633.96 3477.05,-633.96"/>
+<text xml:space="preserve" text-anchor="start" x="3485.05" y="-647.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">14</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3511.62,-633.96 3511.62,-666.76 3818.71,-666.76 3818.71,-633.96 3511.62,-633.96"/>
+<text xml:space="preserve" text-anchor="start" x="3514.62" y="-644.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">按主体与扩展底图装配 CanvasDocument，输出 PNG</text>
+</g>
+<!-- change_plan&#45;&gt;asset_import -->
+<g id="edge18" class="edge">
+<title>change_plan&#45;&gt;asset_import</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4831.98,-734.11C4882.59,-718.61 4933.15,-701.23 4980.39,-682 5190.78,-596.35 5416.3,-460.31 5555.14,-370.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4831.51,-731.51 4825.09,-736.2 4833.03,-736.53 4831.51,-731.51"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5043.39,-659.13 5043.39,-691.93 5074.96,-691.93 5074.96,-659.13 5043.39,-659.13"/>
+<text xml:space="preserve" text-anchor="start" x="5051.39" y="-672.33" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">17</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5077.96,-659.13 5077.96,-691.93 5282.33,-691.93 5282.33,-659.13 5077.96,-659.13"/>
+<text xml:space="preserve" text-anchor="start" x="5080.96" y="-669.93" font-family="Arial" font-size="14.00" fill="#c9c9c9">以实际草图主体为基准求同一底图矩形</text>
+</g>
+<!-- asset_commands&#45;&gt;scheduler -->
+<g id="edge1" class="edge">
+<title>asset_commands&#45;&gt;scheduler</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M511.18,-680C776.2,-875.51 1244.53,-1221.01 1471.06,-1388.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1469.4,-1390.17 1476.99,-1392.51 1472.51,-1385.95 1469.4,-1390.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="673.89,-956.8 673.89,-989.6 697.89,-989.6 697.89,-956.8 673.89,-956.8"/>
+<text xml:space="preserve" text-anchor="start" x="682" y="-970" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="700.89,-956.8 700.89,-989.6 888.15,-989.6 888.15,-956.8 700.89,-956.8"/>
+<text xml:space="preserve" text-anchor="start" x="703.89" y="-967.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">UI 贴图请求：模板版本和纹理描述</text>
+</g>
+<!-- asset_commands&#45;&gt;review -->
+<g id="edge12" class="edge">
+<title>asset_commands&#45;&gt;review</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M624.71,-606.44C831.21,-653.09 1101.81,-714.22 1305.74,-760.29"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1305.06,-762.83 1312.96,-761.93 1306.22,-757.71 1305.06,-762.83"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="667.38,-667.64 667.38,-700.44 698.95,-700.44 698.95,-667.64 667.38,-667.64"/>
+<text xml:space="preserve" text-anchor="start" x="675.38" y="-680.84" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">11</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="701.95,-667.64 701.95,-700.44 894.66,-700.44 894.66,-667.64 701.95,-667.64"/>
+<text xml:space="preserve" text-anchor="start" x="704.95" y="-678.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">预览同一候选在给定主体尺寸的效果</text>
+</g>
+<!-- asset_commands&#45;&gt;confirmation -->
+<g id="edge16" class="edge">
+<title>asset_commands&#45;&gt;confirmation</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M592.34,-537C714.53,-537 863.43,-537 1008.91,-537"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1008.85,-539.63 1016.35,-537 1008.85,-534.38 1008.85,-539.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="655.71,-540 655.71,-572.8 687.28,-572.8 687.28,-540 655.71,-540"/>
+<text xml:space="preserve" text-anchor="start" x="663.71" y="-553.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">15</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="690.28,-540 690.28,-572.8 906.33,-572.8 906.33,-540 690.28,-540"/>
+<text xml:space="preserve" text-anchor="start" x="693.28" y="-550.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">明确确认并取得成品、切片定义及源主体</text>
+</g>
+<!-- asset_commands&#45;&gt;asset_import -->
+<g id="edge17" class="edge">
+<title>asset_commands&#45;&gt;asset_import</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M592.46,-449.53C850.26,-375.38 1247.78,-281 1601,-281 1601,-281 1601,-281 4432.05,-281 4743.99,-281 5099.45,-281 5352.66,-281"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5352.61,-283.63 5360.11,-281 5352.61,-278.38 5352.61,-283.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2900.58,-284 2900.58,-316.8 2932.15,-316.8 2932.15,-284 2900.58,-284"/>
+<text xml:space="preserve" text-anchor="start" x="2908.58" y="-297.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">16</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2935.15,-284 2935.15,-316.8 3124.76,-316.8 3124.76,-284 2935.15,-284"/>
+<text xml:space="preserve" text-anchor="start" x="2938.15" y="-294.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付资产和明确 Canvas 写入意图</text>
+</g>
+<!-- asset_commands&#45;&gt;transaction -->
+<g id="edge20" class="edge">
+<title>asset_commands&#45;&gt;transaction</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M449.53,-441.21C674.3,-288.03 1150.55,-5 1601,-5 1601,-5 1601,-5 5691.45,-5 5935.64,-5 6204.72,-19.68 6435.84,-36.83"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="448.19,-438.95 443.48,-445.35 451.15,-443.28 448.19,-438.95"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3536.19,-8 3536.19,-40.8 3567.76,-40.8 3567.76,-8 3536.19,-8"/>
+<text xml:space="preserve" text-anchor="start" x="3544.19" y="-21.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">19</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3570.76,-8 3570.76,-40.8 3759.57,-40.8 3759.57,-8 3570.76,-8"/>
+<text xml:space="preserve" text-anchor="start" x="3573.76" y="-18.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">重读并交付实际 GUID 与提交回执</text>
+</g>
+<!-- asset_import&#45;&gt;transaction -->
+<g id="edge19" class="edge">
+<title>asset_import&#45;&gt;transaction</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6018.04,-233.73C6141.38,-215.87 6285.8,-194.97 6425.68,-174.72"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6425.7,-177.37 6432.75,-173.69 6424.95,-172.17 6425.7,-177.37"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6098.57,-222.22 6098.57,-255.02 6130.14,-255.02 6130.14,-222.22 6098.57,-222.22"/>
+<text xml:space="preserve" text-anchor="start" x="6106.57" y="-235.42" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">18</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6133.14,-222.22 6133.14,-255.02 6372.52,-255.02 6372.52,-222.22 6133.14,-222.22"/>
+<text xml:space="preserve" text-anchor="start" x="6136.14" y="-233.02" font-family="Arial" font-size="14.00" fill="#c9c9c9">持久化扩展底图与资源引用，保留原主体几何</text>
+</g>
+</g>
+</svg>
+`;case`ui_asset_reuse_flow`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 15.0.0 (0)
+ -->
+<!-- Pages: 1 -->
+<svg width="3834pt" height="790pt"
+ viewBox="0.00 0.00 3834.00 790.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 775.05)">
+<g id="clust1" class="cluster">
+<title>cluster_logic</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-198 8,-463 624.71,-463 624.71,-198 8,-198"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-450.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">HOST 组合根与受控入口</text>
+</g>
+<!-- scheduler -->
+<g id="node1" class="node">
+<title>scheduler</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2234.88,-572 969.53,-572 969.53,-392 2234.88,-392 2234.88,-572"/>
+<text xml:space="preserve" text-anchor="start" x="1568.86" y="-503" font-family="Arial" font-size="20.00" fill="#eff6ff">生成调度</text>
+<text xml:space="preserve" text-anchor="start" x="1393.81" y="-480" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect</text>
+<text xml:space="preserve" text-anchor="start" x="1563.43" y="-462" font-family="Arial" font-size="15.00" fill="#bfdbfe">Semaphore</text>
+<text xml:space="preserve" text-anchor="start" x="989.58" y="-444" font-family="Arial" font-size="15.00" fill="#bfdbfe">限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。</text>
+</g>
+<!-- contracts -->
+<g id="node2" class="node">
+<title>contracts</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3538.37,-760 2915.65,-760 2915.65,-580 3538.37,-580 3538.37,-760"/>
+<text xml:space="preserve" text-anchor="start" x="3168.66" y="-691" font-family="Arial" font-size="20.00" fill="#eff6ff">任务与候选合同</text>
+<text xml:space="preserve" text-anchor="start" x="3109.87" y="-668" font-family="Arial" font-size="15.00" fill="#bfdbfe">taskId 查询一次生成执行。candidateId</text>
+<text xml:space="preserve" text-anchor="start" x="2983.21" y="-650" font-family="Arial" font-size="15.00" fill="#bfdbfe">选择一件已经通过校验的候选。候选记录成员角色与暂存标识。九宫格候选一起固定成品</text>
+<text xml:space="preserve" text-anchor="start" x="2935.7" y="-632" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、模板版本、源主体、原生切片向量和实测结果。生成诊断、候选可用性与工程提交回执各自交付。</text>
+</g>
+<!-- entry -->
+<g id="node3" class="node">
+<title>entry</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3628.39,-470 2825.63,-470 2825.63,-290 3628.39,-290 3628.39,-470"/>
+<text xml:space="preserve" text-anchor="start" x="3151.99" y="-383" font-family="Arial" font-size="20.00" fill="#eff6ff">生成与评阅调用入口</text>
+<text xml:space="preserve" text-anchor="start" x="2845.68" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。</text>
+</g>
+<!-- asset_commands -->
+<g id="node4" class="node">
+<title>asset_commands</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="592.71,-410 40,-410 40,-230 592.71,-230 592.71,-410"/>
+<text xml:space="preserve" text-anchor="start" x="201.33" y="-332" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 资产命令与工程提交协调</text>
+<text xml:space="preserve" text-anchor="start" x="60.06" y="-309" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享</text>
+<text xml:space="preserve" text-anchor="start" x="85.05" y="-291" font-family="Arial" font-size="15.00" fill="#bfdbfe">Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。</text>
+</g>
+<!-- asset_import -->
+<g id="node5" class="node">
+<title>asset_import</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1929.84,-248 1274.56,-248 1274.56,-68 1929.84,-68 1929.84,-248"/>
+<text xml:space="preserve" text-anchor="start" x="1535.52" y="-179" font-family="Arial" font-size="20.00" fill="#eff6ff">工程资产导入准备</text>
+<text xml:space="preserve" text-anchor="start" x="1435.08" y="-156" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费已校验产物和明确写入意图，按 CreatAI 格式准备统一</text>
+<text xml:space="preserve" text-anchor="start" x="1294.62" y="-138" font-family="Arial" font-size="15.00" fill="#bfdbfe">EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片</text>
+<text xml:space="preserve" text-anchor="start" x="1443.84" y="-120" font-family="Arial" font-size="15.00" fill="#bfdbfe">GUID 与同一原生切片向量，以实体重读交付实际结果。</text>
+</g>
+<!-- transaction -->
+<g id="node6" class="node">
+<title>transaction</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3803.42,-180 2650.59,-180 2650.59,0 3803.42,0 3803.42,-180"/>
+<text xml:space="preserve" text-anchor="start" x="3168.66" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
+<text xml:space="preserve" text-anchor="start" x="3121.54" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
+<text xml:space="preserve" text-anchor="start" x="2670.65" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
+<text xml:space="preserve" text-anchor="start" x="3021.97" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
+</g>
+<!-- scheduler&#45;&gt;contracts -->
+<g id="edge2" class="edge">
+<title>scheduler&#45;&gt;contracts</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2234.69,-555.16C2464.26,-581.75 2714.06,-610.69 2905.47,-632.87"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2904.93,-635.45 2912.69,-633.7 2905.54,-630.23 2904.93,-635.45"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2297.88,-595.84 2297.88,-628.64 2321.88,-628.64 2321.88,-595.84 2297.88,-595.84"/>
+<text xml:space="preserve" text-anchor="start" x="2305.98" y="-609.04" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2324.88,-595.84 2324.88,-628.64 2587.59,-628.64 2587.59,-595.84 2324.88,-595.84"/>
+<text xml:space="preserve" text-anchor="start" x="2327.88" y="-606.64" font-family="Arial" font-size="14.00" fill="#c9c9c9">按风格、类型、语义角色及尺寸匹配实际工程资源</text>
+</g>
+<!-- scheduler&#45;&gt;entry -->
+<g id="edge3" class="edge">
+<title>scheduler&#45;&gt;entry</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2234.69,-442.31C2429.65,-430.05 2639.21,-416.88 2815.2,-405.82"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2815.34,-408.44 2822.66,-405.35 2815.01,-403.2 2815.34,-408.44"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2338.72,-440.11 2338.72,-472.91 2362.72,-472.91 2362.72,-440.11 2338.72,-440.11"/>
+<text xml:space="preserve" text-anchor="start" x="2346.83" y="-453.31" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2365.72,-440.11 2365.72,-472.91 2546.75,-472.91 2546.75,-440.11 2365.72,-440.11"/>
+<text xml:space="preserve" text-anchor="start" x="2368.72" y="-450.91" font-family="Arial" font-size="14.00" fill="#c9c9c9">同批次归并相容角色，只生成缺项</text>
+</g>
+<!-- scheduler&#45;&gt;entry -->
+<g id="edge4" class="edge">
+<title>scheduler&#45;&gt;entry</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2039.82,-390.32C2124.08,-376.11 2211.94,-363.68 2294.88,-356.2 2425.78,-344.39 2459.19,-353.74 2590.59,-356.2 2666.61,-357.62 2747.72,-360 2825.68,-362.72"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2039.5,-387.71 2032.55,-391.55 2040.38,-392.88 2039.5,-387.71"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2321.21,-359.2 2321.21,-392 2345.21,-392 2345.21,-359.2 2321.21,-359.2"/>
+<text xml:space="preserve" text-anchor="start" x="2329.32" y="-372.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2348.21,-359.2 2348.21,-392 2564.26,-392 2564.26,-359.2 2348.21,-359.2"/>
+<text xml:space="preserve" text-anchor="start" x="2351.21" y="-370" font-family="Arial" font-size="14.00" fill="#c9c9c9">返回同一风格约束下的九宫格或静态图标</text>
+</g>
+<!-- asset_commands&#45;&gt;scheduler -->
+<g id="edge1" class="edge">
+<title>asset_commands&#45;&gt;scheduler</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M624.71,-358.78C726.07,-371.57 842.87,-386.31 959.65,-401.05"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="958.99,-403.61 966.76,-401.94 959.65,-398.4 958.99,-403.61"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="672.82,-394.3 672.82,-427.1 696.82,-427.1 696.82,-394.3 672.82,-394.3"/>
+<text xml:space="preserve" text-anchor="start" x="680.92" y="-407.5" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="699.82,-394.3 699.82,-427.1 889.42,-427.1 889.42,-394.3 699.82,-394.3"/>
+<text xml:space="preserve" text-anchor="start" x="702.82" y="-405.1" font-family="Arial" font-size="14.00" fill="#c9c9c9">传入 Canvas 组件需求及风格版本</text>
+</g>
+<!-- asset_commands&#45;&gt;asset_import -->
+<g id="edge5" class="edge">
+<title>asset_commands&#45;&gt;asset_import</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M592.38,-285.3C789.08,-260.48 1054.98,-226.92 1264.4,-200.5"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1264.53,-203.13 1271.65,-199.58 1263.88,-197.92 1264.53,-203.13"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="655.71,-279.55 655.71,-312.35 679.71,-312.35 679.71,-279.55 655.71,-279.55"/>
+<text xml:space="preserve" text-anchor="start" x="663.82" y="-292.75" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="682.71,-279.55 682.71,-312.35 906.53,-312.35 906.53,-279.55 682.71,-279.55"/>
+<text xml:space="preserve" text-anchor="start" x="685.71" y="-290.35" font-family="Arial" font-size="14.00" fill="#c9c9c9">按目标布局复用现有 GUID 或确认新候选</text>
+</g>
+<!-- asset_import&#45;&gt;transaction -->
+<g id="edge6" class="edge">
+<title>asset_import&#45;&gt;transaction</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1929.65,-144.32C2133.24,-135.79 2401.17,-124.56 2640.58,-114.53"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2640.47,-117.16 2647.85,-114.23 2640.25,-111.92 2640.47,-117.16"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2309.55,-131.07 2309.55,-163.87 2333.55,-163.87 2333.55,-131.07 2309.55,-131.07"/>
+<text xml:space="preserve" text-anchor="start" x="2317.65" y="-144.27" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2336.55,-131.07 2336.55,-163.87 2575.92,-163.87 2575.92,-131.07 2336.55,-131.07"/>
+<text xml:space="preserve" text-anchor="start" x="2339.55" y="-141.87" font-family="Arial" font-size="14.00" fill="#c9c9c9">将同一资源引用应用到各组件，保留主体布局</text>
 </g>
 </g>
 </svg>
@@ -8069,8 +9067,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3056pt" height="1065pt"
- viewBox="0.00 0.00 3056.00 1065.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="3028pt" height="1065pt"
+ viewBox="0.00 0.00 3028.00 1065.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1050.05)">
 <!-- pi_agent -->
 <g id="node1" class="node">
@@ -8095,48 +9093,48 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_1 -->
 <g id="node3" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2178.27,-1035 1709.68,-1035 1709.68,-855 2178.27,-855 2178.27,-1035"/>
-<text xml:space="preserve" text-anchor="start" x="1893.97" y="-966" font-family="Arial" font-size="20.00" fill="#eff6ff">只读配置来源</text>
-<text xml:space="preserve" text-anchor="start" x="1746.82" y="-943" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS</text>
-<text xml:space="preserve" text-anchor="start" x="1812.67" y="-925" font-family="Arial" font-size="15.00" fill="#bfdbfe">Code 的 WorkspaceConfiguration 适配由</text>
-<text xml:space="preserve" text-anchor="start" x="1729.74" y="-907" font-family="Arial" font-size="15.00" fill="#bfdbfe">frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2164.12,-1035 1695.53,-1035 1695.53,-855 2164.12,-855 2164.12,-1035"/>
+<text xml:space="preserve" text-anchor="start" x="1879.81" y="-966" font-family="Arial" font-size="20.00" fill="#eff6ff">只读配置来源</text>
+<text xml:space="preserve" text-anchor="start" x="1732.67" y="-943" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS</text>
+<text xml:space="preserve" text-anchor="start" x="1798.51" y="-925" font-family="Arial" font-size="15.00" fill="#bfdbfe">Code 的 WorkspaceConfiguration 适配由</text>
+<text xml:space="preserve" text-anchor="start" x="1715.59" y="-907" font-family="Arial" font-size="15.00" fill="#bfdbfe">frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。</text>
 </g>
 <!-- logic_2 -->
 <g id="node4" class="node">
 <title>logic_2</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2192.42,-745 1695.53,-745 1695.53,-565 2192.42,-565 2192.42,-745"/>
-<text xml:space="preserve" text-anchor="start" x="1853.96" y="-676" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="1765.57" y="-653" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="1715.59" y="-635" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="1826.45" y="-617" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2128.28,-745 1731.36,-745 1731.36,-565 2128.28,-565 2128.28,-745"/>
+<text xml:space="preserve" text-anchor="start" x="1839.8" y="-676" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="1751.42" y="-653" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="1832.71" y="-635" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="1773.54" y="-617" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- logic_3 -->
 <g id="node5" class="node">
 <title>logic_3</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3026.05,-180 2500,-180 2500,0 3026.05,0 3026.05,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2673.02" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">工具合同与 HTTP 接入</text>
-<text xml:space="preserve" text-anchor="start" x="2595.07" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">实现 HTTP 工具合同；请求生命周期受 Host 控制。patch</text>
-<text xml:space="preserve" text-anchor="start" x="2545.48" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host</text>
-<text xml:space="preserve" text-anchor="start" x="2520.06" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2997.75,-180 2471.69,-180 2471.69,0 2997.75,0 2997.75,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2644.71" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">工具合同与 HTTP 接入</text>
+<text xml:space="preserve" text-anchor="start" x="2566.77" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">实现 HTTP 工具合同；请求生命周期受 Host 控制。patch</text>
+<text xml:space="preserve" text-anchor="start" x="2517.18" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host</text>
+<text xml:space="preserve" text-anchor="start" x="2491.75" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。</text>
 </g>
 <!-- view_service -->
 <g id="node6" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3013.14,-1001 2512.92,-1001 2512.92,-821 3013.14,-821 3013.14,-1001"/>
-<text xml:space="preserve" text-anchor="start" x="2671.34" y="-941" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="2532.97" y="-918" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="2598.41" y="-900" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="2548.41" y="-882" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="2613" y="-864" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2984.83,-1001 2484.61,-1001 2484.61,-821 2984.83,-821 2984.83,-1001"/>
+<text xml:space="preserve" text-anchor="start" x="2643.04" y="-941" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="2504.67" y="-918" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2570.1" y="-900" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="2520.1" y="-882" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="2584.69" y="-864" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- preview -->
 <g id="node7" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3003.54,-711 2522.51,-711 2522.51,-531 3003.54,-531 3003.54,-711"/>
-<text xml:space="preserve" text-anchor="start" x="2693" y="-642" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="2542.57" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="2560.06" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="2544.24" y="-583" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2975.24,-711 2494.21,-711 2494.21,-531 2975.24,-531 2975.24,-711"/>
+<text xml:space="preserve" text-anchor="start" x="2664.7" y="-642" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="2514.26" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="2531.76" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="2515.93" y="-583" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
 </g>
 <!-- pi_agent&#45;&gt;logic -->
 <g id="edge1" class="edge">
@@ -8162,38 +9160,38 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- pi_agent&#45;&gt;logic_3 -->
 <g id="edge6" class="edge">
 <title>pi_agent&#45;&gt;logic_3</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M533.76,-206.71C554.07,-205.42 574.26,-204.17 593.79,-203 1275.94,-162.2 2079.34,-122.52 2490.14,-102.83"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2489.98,-105.46 2497.35,-102.48 2489.73,-100.22 2489.98,-105.46"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1438.5,-159.78 1438.5,-192.58 1462.5,-192.58 1462.5,-159.78 1438.5,-159.78"/>
-<text xml:space="preserve" text-anchor="start" x="1446.61" y="-172.98" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1465.5,-159.78 1465.5,-192.58 1599.86,-192.58 1599.86,-159.78 1465.5,-159.78"/>
-<text xml:space="preserve" text-anchor="start" x="1468.5" y="-170.58" font-family="Arial" font-size="14.00" fill="#c9c9c9">具名工具请求与取消信号</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M533.77,-206.73C554.07,-205.43 574.26,-204.17 593.79,-203 1264.81,-162.64 2054.69,-122.96 2461.33,-103.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2461.37,-105.73 2468.74,-102.74 2461.12,-100.49 2461.37,-105.73"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1438.5,-159.96 1438.5,-192.76 1462.5,-192.76 1462.5,-159.96 1438.5,-159.96"/>
+<text xml:space="preserve" text-anchor="start" x="1446.61" y="-173.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1465.5,-159.96 1465.5,-192.76 1599.86,-192.76 1599.86,-159.96 1465.5,-159.96"/>
+<text xml:space="preserve" text-anchor="start" x="1468.5" y="-170.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">具名工具请求与取消信号</text>
 </g>
 <!-- pi_agent&#45;&gt;logic_3 -->
 <g id="edge10" class="edge">
 <title>pi_agent&#45;&gt;logic_3</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M543.45,-169C560.46,-166.13 577.34,-163.43 593.79,-161 951.27,-108.17 1041.91,-98.18 1402.83,-80.2 1506.12,-75.05 1532.11,-79.75 1635.53,-80.2 1931.83,-81.49 2271.96,-84.68 2500.27,-87.08"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="543.37,-166.35 536.41,-170.2 544.25,-171.52 543.37,-166.35"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1405.83,-83.2 1405.83,-116 1429.83,-116 1429.83,-83.2 1405.83,-83.2"/>
-<text xml:space="preserve" text-anchor="start" x="1413.93" y="-96.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1432.83,-83.2 1432.83,-116 1632.53,-116 1632.53,-83.2 1432.83,-83.2"/>
-<text xml:space="preserve" text-anchor="start" x="1435.83" y="-94" font-family="Arial" font-size="14.00" fill="#c9c9c9">文本、PNG、结构化结果或实际错误</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M543.47,-169.95C560.47,-167.1 577.34,-164.43 593.79,-162 951.37,-109.25 1041.84,-97.62 1402.83,-79.2 1506.12,-73.93 1532.11,-78.69 1635.53,-79.2 1921.53,-80.61 2249.41,-84.07 2471.9,-86.7"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="543.4,-167.3 536.44,-171.14 544.27,-172.48 543.4,-167.3"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1405.83,-82.2 1405.83,-115 1429.83,-115 1429.83,-82.2 1405.83,-82.2"/>
+<text xml:space="preserve" text-anchor="start" x="1413.93" y="-95.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1432.83,-82.2 1432.83,-115 1632.53,-115 1632.53,-82.2 1432.83,-82.2"/>
+<text xml:space="preserve" text-anchor="start" x="1435.83" y="-93" font-family="Arial" font-size="14.00" fill="#c9c9c9">文本、PNG、结构化结果或实际错误</text>
 </g>
 <!-- logic&#45;&gt;logic_1 -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1262.76,-561.9C1306.78,-591.12 1356.46,-623.17 1402.83,-651 1519.69,-721.14 1654.31,-794.43 1759.93,-850.29"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1758.55,-852.54 1766.41,-853.72 1761,-847.9 1758.55,-852.54"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1467.67,-779.54 1467.67,-812.34 1491.67,-812.34 1491.67,-779.54 1467.67,-779.54"/>
-<text xml:space="preserve" text-anchor="start" x="1475.78" y="-792.74" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1494.67,-779.54 1494.67,-812.34 1570.68,-812.34 1570.68,-779.54 1494.67,-779.54"/>
-<text xml:space="preserve" text-anchor="start" x="1497.67" y="-790.34" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取显式配置</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1263.29,-561.82C1307.24,-590.96 1356.74,-622.99 1402.83,-651 1517.15,-720.5 1648.52,-793.93 1751.38,-850.02"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1750.11,-852.32 1757.95,-853.61 1752.62,-847.71 1750.11,-852.32"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1467.67,-786.8 1467.67,-819.6 1491.67,-819.6 1491.67,-786.8 1467.67,-786.8"/>
+<text xml:space="preserve" text-anchor="start" x="1475.78" y="-800" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1494.67,-786.8 1494.67,-819.6 1570.68,-819.6 1570.68,-786.8 1494.67,-786.8"/>
+<text xml:space="preserve" text-anchor="start" x="1497.67" y="-797.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取显式配置</text>
 </g>
 <!-- logic&#45;&gt;logic_2 -->
 <g id="edge3" class="edge">
 <title>logic&#45;&gt;logic_2</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1342.64,-519.66C1447.52,-543.31 1575.09,-572.06 1685.61,-596.98"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1684.72,-599.47 1692.62,-598.56 1685.88,-594.35 1684.72,-599.47"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1342.6,-520.5C1459.76,-547.38 1604.85,-580.67 1721.37,-607.4"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1720.64,-609.93 1728.54,-609.05 1721.81,-604.81 1720.64,-609.93"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1447.45,-588.27 1447.45,-621.07 1471.45,-621.07 1471.45,-588.27 1447.45,-588.27"/>
 <text xml:space="preserve" text-anchor="start" x="1455.55" y="-601.47" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1474.45,-588.27 1474.45,-621.07 1590.91,-621.07 1590.91,-588.27 1474.45,-588.27"/>
@@ -8202,42 +9200,42 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic&#45;&gt;logic_3 -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;logic_3</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1342.62,-445.3C1604.02,-409.22 2060.85,-336.08 2440,-223 2477.01,-211.96 2515.58,-198.16 2552.64,-183.66"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2553.2,-186.26 2559.21,-181.07 2551.27,-181.38 2553.2,-186.26"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1837.61,-393.24 1837.61,-426.04 1861.61,-426.04 1861.61,-393.24 1837.61,-393.24"/>
-<text xml:space="preserve" text-anchor="start" x="1845.72" y="-406.44" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1864.61,-393.24 1864.61,-426.04 2050.34,-426.04 2050.34,-393.24 1864.61,-393.24"/>
-<text xml:space="preserve" text-anchor="start" x="1867.61" y="-404.04" font-family="Arial" font-size="14.00" fill="#c9c9c9">启动回环 HTTP，取得 endpoint</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1342.81,-444.08C1599.3,-407.23 2042.98,-333.78 2411.69,-223 2448.54,-211.93 2486.96,-198.15 2523.89,-183.69"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2524.42,-186.3 2530.43,-181.11 2522.49,-181.42 2524.42,-186.3"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1823.46,-389 1823.46,-421.8 1847.46,-421.8 1847.46,-389 1823.46,-389"/>
+<text xml:space="preserve" text-anchor="start" x="1831.56" y="-402.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1850.46,-389 1850.46,-421.8 2036.19,-421.8 2036.19,-389 1850.46,-389"/>
+<text xml:space="preserve" text-anchor="start" x="1853.46" y="-399.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">启动回环 HTTP，取得 endpoint</text>
 </g>
 <!-- logic_2&#45;&gt;logic_3 -->
 <g id="edge7" class="edge">
 <title>logic_2&#45;&gt;logic_3</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2083.49,-559.22C2236.84,-453.18 2482.11,-283.57 2631.97,-179.94"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2082.06,-557.02 2077.38,-563.44 2085.04,-561.33 2082.06,-557.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2277.2,-442.72 2277.2,-475.52 2301.2,-475.52 2301.2,-442.72 2277.2,-442.72"/>
-<text xml:space="preserve" text-anchor="start" x="2285.31" y="-455.92" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2304.2,-442.72 2304.2,-475.52 2415.22,-475.52 2415.22,-442.72 2304.2,-442.72"/>
-<text xml:space="preserve" text-anchor="start" x="2307.2" y="-453.52" font-family="Arial" font-size="14.00" fill="#c9c9c9">受控读取或预览请求</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2066.94,-559.22C2217.63,-453.18 2458.65,-283.57 2605.92,-179.94"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2065.59,-556.96 2060.96,-563.42 2068.61,-561.25 2065.59,-556.96"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2248.89,-442.72 2248.89,-475.52 2272.89,-475.52 2272.89,-442.72 2248.89,-442.72"/>
+<text xml:space="preserve" text-anchor="start" x="2257" y="-455.92" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2275.89,-442.72 2275.89,-475.52 2386.92,-475.52 2386.92,-442.72 2275.89,-442.72"/>
+<text xml:space="preserve" text-anchor="start" x="2278.89" y="-453.52" font-family="Arial" font-size="14.00" fill="#c9c9c9">受控读取或预览请求</text>
 </g>
 <!-- logic_2&#45;&gt;view_service -->
 <g id="edge8" class="edge">
 <title>logic_2&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2192.34,-732.5C2290.63,-763.3 2403.75,-798.75 2503.16,-829.89"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2502.21,-832.34 2510.15,-832.08 2503.78,-827.33 2502.21,-832.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2255.42,-808.93 2255.42,-841.73 2279.42,-841.73 2279.42,-808.93 2255.42,-808.93"/>
-<text xml:space="preserve" text-anchor="start" x="2263.53" y="-822.13" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2282.42,-808.93 2282.42,-841.73 2437,-841.73 2437,-808.93 2282.42,-808.93"/>
-<text xml:space="preserve" text-anchor="start" x="2285.42" y="-819.73" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得 HTML/XML 具名视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2128.26,-717.95C2232.82,-751.29 2362.52,-792.65 2475.03,-828.52"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2474,-830.94 2481.94,-830.72 2475.59,-825.94 2474,-830.94"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2227.12,-808.93 2227.12,-841.73 2251.12,-841.73 2251.12,-808.93 2227.12,-808.93"/>
+<text xml:space="preserve" text-anchor="start" x="2235.22" y="-822.13" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2254.12,-808.93 2254.12,-841.73 2408.69,-841.73 2408.69,-808.93 2254.12,-808.93"/>
+<text xml:space="preserve" text-anchor="start" x="2257.12" y="-819.73" font-family="Arial" font-size="14.00" fill="#c9c9c9">取得 HTML/XML 具名视图</text>
 </g>
 <!-- logic_2&#45;&gt;preview -->
 <g id="edge9" class="edge">
 <title>logic_2&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2192.34,-644.71C2293.6,-640.49 2410.59,-635.62 2512.12,-631.4"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2512.11,-634.03 2519.5,-631.09 2511.9,-628.78 2512.11,-634.03"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2265.92,-645.05 2265.92,-677.85 2289.92,-677.85 2289.92,-645.05 2265.92,-645.05"/>
-<text xml:space="preserve" text-anchor="start" x="2274.03" y="-658.25" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2292.92,-645.05 2292.92,-677.85 2426.5,-677.85 2426.5,-645.05 2292.92,-645.05"/>
-<text xml:space="preserve" text-anchor="start" x="2295.92" y="-655.85" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图与完整资源到 PNG</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2128.26,-646.64C2235.64,-642.09 2369.55,-636.42 2484.11,-631.57"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2484.02,-634.2 2491.4,-631.26 2483.8,-628.96 2484.02,-634.2"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2237.62,-645.05 2237.62,-677.85 2261.62,-677.85 2261.62,-645.05 2237.62,-645.05"/>
+<text xml:space="preserve" text-anchor="start" x="2245.72" y="-658.25" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2264.62,-645.05 2264.62,-677.85 2398.19,-677.85 2398.19,-645.05 2264.62,-645.05"/>
+<text xml:space="preserve" text-anchor="start" x="2267.62" y="-655.85" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图与完整资源到 PNG</text>
 </g>
 </g>
 </svg>
@@ -8282,11 +9280,11 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_2 -->
 <g id="node4" class="node">
 <title>logic_2</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2195.38,-180 1698.49,-180 1698.49,0 2195.38,0 2195.38,-180"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2145.39,-180 1748.47,-180 1748.47,0 2145.39,0 2145.39,-180"/>
 <text xml:space="preserve" text-anchor="start" x="1856.91" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
 <text xml:space="preserve" text-anchor="start" x="1768.53" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="1718.54" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="1829.41" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<text xml:space="preserve" text-anchor="start" x="1849.82" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="1790.65" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- pi_agent&#45;&gt;logic -->
 <g id="edge1" class="edge">
@@ -8321,8 +9319,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic&#45;&gt;logic_2 -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;logic_2</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1341.22,-197.42C1447.37,-178.57 1576.83,-155.57 1688.69,-135.7"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1688.86,-138.33 1695.79,-134.44 1687.94,-133.16 1688.86,-138.33"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1341.22,-197.42C1463.55,-175.69 1616.83,-148.46 1738.47,-126.85"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1738.74,-129.47 1745.67,-125.58 1737.82,-124.3 1738.74,-129.47"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1404.29,-186.96 1404.29,-219.76 1428.29,-219.76 1428.29,-186.96 1404.29,-186.96"/>
 <text xml:space="preserve" text-anchor="start" x="1412.4" y="-200.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1431.29,-186.96 1431.29,-219.76 1620.91,-219.76 1620.91,-186.96 1431.29,-186.96"/>
@@ -8412,8 +9410,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 </g>
 <g id="clust4" class="cluster">
 <title>cluster_host</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="723,-290.8 723,-556 1283,-556 1283,-290.8 723,-290.8"/>
-<text xml:space="preserve" text-anchor="start" x="731" y="-543.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="773,-290.8 773,-556 1233,-556 1233,-290.8 773,-290.8"/>
+<text xml:space="preserve" text-anchor="start" x="781" y="-543.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
 </g>
 <!-- registration -->
 <g id="node1" class="node">
@@ -8460,11 +9458,11 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic_1 -->
 <g id="node5" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1251.45,-502.8 754.55,-502.8 754.55,-322.8 1251.45,-322.8 1251.45,-502.8"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1201.46,-502.8 804.54,-502.8 804.54,-322.8 1201.46,-322.8 1201.46,-502.8"/>
 <text xml:space="preserve" text-anchor="start" x="912.98" y="-433.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
 <text xml:space="preserve" text-anchor="start" x="824.6" y="-410.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="774.61" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="885.48" y="-374.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<text xml:space="preserve" text-anchor="start" x="905.88" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="846.72" y="-374.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- pi -->
 <g id="node6" class="node">
@@ -8503,8 +9501,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- lifecycle&#45;&gt;logic_1 -->
 <g id="edge4" class="edge">
 <title>lifecycle&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M377.19,-947.57C390.85,-848.77 426.97,-690.13 521.75,-593 581.73,-531.53 664.71,-490.94 744.9,-464.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="745.47,-466.81 751.78,-461.98 743.84,-461.82 745.47,-466.81"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M377.19,-947.57C390.85,-848.77 426.97,-690.13 521.75,-593 594.28,-518.66 700.47,-474.87 794.65,-449.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="795.11,-451.81 801.68,-447.34 793.76,-446.74 795.11,-451.81"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="521.75,-703.6 521.75,-726.4 681,-726.4 681,-703.6 521.75,-703.6"/>
 <text xml:space="preserve" text-anchor="start" x="524.75" y="-709.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">绑定唯一 Host 生命周期合同</text>
 </g>
@@ -8598,131 +9596,139 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2218pt" height="1158pt"
- viewBox="0.00 0.00 2218.00 1158.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1142.85)">
+<svg width="2185pt" height="1220pt"
+ viewBox="0.00 0.00 2185.00 1220.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1204.65)">
 <g id="clust1" class="cluster">
 <title>cluster_canvas</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="8,-591.8 8,-857 502,-857 502,-591.8 8,-591.8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-844.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">CANVAS 四向转换</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-8 8,-273.2 502,-273.2 502,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-260.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">CANVAS 四向转换</text>
 </g>
-<!-- logic -->
+<!-- logic_1 -->
 <g id="node1" class="node">
-<title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="469.7,-803.8 40.3,-803.8 40.3,-623.8 469.7,-623.8 469.7,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="204.99" y="-716.8" font-family="Arial" font-size="20.00" fill="#eff6ff">四向格式转换</text>
-<text xml:space="preserve" text-anchor="start" x="60.36" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</text>
+<title>logic_1</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="469.7,-220 40.3,-220 40.3,-40 469.7,-40 469.7,-220"/>
+<text xml:space="preserve" text-anchor="start" x="204.99" y="-133" font-family="Arial" font-size="20.00" fill="#eff6ff">四向格式转换</text>
+<text xml:space="preserve" text-anchor="start" x="60.36" y="-110" font-family="Arial" font-size="15.00" fill="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</text>
 </g>
 <!-- change_plan -->
 <g id="node2" class="node">
 <title>change_plan</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1185.34,-1127.8 86.66,-1127.8 86.66,-947.8 1185.34,-947.8 1185.34,-1127.8"/>
-<text xml:space="preserve" text-anchor="start" x="577.66" y="-1076.8" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
-<text xml:space="preserve" text-anchor="start" x="533.47" y="-1053.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="106.72" y="-1035.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
-<text xml:space="preserve" text-anchor="start" x="526.38" y="-1017.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
-<text xml:space="preserve" text-anchor="start" x="513.05" y="-999.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
-<text xml:space="preserve" text-anchor="start" x="386.36" y="-981.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1580.34,-1189.6 481.66,-1189.6 481.66,-1009.6 1580.34,-1009.6 1580.34,-1189.6"/>
+<text xml:space="preserve" text-anchor="start" x="972.66" y="-1138.6" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="928.47" y="-1115.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="501.72" y="-1097.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
+<text xml:space="preserve" text-anchor="start" x="921.38" y="-1079.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
+<text xml:space="preserve" text-anchor="start" x="908.05" y="-1061.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
+<text xml:space="preserve" text-anchor="start" x="781.36" y="-1043.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
 </g>
 <!-- device_context -->
 <g id="node3" class="node">
 <title>device_context</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1192.09,-803.8 801.91,-803.8 801.91,-623.8 1192.09,-623.8 1192.09,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="863.64" y="-716.8" font-family="Arial" font-size="20.00" fill="#eff6ff">全局变量、零件元数据与零件上下文</text>
-<text xml:space="preserve" text-anchor="start" x="821.97" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载调用方提供的变量、元数据和脚本关联；不现场查询工程。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="811.09,-866.8 420.91,-866.8 420.91,-686.8 811.09,-686.8 811.09,-866.8"/>
+<text xml:space="preserve" text-anchor="start" x="482.64" y="-779.8" font-family="Arial" font-size="20.00" fill="#eff6ff">全局变量、零件元数据与零件上下文</text>
+<text xml:space="preserve" text-anchor="start" x="440.97" y="-756.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载调用方提供的变量、元数据和脚本关联；不现场查询工程。</text>
 </g>
 <!-- analysis -->
 <g id="node4" class="node">
 <title>analysis</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1869.44,-803.8 1302.56,-803.8 1302.56,-623.8 1869.44,-623.8 1869.44,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="1519.32" y="-734.8" font-family="Arial" font-size="20.00" fill="#eff6ff">纯符号表与调用图</text>
-<text xml:space="preserve" text-anchor="start" x="1492.64" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">基于实体快照、第一层 LocalAst</text>
-<text xml:space="preserve" text-anchor="start" x="1322.61" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层</text>
-<text xml:space="preserve" text-anchor="start" x="1526.81" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context 或转换依据</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1920.44,-866.8 1353.56,-866.8 1353.56,-686.8 1920.44,-686.8 1920.44,-866.8"/>
+<text xml:space="preserve" text-anchor="start" x="1570.32" y="-797.8" font-family="Arial" font-size="20.00" fill="#eff6ff">纯符号表与调用图</text>
+<text xml:space="preserve" text-anchor="start" x="1543.64" y="-774.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">基于实体快照、第一层 LocalAst</text>
+<text xml:space="preserve" text-anchor="start" x="1373.61" y="-756.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层</text>
+<text xml:space="preserve" text-anchor="start" x="1577.81" y="-738.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context 或转换依据</text>
 </g>
 <!-- local_ast -->
 <g id="node5" class="node">
 <title>local_ast</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1781.09,-481 1390.91,-481 1390.91,-301 1781.09,-301 1781.09,-481"/>
-<text xml:space="preserve" text-anchor="start" x="1547.1" y="-394" font-family="Arial" font-size="20.00" fill="#eff6ff">局部 AST</text>
-<text xml:space="preserve" text-anchor="start" x="1410.97" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载局部脚本语句与源码布局；不保存跨工程身份或进程缓存。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1287.09,-544 896.91,-544 896.91,-364 1287.09,-364 1287.09,-544"/>
+<text xml:space="preserve" text-anchor="start" x="1053.1" y="-457" font-family="Arial" font-size="20.00" fill="#eff6ff">局部 AST</text>
+<text xml:space="preserve" text-anchor="start" x="916.97" y="-434" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载局部脚本语句与源码布局；不保存跨工程身份或进程缓存。</text>
 </g>
-<!-- logic_1 -->
+<!-- logic -->
 <g id="node6" class="node">
-<title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1472.18,-180 977.82,-180 977.82,0 1472.18,0 1472.18,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1072.2" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">工程设置、路径、GUID 与权威逻辑实体</text>
-<text xml:space="preserve" text-anchor="start" x="997.88" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析工程设置、路径、GUID 与逻辑实体合同；输入由调用方提供，不读取工程。</text>
-</g>
-<!-- change_plan&#45;&gt;logic -->
-<g id="edge3" class="edge">
-<title>change_plan&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M455.34,-947.85C426.96,-929.97 399.11,-909.82 375.06,-887.8 351.22,-865.97 329.52,-838.57 311.34,-812.07"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="313.62,-810.76 307.25,-806.01 309.27,-813.7 313.62,-810.76"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="375.06,-865 375.06,-887.8 553,-887.8 553,-865 375.06,-865"/>
-<text xml:space="preserve" text-anchor="start" x="378.06" y="-870.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用 Canvas 二进制与内联转换</text>
-</g>
-<!-- change_plan&#45;&gt;device_context -->
-<g id="edge1" class="edge">
-<title>change_plan&#45;&gt;device_context</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M735.6,-947.96C783.44,-905.29 840.84,-854.09 889.65,-810.55"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="891.3,-812.6 895.15,-805.64 887.81,-808.68 891.3,-812.6"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="827.32,-865 827.32,-887.8 985.02,-887.8 985.02,-865 827.32,-865"/>
-<text xml:space="preserve" text-anchor="start" x="830.32" y="-870.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用有序脚本清单的格式读取</text>
-</g>
-<!-- change_plan&#45;&gt;analysis -->
-<g id="edge2" class="edge">
-<title>change_plan&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M962.78,-947.91C1055.33,-920.77 1155.71,-889.47 1247,-857 1288.79,-842.14 1332.87,-824.87 1374.92,-807.59"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1375.69,-810.11 1381.63,-804.82 1373.69,-805.26 1375.69,-810.11"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1214.65,-865 1214.65,-887.8 1325.67,-887.8 1325.67,-865 1214.65,-865"/>
-<text xml:space="preserve" text-anchor="start" x="1217.65" y="-870.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读符号表与调用图</text>
-</g>
-<!-- change_plan&#45;&gt;local_ast -->
-<g id="edge4" class="edge">
-<title>change_plan&#45;&gt;local_ast</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1185.14,-993.62C1512.26,-962.17 1873.54,-914.99 1924,-857 2001.37,-768.08 1982.41,-694.18 1924,-591.8 1893.6,-538.52 1842.81,-498.01 1789.72,-467.87"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1791.31,-465.75 1783.48,-464.41 1788.76,-470.34 1791.31,-465.75"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1975.16,-702.4 1975.16,-725.2 2188.11,-725.2 2188.11,-702.4 1975.16,-702.4"/>
-<text xml:space="preserve" text-anchor="start" x="1978.16" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">按语义修改变量、脚本及 Canvas 调用</text>
+<title>logic</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1627.18,-220 1132.82,-220 1132.82,-40 1627.18,-40 1627.18,-220"/>
+<text xml:space="preserve" text-anchor="start" x="1227.2" y="-133" font-family="Arial" font-size="20.00" fill="#eff6ff">工程设置、路径、GUID 与权威逻辑实体</text>
+<text xml:space="preserve" text-anchor="start" x="1152.88" y="-110" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析工程设置、路径、GUID 与逻辑实体合同；输入由调用方提供，不读取工程。</text>
 </g>
 <!-- change_plan&#45;&gt;logic_1 -->
 <g id="edge5" class="edge">
 <title>change_plan&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M644.58,-947.87C656.6,-854.36 684.5,-705.32 747,-591.8 837.08,-428.19 993.93,-278.68 1103.29,-186.43"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1104.71,-188.67 1108.77,-181.84 1101.33,-184.65 1104.71,-188.67"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="776.34,-541 776.34,-563.8 934.03,-563.8 934.03,-541 776.34,-541"/>
-<text xml:space="preserve" text-anchor="start" x="779.34" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体快照与统一操作合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M565.6,-1009.77C489.57,-976.28 418.6,-930.2 366,-866.8 214.51,-684.2 223.25,-384.9 240.29,-230.33"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="242.89,-230.66 241.13,-222.91 237.68,-230.07 242.89,-230.66"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="255.11,-604 255.11,-626.8 433.05,-626.8 433.05,-604 255.11,-604"/>
+<text xml:space="preserve" text-anchor="start" x="258.11" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用 Canvas 二进制与内联转换</text>
+</g>
+<!-- change_plan&#45;&gt;device_context -->
+<g id="edge1" class="edge">
+<title>change_plan&#45;&gt;device_context</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M876.01,-1009.79C846.74,-991.04 816.96,-970.56 790.3,-949.6 761.3,-926.8 731.91,-899.7 705.75,-873.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="707.77,-872.15 700.6,-868.72 704.07,-875.87 707.77,-872.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="790.3,-926.8 790.3,-949.6 948,-949.6 948,-926.8 790.3,-926.8"/>
+<text xml:space="preserve" text-anchor="start" x="793.3" y="-932.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用有序脚本清单的格式读取</text>
+</g>
+<!-- change_plan&#45;&gt;analysis -->
+<g id="edge2" class="edge">
+<title>change_plan&#45;&gt;analysis</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1199,-1009.67C1280.11,-966.73 1377.45,-915.2 1459.75,-871.63"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1460.86,-874.01 1466.26,-868.18 1458.4,-869.37 1460.86,-874.01"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1352.17,-926.8 1352.17,-949.6 1463.19,-949.6 1463.19,-926.8 1352.17,-926.8"/>
+<text xml:space="preserve" text-anchor="start" x="1355.17" y="-932.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读符号表与调用图</text>
+</g>
+<!-- change_plan&#45;&gt;local_ast -->
+<g id="edge3" class="edge">
+<title>change_plan&#45;&gt;local_ast</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1039.42,-1009.79C1050.73,-890.38 1070.79,-678.73 1082.6,-554.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1085.19,-554.66 1083.29,-546.95 1079.96,-554.17 1085.19,-554.66"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1069.55,-765.4 1069.55,-788.2 1282.49,-788.2 1282.49,-765.4 1069.55,-765.4"/>
+<text xml:space="preserve" text-anchor="start" x="1072.55" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">按语义修改变量、脚本及 Canvas 调用</text>
+</g>
+<!-- change_plan&#45;&gt;logic -->
+<g id="edge4" class="edge">
+<title>change_plan&#45;&gt;logic</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1580.13,-1022.86C1756.89,-986.44 1921.18,-935.44 1975,-866.8 2157.66,-633.87 1788.43,-364.32 1553.71,-225.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1555.13,-222.88 1547.33,-221.33 1552.46,-227.4 1555.13,-222.88"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1997.3,-604 1997.3,-626.8 2155,-626.8 2155,-604 1997.3,-604"/>
+<text xml:space="preserve" text-anchor="start" x="2000.3" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体快照与统一操作合同</text>
 </g>
 <!-- device_context&#45;&gt;local_ast -->
 <g id="edge6" class="edge">
 <title>device_context&#45;&gt;local_ast</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1160.29,-623.87C1239.05,-580.97 1333.54,-529.5 1413.48,-485.97"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1414.66,-488.31 1419.99,-482.42 1412.15,-483.7 1414.66,-488.31"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M747.96,-686.87C811.29,-644.19 887.2,-593.02 951.59,-549.63"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="952.93,-551.89 957.69,-545.52 950,-547.54 952.93,-551.89"/>
 </g>
-<!-- device_context&#45;&gt;logic_1 -->
+<!-- device_context&#45;&gt;logic -->
 <g id="edge7" class="edge">
-<title>device_context&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1018.22,-624.13C1042.68,-527.62 1086.71,-369.73 1142,-240 1149.2,-223.11 1157.78,-205.65 1166.66,-188.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1168.94,-190.2 1170.18,-182.35 1164.32,-187.71 1168.94,-190.2"/>
+<title>device_context&#45;&gt;logic</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M608.33,-687.18C603.97,-576.68 614.57,-389.22 721,-281.2 777.57,-223.78 963.19,-184.74 1123.07,-160.88"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1123.05,-163.54 1130.08,-159.84 1122.28,-158.34 1123.05,-163.54"/>
 </g>
 <!-- analysis&#45;&gt;local_ast -->
 <g id="edge8" class="edge">
 <title>analysis&#45;&gt;local_ast</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1586,-623.87C1586,-582.67 1586,-533.56 1586,-491.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1588.63,-491.36 1586,-483.86 1583.38,-491.36 1588.63,-491.36"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1485.91,-686.87C1413.11,-644.01 1325.77,-592.6 1251.86,-549.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1253.31,-546.91 1245.52,-545.37 1250.65,-551.43 1253.31,-546.91"/>
 </g>
-<!-- analysis&#45;&gt;logic_1 -->
+<!-- analysis&#45;&gt;logic -->
 <g id="edge9" class="edge">
-<title>analysis&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1464.81,-624.05C1418.68,-584.8 1369.27,-535.24 1336,-481 1280.79,-390.99 1252.17,-272.57 1237.94,-189.94"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1240.56,-189.73 1236.73,-182.77 1235.39,-190.6 1240.56,-189.73"/>
+<title>analysis&#45;&gt;logic</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1601.54,-686.82C1553.73,-566.87 1468.88,-354 1419.22,-229.4"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1421.75,-228.65 1416.53,-222.65 1416.87,-230.59 1421.75,-228.65"/>
 </g>
 <!-- local_ast&#45;&gt;logic_1 -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>local_ast&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1478.67,-301.1C1435.04,-264.97 1384.55,-223.15 1340.16,-186.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1342.01,-184.51 1334.56,-181.75 1338.67,-188.55 1342.01,-184.51"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M897.08,-378.01C772.09,-329.93 609.42,-267.35 479.1,-217.21"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="480.14,-214.8 472.2,-214.56 478.26,-219.7 480.14,-214.8"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="698.6,-281.2 698.6,-304 797.95,-304 797.95,-281.2 698.6,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="701.6" y="-287" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享内联文本标记</text>
+</g>
+<!-- local_ast&#45;&gt;logic -->
+<g id="edge10" class="edge">
+<title>local_ast&#45;&gt;logic</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1171.46,-364.16C1209.39,-321.75 1254.86,-270.92 1293.64,-227.56"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1295.49,-229.43 1298.53,-222.09 1291.58,-225.93 1295.49,-229.43"/>
 </g>
 </g>
 </svg>
@@ -8732,129 +9738,129 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3329pt" height="654pt"
- viewBox="0.00 0.00 3329.00 654.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="3206pt" height="654pt"
+ viewBox="0.00 0.00 3206.00 654.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 639.05)">
 <!-- plugin -->
 <g id="node1" class="node">
 <title>plugin</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="497.75,-479 0,-479 0,-299 497.75,-299 497.75,-479"/>
-<text xml:space="preserve" text-anchor="start" x="127.72" y="-428" font-family="Arial" font-size="20.00" fill="#eff6ff">VSCode 宿主与 Effect 组合根</text>
-<text xml:space="preserve" text-anchor="start" x="138.01" y="-405" font-family="Arial" font-size="15.00" fill="#bfdbfe">绑定原生配置、webview 与同一 Host</text>
-<text xml:space="preserve" text-anchor="start" x="79.68" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">生命周期；组件经具名入口获取和关闭，调用方以 try/finally</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="52.58" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示</text>
-<text xml:space="preserve" text-anchor="start" x="63.01" y="-333" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="475.21,-479 0,-479 0,-299 475.21,-299 475.21,-479"/>
+<text xml:space="preserve" text-anchor="start" x="116.45" y="-428" font-family="Arial" font-size="20.00" fill="#eff6ff">VSCode 宿主与 Effect 组合根</text>
+<text xml:space="preserve" text-anchor="start" x="126.74" y="-405" font-family="Arial" font-size="15.00" fill="#bfdbfe">绑定原生配置、webview 与同一 Host</text>
+<text xml:space="preserve" text-anchor="start" x="68.41" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">生命周期；组件经具名入口获取和关闭，调用方以 try/finally</text>
+<text xml:space="preserve" text-anchor="start" x="27.55" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber</text>
+<text xml:space="preserve" text-anchor="start" x="50.48" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-333" font-family="Arial" font-size="15.00" fill="#bfdbfe">renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给</text>
 </g>
 <!-- logic -->
 <g id="node2" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1446.18,-479 949.29,-479 949.29,-299 1446.18,-299 1446.18,-479"/>
-<text xml:space="preserve" text-anchor="start" x="1107.72" y="-410" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="1019.33" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="969.34" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="1080.21" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1323.67,-479 926.75,-479 926.75,-299 1323.67,-299 1323.67,-479"/>
+<text xml:space="preserve" text-anchor="start" x="1035.19" y="-410" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="946.81" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="1028.1" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="968.93" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- view_service -->
 <g id="node3" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2373.79,-624 1873.58,-624 1873.58,-444 2373.79,-444 2373.79,-624"/>
-<text xml:space="preserve" text-anchor="start" x="2032" y="-564" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="1893.63" y="-541" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="1959.07" y="-523" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="1909.06" y="-505" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="1973.66" y="-487" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2251.28,-624 1751.06,-624 1751.06,-444 2251.28,-444 2251.28,-624"/>
+<text xml:space="preserve" text-anchor="start" x="1909.49" y="-564" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="1771.12" y="-541" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="1836.56" y="-523" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="1786.55" y="-505" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="1851.14" y="-487" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- preview -->
 <g id="node4" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2364.2,-325 1883.17,-325 1883.17,-145 2364.2,-145 2364.2,-325"/>
-<text xml:space="preserve" text-anchor="start" x="2053.66" y="-256" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="1903.23" y="-233" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="1920.72" y="-215" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="1904.89" y="-197" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2241.69,-325 1760.66,-325 1760.66,-145 2241.69,-145 2241.69,-325"/>
+<text xml:space="preserve" text-anchor="start" x="1931.15" y="-256" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="1780.71" y="-233" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="1798.21" y="-215" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="1782.38" y="-197" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
 </g>
 <!-- entities -->
 <g id="node5" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3298.54,-470 2748.28,-470 2748.28,-290 3298.54,-290 3298.54,-470"/>
-<text xml:space="preserve" text-anchor="start" x="2956.73" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="2828.38" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="2818.36" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2768.33" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2887.96" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="2982.56" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3176.02,-470 2625.76,-470 2625.76,-290 3176.02,-290 3176.02,-470"/>
+<text xml:space="preserve" text-anchor="start" x="2834.21" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="2705.86" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="2695.85" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="2645.82" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="2765.45" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="2860.05" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- renderer -->
 <g id="node6" class="node">
 <title>renderer</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3297.26,-180 2749.55,-180 2749.55,0 3297.26,0 3297.26,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2929.49" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas CPU 渲染引擎</text>
-<text xml:space="preserve" text-anchor="start" x="3004.65" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">结构化</text>
-<text xml:space="preserve" text-anchor="start" x="2785.84" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经</text>
-<text xml:space="preserve" text-anchor="start" x="2913.37" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit/Skia CPU surface 输出</text>
-<text xml:space="preserve" text-anchor="start" x="2769.61" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3174.75,-180 2627.04,-180 2627.04,0 3174.75,0 3174.75,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2806.98" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas CPU 渲染引擎</text>
+<text xml:space="preserve" text-anchor="start" x="2882.14" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">结构化</text>
+<text xml:space="preserve" text-anchor="start" x="2663.33" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经</text>
+<text xml:space="preserve" text-anchor="start" x="2790.85" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit/Skia CPU surface 输出</text>
+<text xml:space="preserve" text-anchor="start" x="2647.1" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。</text>
 </g>
 <!-- plugin&#45;&gt;logic -->
 <g id="edge1" class="edge">
 <title>plugin&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M497.72,-389C633.64,-389 801.92,-389 939.31,-389"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="939.04,-391.63 946.54,-389 939.04,-386.38 939.04,-391.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="560.75,-392 560.75,-431.6 584.75,-431.6 584.75,-392 560.75,-392"/>
-<text xml:space="preserve" text-anchor="start" x="568.86" y="-408.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="587.75,-392 587.75,-431.6 886.29,-431.6 886.29,-392 587.75,-392"/>
-<text xml:space="preserve" text-anchor="start" x="590.75" y="-414.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">文档定位源身份；同一 Host.openPreview，面板持有</text>
-<text xml:space="preserve" text-anchor="start" x="691.89" y="-397.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">take/close 资源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M475.06,-389C612.64,-389 784.45,-389 916.75,-389"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="916.48,-391.63 923.98,-389 916.48,-386.38 916.48,-391.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="538.21,-392 538.21,-431.6 562.21,-431.6 562.21,-392 538.21,-392"/>
+<text xml:space="preserve" text-anchor="start" x="546.32" y="-408.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="565.21,-392 565.21,-431.6 863.75,-431.6 863.75,-392 565.21,-392"/>
+<text xml:space="preserve" text-anchor="start" x="568.21" y="-414.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">文档定位源身份；同一 Host.openPreview，面板持有</text>
+<text xml:space="preserve" text-anchor="start" x="669.35" y="-397.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">take/close 资源</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1446.03,-427.81C1575.11,-448.07 1732.93,-472.83 1863.68,-493.35"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1863.03,-495.91 1870.85,-494.48 1863.85,-490.72 1863.03,-495.91"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1539.92,-485.96 1539.92,-518.76 1563.92,-518.76 1563.92,-485.96 1539.92,-485.96"/>
-<text xml:space="preserve" text-anchor="start" x="1548.02" y="-499.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1566.92,-485.96 1566.92,-518.76 1779.84,-518.76 1779.84,-485.96 1566.92,-485.96"/>
-<text xml:space="preserve" text-anchor="start" x="1569.92" y="-496.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取具名 HTML/XML 与完整来源基准</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1323.43,-421.72C1446.96,-442.22 1607.51,-468.85 1741.23,-491.04"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1740.4,-493.56 1748.23,-492.2 1741.26,-488.38 1740.4,-493.56"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1417.4,-481.75 1417.4,-514.55 1441.4,-514.55 1441.4,-481.75 1417.4,-481.75"/>
+<text xml:space="preserve" text-anchor="start" x="1425.51" y="-494.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1444.4,-481.75 1444.4,-514.55 1657.33,-514.55 1657.33,-481.75 1444.4,-481.75"/>
+<text xml:space="preserve" text-anchor="start" x="1447.4" y="-492.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取具名 HTML/XML 与完整来源基准</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge6" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1446.1,-353.93C1559.55,-345.22 1694.91,-345.34 1813.58,-374.2 1868.84,-387.64 1925.26,-412.8 1974.51,-439.25"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1973.12,-441.48 1980.96,-442.76 1975.62,-436.87 1973.12,-441.48"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1509.19,-377.2 1509.19,-410 1533.19,-410 1533.19,-377.2 1509.19,-377.2"/>
-<text xml:space="preserve" text-anchor="start" x="1517.29" y="-390.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1536.19,-377.2 1536.19,-410 1810.57,-410 1810.57,-377.2 1536.19,-377.2"/>
-<text xml:space="preserve" text-anchor="start" x="1539.19" y="-388" font-family="Arial" font-size="14.00" fill="#c9c9c9">工程变化的同次影响驱动已有展示；前端只消费产物</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1323.51,-353.67C1433.32,-340.78 1571.56,-335.86 1691.06,-366.2 1749.69,-381.09 1809.22,-409.57 1860.19,-438.91"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1858.85,-441.17 1866.65,-442.68 1861.49,-436.63 1858.85,-441.17"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1386.67,-369.2 1386.67,-402 1410.67,-402 1410.67,-369.2 1386.67,-369.2"/>
+<text xml:space="preserve" text-anchor="start" x="1394.78" y="-382.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1413.67,-369.2 1413.67,-402 1688.06,-402 1688.06,-369.2 1413.67,-369.2"/>
+<text xml:space="preserve" text-anchor="start" x="1416.67" y="-380" font-family="Arial" font-size="14.00" fill="#c9c9c9">工程变化的同次影响驱动已有展示；前端只消费产物</text>
 </g>
 <!-- logic&#45;&gt;preview -->
 <g id="edge3" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1441.76,-299.11C1463.36,-293.03 1485.04,-287.59 1506.18,-283.2 1625.32,-258.46 1759.8,-246.18 1872.69,-240.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1872.82,-242.8 1880.18,-239.79 1872.55,-237.56 1872.82,-242.8"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1509.18,-286.2 1509.18,-319 1533.18,-319 1533.18,-286.2 1509.18,-286.2"/>
-<text xml:space="preserve" text-anchor="start" x="1517.29" y="-299.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1536.18,-286.2 1536.18,-319 1810.58,-319 1810.58,-286.2 1536.18,-286.2"/>
-<text xml:space="preserve" text-anchor="start" x="1539.18" y="-297" font-family="Arial" font-size="14.00" fill="#c9c9c9">同一 viewport、字体、显式时间与唯一 CPU 后端</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1315.67,-299.08C1338.22,-290.9 1361.21,-283.65 1383.67,-278.2 1502.34,-249.39 1637.35,-237.66 1750.71,-233.51"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1750.49,-236.15 1757.89,-233.26 1750.3,-230.9 1750.49,-236.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1386.67,-281.2 1386.67,-314 1410.67,-314 1410.67,-281.2 1386.67,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="1394.78" y="-294.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1413.67,-281.2 1413.67,-314 1688.06,-314 1688.06,-281.2 1413.67,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="1416.67" y="-292" font-family="Arial" font-size="14.00" fill="#c9c9c9">同一 viewport、字体、显式时间与唯一 CPU 后端</text>
 </g>
 <!-- preview&#45;&gt;entities -->
 <g id="edge4" class="edge">
 <title>preview&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2364.08,-273.67C2479.14,-292.25 2617.87,-314.66 2738.25,-334.1"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2737.55,-336.65 2745.37,-335.25 2738.39,-331.47 2737.55,-336.65"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2454.29,-327.75 2454.29,-360.55 2478.29,-360.55 2478.29,-327.75 2454.29,-327.75"/>
-<text xml:space="preserve" text-anchor="start" x="2462.4" y="-340.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2481.29,-327.75 2481.29,-360.55 2667.78,-360.55 2667.78,-327.75 2481.29,-327.75"/>
-<text xml:space="preserve" text-anchor="start" x="2484.29" y="-338.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取本次实际引用资源及 revision</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2241.57,-273.67C2356.63,-292.25 2495.36,-314.66 2615.74,-334.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2615.04,-336.65 2622.86,-335.25 2615.87,-331.47 2615.04,-336.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2331.78,-327.75 2331.78,-360.55 2355.78,-360.55 2355.78,-327.75 2331.78,-327.75"/>
+<text xml:space="preserve" text-anchor="start" x="2339.89" y="-340.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2358.78,-327.75 2358.78,-360.55 2545.27,-360.55 2545.27,-327.75 2358.78,-327.75"/>
+<text xml:space="preserve" text-anchor="start" x="2361.78" y="-338.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取本次实际引用资源及 revision</text>
 </g>
 <!-- preview&#45;&gt;renderer -->
 <g id="edge5" class="edge">
 <title>preview&#45;&gt;renderer</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2364.08,-196.33C2479.52,-177.69 2618.79,-155.19 2739.44,-135.7"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2739.6,-138.34 2746.58,-134.55 2738.76,-133.16 2739.6,-138.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2436.79,-186.96 2436.79,-219.76 2460.79,-219.76 2460.79,-186.96 2436.79,-186.96"/>
-<text xml:space="preserve" text-anchor="start" x="2444.9" y="-200.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2463.79,-186.96 2463.79,-219.76 2685.28,-219.76 2685.28,-186.96 2463.79,-186.96"/>
-<text xml:space="preserve" text-anchor="start" x="2466.79" y="-197.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">共用 CPU 渲染，交付 PNG 与最终基准</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2241.57,-196.33C2357.01,-177.69 2496.27,-155.19 2616.93,-135.7"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2617.09,-138.34 2624.07,-134.55 2616.25,-133.16 2617.09,-138.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2314.28,-186.96 2314.28,-219.76 2338.28,-219.76 2338.28,-186.96 2314.28,-186.96"/>
+<text xml:space="preserve" text-anchor="start" x="2322.39" y="-200.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2341.28,-186.96 2341.28,-219.76 2562.76,-219.76 2562.76,-186.96 2341.28,-186.96"/>
+<text xml:space="preserve" text-anchor="start" x="2344.28" y="-197.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">共用 CPU 渲染，交付 PNG 与最终基准</text>
 </g>
 </g>
 </svg>
@@ -8864,199 +9870,199 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3532pt" height="1567pt"
- viewBox="0.00 0.00 3532.00 1567.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="3432pt" height="1567pt"
+ viewBox="0.00 0.00 3432.00 1567.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1552.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-883 0,-883 0,-703 496.89,-703 496.89,-883"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-814" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-791" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-773" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-755" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-883 0,-883 0,-703 396.92,-703 396.92,-883"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-814" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-791" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-773" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-755" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- files -->
 <g id="node2" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1656.19,-1537 1040.97,-1537 1040.97,-1357 1656.19,-1357 1656.19,-1537"/>
-<text xml:space="preserve" text-anchor="start" x="1256.9" y="-1477" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="1061.03" y="-1454" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="1140.61" y="-1436" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="1147.27" y="-1418" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="1156.45" y="-1400" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1556.22,-1537 940.99,-1537 940.99,-1357 1556.22,-1357 1556.22,-1537"/>
+<text xml:space="preserve" text-anchor="start" x="1156.92" y="-1477" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="961.05" y="-1454" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="1040.63" y="-1436" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="1047.29" y="-1418" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="1056.47" y="-1400" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
 </g>
 <!-- entities -->
 <g id="node3" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1623.71,-729 1073.45,-729 1073.45,-549 1623.71,-549 1623.71,-729"/>
-<text xml:space="preserve" text-anchor="start" x="1281.9" y="-678" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="1153.55" y="-655" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="1143.54" y="-637" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1093.51" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1213.14" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="1307.73" y="-583" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1523.74,-729 973.48,-729 973.48,-549 1523.74,-549 1523.74,-729"/>
+<text xml:space="preserve" text-anchor="start" x="1181.93" y="-678" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="1053.58" y="-655" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="1043.56" y="-637" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="993.53" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1113.16" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="1207.76" y="-583" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- semantic -->
 <g id="node4" class="node">
 <title>semantic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2638.25,-1198 2167.2,-1198 2167.2,-1018 2638.25,-1018 2638.25,-1198"/>
-<text xml:space="preserve" text-anchor="start" x="2369.38" y="-1147" font-family="Arial" font-size="20.00" fill="#eff6ff">语义装配</text>
-<text xml:space="preserve" text-anchor="start" x="2187.67" y="-1124" font-family="Arial" font-size="15.00" fill="#bfdbfe">由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON</text>
-<text xml:space="preserve" text-anchor="start" x="2270.61" y="-1106" font-family="Arial" font-size="15.00" fill="#bfdbfe">校验原始签名、参数及枚举成员显示名、Notes</text>
-<text xml:space="preserve" text-anchor="start" x="2301.44" y="-1088" font-family="Arial" font-size="15.00" fill="#bfdbfe">和零件类型。SemanticAssembly</text>
-<text xml:space="preserve" text-anchor="start" x="2187.26" y="-1070" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context</text>
-<text xml:space="preserve" text-anchor="start" x="2295.61" y="-1052" font-family="Arial" font-size="15.00" fill="#bfdbfe">和转换依据。复用既有身份、Context</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2538.27,-1198 2067.22,-1198 2067.22,-1018 2538.27,-1018 2538.27,-1198"/>
+<text xml:space="preserve" text-anchor="start" x="2269.41" y="-1147" font-family="Arial" font-size="20.00" fill="#eff6ff">语义装配</text>
+<text xml:space="preserve" text-anchor="start" x="2087.69" y="-1124" font-family="Arial" font-size="15.00" fill="#bfdbfe">由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON</text>
+<text xml:space="preserve" text-anchor="start" x="2170.63" y="-1106" font-family="Arial" font-size="15.00" fill="#bfdbfe">校验原始签名、参数及枚举成员显示名、Notes</text>
+<text xml:space="preserve" text-anchor="start" x="2201.47" y="-1088" font-family="Arial" font-size="15.00" fill="#bfdbfe">和零件类型。SemanticAssembly</text>
+<text xml:space="preserve" text-anchor="start" x="2087.28" y="-1070" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2195.63" y="-1052" font-family="Arial" font-size="15.00" fill="#bfdbfe">和转换依据。复用既有身份、Context</text>
 </g>
 <!-- view_service -->
 <g id="node5" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2652.83,-699 2152.61,-699 2152.61,-519 2652.83,-519 2652.83,-699"/>
-<text xml:space="preserve" text-anchor="start" x="2311.04" y="-639" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="2172.67" y="-616" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="2238.11" y="-598" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="2188.1" y="-580" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="2252.69" y="-562" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2552.86,-699 2052.64,-699 2052.64,-519 2552.86,-519 2552.86,-699"/>
+<text xml:space="preserve" text-anchor="start" x="2211.06" y="-639" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="2072.69" y="-616" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2138.13" y="-598" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="2088.13" y="-580" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="2152.72" y="-562" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- ts -->
 <g id="node6" class="node">
 <title>ts</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3499.48,-844 2979.26,-844 2979.26,-664 3499.48,-664 3499.48,-844"/>
-<text xml:space="preserve" text-anchor="start" x="3146.02" y="-784" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="3085.17" y="-761" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
-<text xml:space="preserve" text-anchor="start" x="2999.32" y="-743" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="3053.49" y="-725" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
-<text xml:space="preserve" text-anchor="start" x="3108.1" y="-707" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3399.51,-844 2879.29,-844 2879.29,-664 3399.51,-664 3399.51,-844"/>
+<text xml:space="preserve" text-anchor="start" x="3046.05" y="-784" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="2985.19" y="-761" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2899.34" y="-743" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="2953.52" y="-725" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
+<text xml:space="preserve" text-anchor="start" x="3008.12" y="-707" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
 </g>
 <!-- html -->
 <g id="node7" class="node">
 <title>html</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3501.98,-554 2976.76,-554 2976.76,-374 3501.98,-374 3501.98,-554"/>
-<text xml:space="preserve" text-anchor="start" x="3092.12" y="-503" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="3057.23" y="-480" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
-<text xml:space="preserve" text-anchor="start" x="2996.82" y="-462" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
-<text xml:space="preserve" text-anchor="start" x="3044.33" y="-444" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
-<text xml:space="preserve" text-anchor="start" x="3020.57" y="-426" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
-<text xml:space="preserve" text-anchor="start" x="3146.01" y="-408" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3402.01,-554 2876.79,-554 2876.79,-374 3402.01,-374 3402.01,-554"/>
+<text xml:space="preserve" text-anchor="start" x="2992.14" y="-503" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="2957.25" y="-480" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
+<text xml:space="preserve" text-anchor="start" x="2896.84" y="-462" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
+<text xml:space="preserve" text-anchor="start" x="2944.36" y="-444" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
+<text xml:space="preserve" text-anchor="start" x="2920.59" y="-426" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
+<text xml:space="preserve" text-anchor="start" x="3046.03" y="-408" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
 </g>
 <!-- preview -->
 <g id="node8" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1589.1,-180 1108.07,-180 1108.07,0 1589.1,0 1589.1,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1278.56" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="1128.12" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="1145.62" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="1129.79" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1489.12,-180 1008.09,-180 1008.09,0 1489.12,0 1489.12,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1178.58" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="1028.15" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="1045.64" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="1029.81" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
 </g>
 <!-- logic&#45;&gt;files -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M279.15,-882.54C321.78,-996.4 411.6,-1190.26 556.89,-1291 694.58,-1386.47 876.46,-1426.75 1031.06,-1442.6"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1030.47,-1445.18 1038.19,-1443.31 1030.99,-1439.95 1030.47,-1445.18"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="627.96,-1437.08 627.96,-1469.88 651.96,-1469.88 651.96,-1437.08 627.96,-1437.08"/>
-<text xml:space="preserve" text-anchor="start" x="636.06" y="-1450.28" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="654.96,-1437.08 654.96,-1469.88 909.91,-1469.88 909.91,-1437.08 654.96,-1437.08"/>
-<text xml:space="preserve" text-anchor="start" x="657.96" y="-1447.88" font-family="Arial" font-size="14.00" fill="#c9c9c9">建立监听并等待 ready；期间实际变化保持登记</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M220.24,-882.74C251.43,-996.33 321.7,-1189.44 456.92,-1291 591.7,-1392.24 774.75,-1432.74 930.78,-1447.25"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="930.3,-1449.84 938,-1447.9 930.76,-1444.61 930.3,-1449.84"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="527.98,-1444.62 527.98,-1477.42 551.98,-1477.42 551.98,-1444.62 527.98,-1444.62"/>
+<text xml:space="preserve" text-anchor="start" x="536.09" y="-1457.82" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="554.98,-1444.62 554.98,-1477.42 809.93,-1477.42 809.93,-1444.62 554.98,-1444.62"/>
+<text xml:space="preserve" text-anchor="start" x="557.98" y="-1455.42" font-family="Arial" font-size="14.00" fill="#c9c9c9">建立监听并等待 ready；期间实际变化保持登记</text>
 </g>
 <!-- logic&#45;&gt;entities -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.57,-758.34C664.87,-734.74 888.08,-703.44 1063.68,-678.81"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1063.79,-681.45 1070.85,-677.81 1063.06,-676.25 1063.79,-681.45"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-750.49 559.89,-783.29 583.89,-783.29 583.89,-750.49 559.89,-750.49"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-763.69" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-750.49 586.89,-783.29 977.97,-783.29 977.97,-750.49 586.89,-750.49"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-761.29" font-family="Arial" font-size="14.00" fill="#c9c9c9">首次完整装配与确定读取基准；后续批次复用同一实体服务按变化目录重读</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.92,-763.99C556.78,-740.5 784.06,-707.11 963.49,-680.74"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="963.85,-683.34 970.89,-679.66 963.08,-678.15 963.85,-683.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-754.7 459.92,-787.5 483.92,-787.5 483.92,-754.7 459.92,-754.7"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-767.9" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-754.7 486.92,-787.5 877.99,-787.5 877.99,-754.7 486.92,-754.7"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-765.5" font-family="Arial" font-size="14.00" fill="#c9c9c9">首次完整装配与确定读取基准；后续批次复用同一实体服务按变化目录重读</text>
 </g>
 <!-- logic&#45;&gt;entities -->
 <g id="edge7" class="edge">
 <title>logic&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M381.6,-703.16C433.84,-672.75 495.89,-642.6 556.89,-627.2 721.17,-585.73 910.82,-586.98 1063.2,-599.41"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1062.93,-602.02 1070.62,-600.03 1063.37,-596.79 1062.93,-602.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="642.75,-630.2 642.75,-663 666.75,-663 666.75,-630.2 642.75,-630.2"/>
-<text xml:space="preserve" text-anchor="start" x="650.85" y="-643.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="669.75,-630.2 669.75,-663 895.12,-663 895.12,-630.2 669.75,-630.2"/>
-<text xml:space="preserve" text-anchor="start" x="672.75" y="-641" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：枚举现存派生路径；memory 跳过</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M308.5,-703.12C351.94,-672.8 404.13,-642.73 456.92,-627.2 620.11,-579.2 810.56,-580.43 963.65,-594.48"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="962.95,-597.05 970.66,-595.14 963.44,-591.82 962.95,-597.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="542.77,-630.2 542.77,-663 566.77,-663 566.77,-630.2 542.77,-630.2"/>
+<text xml:space="preserve" text-anchor="start" x="550.88" y="-643.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="569.77,-630.2 569.77,-663 795.14,-663 795.14,-630.2 569.77,-630.2"/>
+<text xml:space="preserve" text-anchor="start" x="572.77" y="-641" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：枚举现存派生路径；memory 跳过</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M332.74,-882.79C389.82,-937.44 470.6,-1002.28 556.89,-1032 1202.23,-1254.26 1484.56,-1345.05 2092.61,-1035 2110.42,-1025.92 2248.3,-830.23 2333.79,-707.27"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2335.74,-709.06 2337.87,-701.4 2331.43,-706.06 2335.74,-709.06"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1279.57,-1237.64 1279.57,-1270.44 1303.57,-1270.44 1303.57,-1237.64 1279.57,-1237.64"/>
-<text xml:space="preserve" text-anchor="start" x="1287.68" y="-1250.84" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1306.57,-1237.64 1306.57,-1270.44 1417.59,-1270.44 1417.59,-1237.64 1306.57,-1237.64"/>
-<text xml:space="preserve" text-anchor="start" x="1309.57" y="-1248.44" font-family="Arial" font-size="14.00" fill="#c9c9c9">按模式交付具名视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M266.56,-882.78C313.16,-937.24 380.46,-1001.87 456.92,-1032 1091.93,-1282.26 1384.58,-1345.05 1992.64,-1035 2010.44,-1025.92 2148.32,-830.23 2233.81,-707.27"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2235.77,-709.06 2237.89,-701.4 2231.46,-706.06 2235.77,-709.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1179.6,-1247.32 1179.6,-1280.12 1203.6,-1280.12 1203.6,-1247.32 1179.6,-1247.32"/>
+<text xml:space="preserve" text-anchor="start" x="1187.7" y="-1260.52" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1206.6,-1247.32 1206.6,-1280.12 1317.62,-1280.12 1317.62,-1247.32 1206.6,-1247.32"/>
+<text xml:space="preserve" text-anchor="start" x="1209.6" y="-1258.12" font-family="Arial" font-size="14.00" fill="#c9c9c9">按模式交付具名视图</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge8" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.89,-810.5C517.18,-811.51 537.38,-812.37 556.89,-813 1045.38,-828.87 1172.01,-850.62 1656.19,-784 1819.87,-761.48 2000.31,-719.59 2142.68,-682.44"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2143.34,-684.98 2149.93,-680.54 2142.01,-679.9 2143.34,-684.98"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1115.43,-832.5 1115.43,-865.3 1139.43,-865.3 1139.43,-832.5 1115.43,-832.5"/>
-<text xml:space="preserve" text-anchor="start" x="1123.53" y="-845.7" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1142.43,-832.5 1142.43,-865.3 1581.74,-865.3 1581.74,-832.5 1142.43,-832.5"/>
-<text xml:space="preserve" text-anchor="start" x="1145.43" y="-843.3" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：按完整源声明计算发布和删除；解析失败保留未确定范围，路径冲突交付诊断</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.82,-813.28C417.1,-814.8 437.41,-816.09 456.92,-817 645.19,-825.76 692.57,-821.6 880.99,-817 1181.36,-809.66 1258.69,-825.84 1556.22,-784 1719.82,-761 1900.26,-719.09 2042.65,-682.05"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2043.31,-684.59 2049.9,-680.16 2041.98,-679.51 2043.31,-684.59"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1015.45,-818.68 1015.45,-851.48 1039.45,-851.48 1039.45,-818.68 1015.45,-818.68"/>
+<text xml:space="preserve" text-anchor="start" x="1023.56" y="-831.88" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1042.45,-818.68 1042.45,-851.48 1481.76,-851.48 1481.76,-818.68 1042.45,-818.68"/>
+<text xml:space="preserve" text-anchor="start" x="1045.45" y="-829.48" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：按完整源声明计算发布和删除；解析失败保留未确定范围，路径冲突交付诊断</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge10" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M348.25,-703.08C405.44,-655.51 480.96,-599.88 556.89,-565 757.37,-472.92 821.73,-479.75 1040.97,-455.2 1312.7,-424.77 1384.17,-427.43 1656.19,-455.2 1819.57,-471.88 2000.01,-508.6 2142.44,-541.99"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2141.78,-544.53 2149.69,-543.69 2142.99,-539.42 2141.78,-544.53"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1181.54,-458.2 1181.54,-491 1205.54,-491 1205.54,-458.2 1181.54,-458.2"/>
-<text xml:space="preserve" text-anchor="start" x="1189.65" y="-471.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1208.54,-458.2 1208.54,-491 1515.62,-491 1515.62,-458.2 1208.54,-458.2"/>
-<text xml:space="preserve" text-anchor="start" x="1211.54" y="-469" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：交回同次 PNG 与实际依赖，装配展示壳</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M276.06,-703.07C323.28,-653.28 387.88,-594.46 456.92,-559 652.65,-458.47 722.18,-478.4 940.99,-455.2 1212.9,-426.37 1284.2,-427.43 1556.22,-455.2 1719.6,-471.88 1900.03,-508.6 2042.47,-541.99"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2041.81,-544.53 2049.71,-543.69 2043.01,-539.42 2041.81,-544.53"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1081.57,-458.2 1081.57,-491 1105.57,-491 1105.57,-458.2 1081.57,-458.2"/>
+<text xml:space="preserve" text-anchor="start" x="1089.68" y="-471.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1108.57,-458.2 1108.57,-491 1415.64,-491 1415.64,-458.2 1108.57,-458.2"/>
+<text xml:space="preserve" text-anchor="start" x="1111.57" y="-469" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：交回同次 PNG 与实际依赖，装配展示壳</text>
 </g>
 <!-- logic&#45;&gt;preview -->
 <g id="edge9" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M278.29,-703.12C320.41,-586.68 410.12,-385.9 556.89,-278.2 713.73,-163.11 930.96,-117.4 1098.04,-99.72"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1098.27,-102.33 1105.46,-98.95 1097.73,-97.11 1098.27,-102.33"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="609.28,-281.2 609.28,-314 633.28,-314 633.28,-281.2 609.28,-281.2"/>
-<text xml:space="preserve" text-anchor="start" x="617.39" y="-294.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="636.28,-281.2 636.28,-314 928.58,-314 928.58,-281.2 636.28,-281.2"/>
-<text xml:space="preserve" text-anchor="start" x="639.28" y="-292" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：以固定视口、字体和时间渲染同次视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M219.45,-703.13C250.09,-586.95 320.08,-386.69 456.92,-278.2 610.24,-156.64 829.46,-111.55 998.19,-95.75"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="998.22,-98.39 1005.46,-95.1 997.75,-93.16 998.22,-98.39"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="509.31,-281.2 509.31,-314 533.31,-314 533.31,-281.2 509.31,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="517.42" y="-294.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="536.31,-281.2 536.31,-314 828.6,-314 828.6,-281.2 536.31,-281.2"/>
+<text xml:space="preserve" text-anchor="start" x="539.31" y="-292" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：以固定视口、字体和时间渲染同次视图</text>
 </g>
 <!-- entities&#45;&gt;semantic -->
 <g id="edge3" class="edge">
 <title>entities&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1551.2,-728.87C1734.57,-810.61 2004.23,-930.81 2190.53,-1013.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2189.21,-1016.14 2197.13,-1016.8 2191.35,-1011.35 2189.21,-1016.14"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1789.88,-972.42 1789.88,-1005.22 1813.88,-1005.22 1813.88,-972.42 1789.88,-972.42"/>
-<text xml:space="preserve" text-anchor="start" x="1797.98" y="-985.62" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1816.88,-972.42 1816.88,-1005.22 2018.93,-1005.22 2018.93,-972.42 1816.88,-972.42"/>
-<text xml:space="preserve" text-anchor="start" x="1819.88" y="-983.22" font-family="Arial" font-size="14.00" fill="#c9c9c9">按快照装配完整 Context 与转换依据</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1451.22,-728.87C1634.6,-810.61 1904.25,-930.81 2090.55,-1013.86"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2089.23,-1016.14 2097.15,-1016.8 2091.37,-1011.35 2089.23,-1016.14"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1689.9,-972.42 1689.9,-1005.22 1713.9,-1005.22 1713.9,-972.42 1689.9,-972.42"/>
+<text xml:space="preserve" text-anchor="start" x="1698.01" y="-985.62" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1716.9,-972.42 1716.9,-1005.22 1918.96,-1005.22 1918.96,-972.42 1716.9,-972.42"/>
+<text xml:space="preserve" text-anchor="start" x="1719.9" y="-983.22" font-family="Arial" font-size="14.00" fill="#c9c9c9">按快照装配完整 Context 与转换依据</text>
 </g>
 <!-- entities&#45;&gt;view_service -->
 <g id="edge11" class="edge">
 <title>entities&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1633.75,-630.9C1795.85,-626.28 1997.13,-620.54 2152.96,-616.09"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1634.06,-628.26 1626.64,-631.1 1634.21,-633.51 1634.06,-628.26"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1719.19,-631.44 1719.19,-664.24 1750.77,-664.24 1750.77,-631.44 1719.19,-631.44"/>
-<text xml:space="preserve" text-anchor="start" x="1727.19" y="-644.64" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">10</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1753.77,-631.44 1753.77,-664.24 2089.61,-664.24 2089.61,-631.44 1753.77,-631.44"/>
-<text xml:space="preserve" text-anchor="start" x="1756.77" y="-642.24" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：执行派生发布和删除；期间监听变化仍由 Host 批次处理</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1533.77,-630.9C1695.88,-626.28 1897.16,-620.54 2052.98,-616.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1534.09,-628.26 1526.67,-631.1 1534.24,-633.51 1534.09,-628.26"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1619.22,-631.44 1619.22,-664.24 1650.79,-664.24 1650.79,-631.44 1619.22,-631.44"/>
+<text xml:space="preserve" text-anchor="start" x="1627.22" y="-644.64" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">10</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1653.79,-631.44 1653.79,-664.24 1989.64,-664.24 1989.64,-631.44 1653.79,-631.44"/>
+<text xml:space="preserve" text-anchor="start" x="1656.79" y="-642.24" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：执行派生发布和删除；期间监听变化仍由 Host 批次处理</text>
 </g>
 <!-- view_service&#45;&gt;ts -->
 <g id="edge5" class="edge">
 <title>view_service&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2652.73,-652.26C2752.46,-669.58 2867.59,-689.59 2969.24,-707.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2968.52,-709.78 2976.36,-708.48 2969.42,-704.61 2968.52,-709.78"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2756.29,-697.49 2756.29,-730.29 2780.29,-730.29 2780.29,-697.49 2756.29,-697.49"/>
-<text xml:space="preserve" text-anchor="start" x="2764.4" y="-710.69" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2783.29,-697.49 2783.29,-730.29 2873.31,-730.29 2873.31,-697.49 2783.29,-697.49"/>
-<text xml:space="preserve" text-anchor="start" x="2786.29" y="-708.29" font-family="Arial" font-size="14.00" fill="#c9c9c9">零件到 TS 视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2552.76,-652.26C2652.48,-669.58 2767.61,-689.59 2869.26,-707.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2868.55,-709.78 2876.39,-708.48 2869.45,-704.61 2868.55,-709.78"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2656.32,-697.49 2656.32,-730.29 2680.32,-730.29 2680.32,-697.49 2656.32,-697.49"/>
+<text xml:space="preserve" text-anchor="start" x="2664.42" y="-710.69" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2683.32,-697.49 2683.32,-730.29 2773.33,-730.29 2773.33,-697.49 2683.32,-697.49"/>
+<text xml:space="preserve" text-anchor="start" x="2686.32" y="-708.29" font-family="Arial" font-size="14.00" fill="#c9c9c9">零件到 TS 视图</text>
 </g>
 <!-- view_service&#45;&gt;html -->
 <g id="edge6" class="edge">
 <title>view_service&#45;&gt;html</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2652.73,-565.74C2751.54,-548.57 2865.48,-528.78 2966.44,-511.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2966.87,-513.83 2973.81,-509.96 2965.97,-508.66 2966.87,-513.83"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2715.83,-556.75 2715.83,-589.55 2739.83,-589.55 2739.83,-556.75 2715.83,-556.75"/>
-<text xml:space="preserve" text-anchor="start" x="2723.94" y="-569.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2742.83,-556.75 2742.83,-589.55 2913.76,-589.55 2913.76,-556.75 2742.83,-556.75"/>
-<text xml:space="preserve" text-anchor="start" x="2745.83" y="-567.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">Canvas 到 HTML/XML 视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2552.76,-565.74C2651.57,-548.57 2765.5,-528.78 2866.46,-511.24"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2866.9,-513.83 2873.84,-509.96 2866,-508.66 2866.9,-513.83"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2615.86,-556.75 2615.86,-589.55 2639.86,-589.55 2639.86,-556.75 2615.86,-556.75"/>
+<text xml:space="preserve" text-anchor="start" x="2623.96" y="-569.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2642.86,-556.75 2642.86,-589.55 2813.79,-589.55 2813.79,-556.75 2642.86,-556.75"/>
+<text xml:space="preserve" text-anchor="start" x="2645.86" y="-567.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">Canvas 到 HTML/XML 视图</text>
 </g>
 </g>
 </svg>
@@ -9066,96 +10072,96 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2397pt" height="790pt"
- viewBox="0.00 0.00 2397.00 790.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2297pt" height="790pt"
+ viewBox="0.00 0.00 2297.00 790.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 775.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-470 0,-470 0,-290 496.89,-290 496.89,-470"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-470 0,-470 0,-290 396.92,-290 396.92,-470"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- diagnostics -->
 <g id="node2" class="node">
 <title>diagnostics</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1219.67,-470 793.6,-470 793.6,-290 1219.67,-290 1219.67,-470"/>
-<text xml:space="preserve" text-anchor="start" x="973.3" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">诊断业务</text>
-<text xml:space="preserve" text-anchor="start" x="813.66" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint</text>
-<text xml:space="preserve" text-anchor="start" x="819.08" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host</text>
-<text xml:space="preserve" text-anchor="start" x="962.88" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有编译程序。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1119.69,-470 693.63,-470 693.63,-290 1119.69,-290 1119.69,-470"/>
+<text xml:space="preserve" text-anchor="start" x="873.32" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">诊断业务</text>
+<text xml:space="preserve" text-anchor="start" x="713.68" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint</text>
+<text xml:space="preserve" text-anchor="start" x="719.11" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host</text>
+<text xml:space="preserve" text-anchor="start" x="862.9" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有编译程序。</text>
 </g>
 <!-- entities -->
 <g id="node3" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2278.29,-760 1728.03,-760 1728.03,-580 2278.29,-580 2278.29,-760"/>
-<text xml:space="preserve" text-anchor="start" x="1936.48" y="-709" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="1808.13" y="-686" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="1798.12" y="-668" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1748.09" y="-650" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1867.72" y="-632" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="1962.31" y="-614" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2178.31,-760 1628.05,-760 1628.05,-580 2178.31,-580 2178.31,-760"/>
+<text xml:space="preserve" text-anchor="start" x="1836.5" y="-709" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="1708.15" y="-686" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="1698.14" y="-668" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1648.11" y="-650" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1767.74" y="-632" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="1862.34" y="-614" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- logic_1 -->
 <g id="node4" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2367.03,-470 1639.29,-470 1639.29,-290 2367.03,-290 2367.03,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1961.48" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">纯分析计算</text>
-<text xml:space="preserve" text-anchor="start" x="1909.8" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费实体快照、第一层 LocalAst</text>
-<text xml:space="preserve" text-anchor="start" x="1659.34" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的</text>
-<text xml:space="preserve" text-anchor="start" x="1885.63" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">SDK 文档准备，不读取文件、不持有状态</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2267.06,-470 1539.31,-470 1539.31,-290 2267.06,-290 2267.06,-470"/>
+<text xml:space="preserve" text-anchor="start" x="1861.51" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">纯分析计算</text>
+<text xml:space="preserve" text-anchor="start" x="1809.82" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费实体快照、第一层 LocalAst</text>
+<text xml:space="preserve" text-anchor="start" x="1559.37" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的</text>
+<text xml:space="preserve" text-anchor="start" x="1785.66" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">SDK 文档准备，不读取文件、不持有状态</text>
 </g>
 <!-- lint -->
 <g id="node5" class="node">
 <title>lint</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2360.78,-180 1645.54,-180 1645.54,0 2360.78,0 2360.78,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1928.14" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本静态检查纯计算</text>
-<text xml:space="preserve" text-anchor="start" x="1811.85" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整</text>
-<text xml:space="preserve" text-anchor="start" x="1925.2" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context，CallGraphLint</text>
-<text xml:space="preserve" text-anchor="start" x="1665.59" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2260.81,-180 1545.56,-180 1545.56,0 2260.81,0 2260.81,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1828.17" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本静态检查纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="1711.88" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整</text>
+<text xml:space="preserve" text-anchor="start" x="1825.23" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context，CallGraphLint</text>
+<text xml:space="preserve" text-anchor="start" x="1565.62" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。</text>
 </g>
 <!-- logic&#45;&gt;diagnostics -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;diagnostics</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.79,-380C589.19,-380 693.47,-380 783.46,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="783.28,-382.63 790.78,-380 783.28,-377.38 783.28,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-383 559.89,-415.8 583.89,-415.8 583.89,-383 559.89,-383"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-383 586.89,-415.8 730.6,-415.8 730.6,-383 586.89,-383"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">inspect：明确基准与请求</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.64,-380C485.83,-380 591.63,-380 683.6,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="683.36,-382.63 690.86,-380 683.36,-377.38 683.36,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-383 459.92,-415.8 483.92,-415.8 483.92,-383 459.92,-383"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-383 486.92,-415.8 630.63,-415.8 630.63,-383 486.92,-383"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">inspect：明确基准与请求</text>
 </g>
 <!-- diagnostics&#45;&gt;entities -->
 <g id="edge2" class="edge">
 <title>diagnostics&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1219.46,-441.77C1364.86,-484.17 1559.5,-540.92 1718.3,-587.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1717.38,-589.69 1725.32,-589.27 1718.85,-584.65 1717.38,-589.69"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1366.3,-545.36 1366.3,-578.16 1390.3,-578.16 1390.3,-545.36 1366.3,-545.36"/>
-<text xml:space="preserve" text-anchor="start" x="1374.41" y="-558.56" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1393.3,-545.36 1393.3,-578.16 1492.65,-578.16 1492.65,-545.36 1393.3,-545.36"/>
-<text xml:space="preserve" text-anchor="start" x="1396.3" y="-556.16" font-family="Arial" font-size="14.00" fill="#c9c9c9">主动读取确定快照</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1119.49,-441.77C1264.89,-484.17 1459.52,-540.92 1618.32,-587.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1617.41,-589.69 1625.34,-589.27 1618.88,-584.65 1617.41,-589.69"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1266.32,-545.36 1266.32,-578.16 1290.32,-578.16 1290.32,-545.36 1266.32,-545.36"/>
+<text xml:space="preserve" text-anchor="start" x="1274.43" y="-558.56" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1293.32,-545.36 1293.32,-578.16 1392.68,-578.16 1392.68,-545.36 1293.32,-545.36"/>
+<text xml:space="preserve" text-anchor="start" x="1296.32" y="-556.16" font-family="Arial" font-size="14.00" fill="#c9c9c9">主动读取确定快照</text>
 </g>
 <!-- diagnostics&#45;&gt;logic_1 -->
 <g id="edge3" class="edge">
 <title>diagnostics&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1219.46,-380C1338.55,-380 1490.65,-380 1629.05,-380"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1628.89,-382.63 1636.39,-380 1628.89,-377.38 1628.89,-382.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1302.12,-383 1302.12,-415.8 1326.12,-415.8 1326.12,-383 1302.12,-383"/>
-<text xml:space="preserve" text-anchor="start" x="1310.23" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1329.12,-383 1329.12,-415.8 1556.83,-415.8 1556.83,-383 1329.12,-383"/>
-<text xml:space="preserve" text-anchor="start" x="1332.12" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用同次实体读取已计算的符号与调用关系</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1119.49,-380C1238.57,-380 1390.68,-380 1529.08,-380"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1528.92,-382.63 1536.42,-380 1528.92,-377.38 1528.92,-382.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1202.15,-383 1202.15,-415.8 1226.15,-415.8 1226.15,-383 1202.15,-383"/>
+<text xml:space="preserve" text-anchor="start" x="1210.25" y="-396.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1229.15,-383 1229.15,-415.8 1456.86,-415.8 1456.86,-383 1229.15,-383"/>
+<text xml:space="preserve" text-anchor="start" x="1232.15" y="-393.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用同次实体读取已计算的符号与调用关系</text>
 </g>
 <!-- diagnostics&#45;&gt;lint -->
 <g id="edge4" class="edge">
 <title>diagnostics&#45;&gt;lint</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1219.46,-318.23C1354.53,-278.85 1532.09,-227.07 1683.94,-182.79"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1684.53,-185.35 1690.99,-180.73 1683.06,-180.31 1684.53,-185.35"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1282.67,-297.31 1282.67,-336.91 1306.67,-336.91 1306.67,-297.31 1282.67,-297.31"/>
-<text xml:space="preserve" text-anchor="start" x="1290.77" y="-313.91" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1309.67,-297.31 1309.67,-336.91 1576.29,-336.91 1576.29,-297.31 1309.67,-297.31"/>
-<text xml:space="preserve" text-anchor="start" x="1312.67" y="-319.91" font-family="Arial" font-size="14.00" fill="#c9c9c9">按绑定执行 ScriptLint，再对同一完整图执行一次</text>
-<text xml:space="preserve" text-anchor="start" x="1359.33" y="-303.11" font-family="Arial" font-size="14.00" fill="#c9c9c9">CallGraphLint；交付具名诊断</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1119.49,-318.23C1254.56,-278.85 1432.11,-227.07 1583.96,-182.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1584.55,-185.35 1591.02,-180.73 1583.08,-180.31 1584.55,-185.35"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1182.69,-297.31 1182.69,-336.91 1206.69,-336.91 1206.69,-297.31 1182.69,-297.31"/>
+<text xml:space="preserve" text-anchor="start" x="1190.8" y="-313.91" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1209.69,-297.31 1209.69,-336.91 1476.31,-336.91 1476.31,-297.31 1209.69,-297.31"/>
+<text xml:space="preserve" text-anchor="start" x="1212.69" y="-319.91" font-family="Arial" font-size="14.00" fill="#c9c9c9">按绑定执行 ScriptLint，再对同一完整图执行一次</text>
+<text xml:space="preserve" text-anchor="start" x="1259.36" y="-303.11" font-family="Arial" font-size="14.00" fill="#c9c9c9">CallGraphLint；交付具名诊断</text>
 </g>
 </g>
 </svg>
@@ -9165,97 +10171,97 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="2295pt" height="645pt"
- viewBox="0.00 0.00 2295.00 645.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2195pt" height="645pt"
+ viewBox="0.00 0.00 2195.00 645.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 630.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-470 0,-470 0,-290 496.89,-290 496.89,-470"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-470 0,-470 0,-290 396.92,-290 396.92,-470"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-401" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- view_service -->
 <g id="node2" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1351.39,-615 851.17,-615 851.17,-435 1351.39,-435 1351.39,-615"/>
-<text xml:space="preserve" text-anchor="start" x="1009.59" y="-555" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="871.23" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="936.66" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="886.66" y="-496" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="951.25" y="-478" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1251.41,-615 751.19,-615 751.19,-435 1251.41,-435 1251.41,-615"/>
+<text xml:space="preserve" text-anchor="start" x="909.62" y="-555" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="771.25" y="-532" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="836.69" y="-514" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="786.68" y="-496" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="851.27" y="-478" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- preview -->
 <g id="node3" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1341.79,-325 860.76,-325 860.76,-145 1341.79,-145 1341.79,-325"/>
-<text xml:space="preserve" text-anchor="start" x="1031.25" y="-256" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="880.82" y="-233" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="898.31" y="-215" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="882.49" y="-197" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1241.82,-325 760.79,-325 760.79,-145 1241.82,-145 1241.82,-325"/>
+<text xml:space="preserve" text-anchor="start" x="931.28" y="-256" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="780.84" y="-233" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="798.34" y="-215" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="782.51" y="-197" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
 </g>
 <!-- entities -->
 <g id="node4" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2264.46,-470 1714.2,-470 1714.2,-290 2264.46,-290 2264.46,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1922.65" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="1794.3" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="1784.29" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1734.26" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1853.89" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="1948.48" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2164.49,-470 1614.23,-470 1614.23,-290 2164.49,-290 2164.49,-470"/>
+<text xml:space="preserve" text-anchor="start" x="1822.68" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="1694.33" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="1684.31" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1634.28" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1753.91" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="1848.51" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- renderer -->
 <g id="node5" class="node">
 <title>renderer</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2263.19,-180 1715.48,-180 1715.48,0 2263.19,0 2263.19,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1895.42" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas CPU 渲染引擎</text>
-<text xml:space="preserve" text-anchor="start" x="1970.58" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">结构化</text>
-<text xml:space="preserve" text-anchor="start" x="1751.76" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经</text>
-<text xml:space="preserve" text-anchor="start" x="1879.29" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit/Skia CPU surface 输出</text>
-<text xml:space="preserve" text-anchor="start" x="1735.53" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2163.21,-180 1615.5,-180 1615.5,0 2163.21,0 2163.21,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1795.44" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas CPU 渲染引擎</text>
+<text xml:space="preserve" text-anchor="start" x="1870.6" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">结构化</text>
+<text xml:space="preserve" text-anchor="start" x="1651.79" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经</text>
+<text xml:space="preserve" text-anchor="start" x="1779.32" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit/Skia CPU surface 输出</text>
+<text xml:space="preserve" text-anchor="start" x="1635.56" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.69,-422.13C604.81,-440.56 731.68,-462.18 841.12,-480.83"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="840.5,-483.39 848.33,-482.06 841.38,-478.22 840.5,-483.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="583.24,-472.75 583.24,-505.55 607.24,-505.55 607.24,-472.75 583.24,-472.75"/>
-<text xml:space="preserve" text-anchor="start" x="591.35" y="-485.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="610.24,-472.75 610.24,-505.55 764.82,-505.55 764.82,-472.75 610.24,-472.75"/>
-<text xml:space="preserve" text-anchor="start" x="613.24" y="-483.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取具名 HTML/XML 视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.91,-415.75C500.76,-434.55 629.38,-457.84 741.16,-478.08"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="740.41,-480.61 748.25,-479.36 741.34,-475.44 740.41,-480.61"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="483.27,-468.49 483.27,-501.29 507.27,-501.29 507.27,-468.49 483.27,-468.49"/>
+<text xml:space="preserve" text-anchor="start" x="491.37" y="-481.69" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="510.27,-468.49 510.27,-501.29 664.85,-501.29 664.85,-468.49 510.27,-468.49"/>
+<text xml:space="preserve" text-anchor="start" x="513.27" y="-479.29" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取具名 HTML/XML 视图</text>
 </g>
 <!-- logic&#45;&gt;preview -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.69,-337.87C608.01,-318.89 739.21,-296.53 850.8,-277.52"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="850.92,-280.16 857.87,-276.31 850.04,-274.98 850.92,-280.16"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-327.75 559.89,-360.55 583.89,-360.55 583.89,-327.75 559.89,-327.75"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-340.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-327.75 586.89,-360.55 788.17,-360.55 788.17,-327.75 586.89,-327.75"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-338.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付结构化 Canvas 与明确渲染输入</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.91,-344.25C503.68,-324.92 636.64,-300.84 750.55,-280.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="750.92,-282.82 757.84,-278.9 749.99,-277.65 750.92,-282.82"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-336.1 459.92,-368.9 483.92,-368.9 483.92,-336.1 459.92,-336.1"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-349.3" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-336.1 486.92,-368.9 688.19,-368.9 688.19,-336.1 486.92,-336.1"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-346.9" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付结构化 Canvas 与明确渲染输入</text>
 </g>
 <!-- preview&#45;&gt;entities -->
 <g id="edge3" class="edge">
 <title>preview&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1341.77,-274.19C1453.57,-292.49 1587.47,-314.4 1704.35,-333.53"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1703.71,-336.08 1711.54,-334.7 1704.56,-330.9 1703.71,-336.08"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1463.79,-327.75 1463.79,-360.55 1487.79,-360.55 1487.79,-327.75 1463.79,-327.75"/>
-<text xml:space="preserve" text-anchor="start" x="1471.89" y="-340.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1490.79,-327.75 1490.79,-360.55 1601.81,-360.55 1601.81,-327.75 1490.79,-327.75"/>
-<text xml:space="preserve" text-anchor="start" x="1493.79" y="-338.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">按实际基准读取资源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1241.79,-274.19C1353.59,-292.49 1487.5,-314.4 1604.37,-333.53"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1603.73,-336.08 1611.56,-334.7 1604.58,-330.9 1603.73,-336.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1363.81,-327.75 1363.81,-360.55 1387.81,-360.55 1387.81,-327.75 1363.81,-327.75"/>
+<text xml:space="preserve" text-anchor="start" x="1371.92" y="-340.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1390.81,-327.75 1390.81,-360.55 1501.83,-360.55 1501.83,-327.75 1390.81,-327.75"/>
+<text xml:space="preserve" text-anchor="start" x="1393.81" y="-338.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">按实际基准读取资源</text>
 </g>
 <!-- preview&#45;&gt;renderer -->
 <g id="edge4" class="edge">
 <title>preview&#45;&gt;renderer</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1341.77,-195.81C1453.94,-177.45 1588.37,-155.45 1705.52,-136.28"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1705.75,-138.9 1712.73,-135.1 1704.9,-133.72 1705.75,-138.9"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1414.39,-186.96 1414.39,-219.76 1438.39,-219.76 1438.39,-186.96 1414.39,-186.96"/>
-<text xml:space="preserve" text-anchor="start" x="1422.5" y="-200.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1441.39,-186.96 1441.39,-219.76 1651.2,-219.76 1651.2,-186.96 1441.39,-186.96"/>
-<text xml:space="preserve" text-anchor="start" x="1444.39" y="-197.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">进程内 CPU 渲染并返回 PNG 与诊断</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1241.79,-195.81C1353.97,-177.45 1488.39,-155.45 1605.54,-136.28"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1605.78,-138.9 1612.75,-135.1 1604.93,-133.72 1605.78,-138.9"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1314.41,-186.96 1314.41,-219.76 1338.41,-219.76 1338.41,-186.96 1314.41,-186.96"/>
+<text xml:space="preserve" text-anchor="start" x="1322.52" y="-200.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1341.41,-186.96 1341.41,-219.76 1551.23,-219.76 1551.23,-186.96 1341.41,-186.96"/>
+<text xml:space="preserve" text-anchor="start" x="1344.41" y="-197.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">进程内 CPU 渲染并返回 PNG 与诊断</text>
 </g>
 </g>
 </svg>
@@ -9265,179 +10271,179 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3542pt" height="1308pt"
- viewBox="0.00 0.00 3542.00 1308.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="3442pt" height="1308pt"
+ viewBox="0.00 0.00 3442.00 1308.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1293.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-609 0,-609 0,-429 496.89,-429 496.89,-609"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-540" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-517" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-499" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-481" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-609 0,-609 0,-429 396.92,-429 396.92,-609"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-540" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-517" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-499" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-481" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- files -->
 <g id="node2" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1737.88,-1278 1122.65,-1278 1122.65,-1098 1737.88,-1098 1737.88,-1278"/>
-<text xml:space="preserve" text-anchor="start" x="1338.58" y="-1218" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="1142.71" y="-1195" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="1222.29" y="-1177" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="1228.95" y="-1159" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="1238.13" y="-1141" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1637.9,-1278 1022.68,-1278 1022.68,-1098 1637.9,-1098 1637.9,-1278"/>
+<text xml:space="preserve" text-anchor="start" x="1238.6" y="-1218" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="1042.73" y="-1195" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="1122.31" y="-1177" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="1128.98" y="-1159" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="1138.16" y="-1141" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
 </g>
 <!-- entities -->
 <g id="node3" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1705.39,-729 1155.13,-729 1155.13,-549 1705.39,-549 1705.39,-729"/>
-<text xml:space="preserve" text-anchor="start" x="1363.58" y="-678" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="1235.23" y="-655" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="1225.22" y="-637" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1175.19" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1294.82" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="1389.42" y="-583" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1605.42,-729 1055.16,-729 1055.16,-549 1605.42,-549 1605.42,-729"/>
+<text xml:space="preserve" text-anchor="start" x="1263.61" y="-678" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="1135.26" y="-655" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="1125.25" y="-637" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1075.22" y="-619" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1194.85" y="-601" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="1289.44" y="-583" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- view_service -->
 <g id="node4" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2677.15,-592 2176.93,-592 2176.93,-412 2677.15,-412 2677.15,-592"/>
-<text xml:space="preserve" text-anchor="start" x="2335.36" y="-532" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="2196.99" y="-509" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="2262.43" y="-491" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="2212.42" y="-473" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="2277.01" y="-455" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2577.17,-592 2076.96,-592 2076.96,-412 2577.17,-412 2577.17,-592"/>
+<text xml:space="preserve" text-anchor="start" x="2235.38" y="-532" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="2097.01" y="-509" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2162.45" y="-491" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="2112.44" y="-473" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="2177.04" y="-455" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- ts -->
 <g id="node5" class="node">
 <title>ts</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3509.78,-737 2989.56,-737 2989.56,-557 3509.78,-557 3509.78,-737"/>
-<text xml:space="preserve" text-anchor="start" x="3156.32" y="-677" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="3095.46" y="-654" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
-<text xml:space="preserve" text-anchor="start" x="3009.61" y="-636" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="3063.79" y="-618" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
-<text xml:space="preserve" text-anchor="start" x="3118.39" y="-600" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3409.8,-737 2889.58,-737 2889.58,-557 3409.8,-557 3409.8,-737"/>
+<text xml:space="preserve" text-anchor="start" x="3056.34" y="-677" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="2995.49" y="-654" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2909.64" y="-636" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="2963.81" y="-618" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
+<text xml:space="preserve" text-anchor="start" x="3018.42" y="-600" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
 </g>
 <!-- html -->
 <g id="node6" class="node">
 <title>html</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3512.28,-447 2987.06,-447 2987.06,-267 3512.28,-267 3512.28,-447"/>
-<text xml:space="preserve" text-anchor="start" x="3102.41" y="-396" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="3067.52" y="-373" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
-<text xml:space="preserve" text-anchor="start" x="3007.12" y="-355" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
-<text xml:space="preserve" text-anchor="start" x="3054.63" y="-337" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
-<text xml:space="preserve" text-anchor="start" x="3030.87" y="-319" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
-<text xml:space="preserve" text-anchor="start" x="3156.3" y="-301" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3412.3,-447 2887.09,-447 2887.09,-267 3412.3,-267 3412.3,-447"/>
+<text xml:space="preserve" text-anchor="start" x="3002.44" y="-396" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="2967.55" y="-373" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
+<text xml:space="preserve" text-anchor="start" x="2907.14" y="-355" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
+<text xml:space="preserve" text-anchor="start" x="2954.65" y="-337" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
+<text xml:space="preserve" text-anchor="start" x="2930.89" y="-319" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
+<text xml:space="preserve" text-anchor="start" x="3056.33" y="-301" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
 </g>
 <!-- preview -->
 <g id="node7" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1670.78,-180 1189.75,-180 1189.75,0 1670.78,0 1670.78,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1360.24" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="1209.81" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="1227.3" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="1211.47" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1570.8,-180 1089.77,-180 1089.77,0 1570.8,0 1570.8,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1260.26" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="1109.83" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="1127.32" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="1111.5" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
 </g>
 <!-- logic&#45;&gt;files -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M277.12,-608.83C318.2,-726.11 407.01,-928.59 556.89,-1032 718.32,-1143.36 935.26,-1182.51 1112.42,-1193.74"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1112.02,-1196.34 1119.67,-1194.17 1112.34,-1191.1 1112.02,-1196.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="727.53,-1191.62 727.53,-1224.42 751.53,-1224.42 751.53,-1191.62 727.53,-1191.62"/>
-<text xml:space="preserve" text-anchor="start" x="735.64" y="-1204.82" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="754.53,-1191.62 754.53,-1224.42 892.01,-1224.42 892.01,-1191.62 754.53,-1191.62"/>
-<text xml:space="preserve" text-anchor="start" x="757.53" y="-1202.42" font-family="Arial" font-size="14.00" fill="#c9c9c9">take：取得精确变化路径</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M218.38,-608.74C247.98,-725.68 316.98,-927.53 456.92,-1032 615.05,-1150.05 833.71,-1188.97 1012.55,-1198.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1012.27,-1201.03 1019.89,-1198.79 1012.53,-1195.79 1012.27,-1201.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="627.56,-1196.57 627.56,-1229.37 651.56,-1229.37 651.56,-1196.57 627.56,-1196.57"/>
+<text xml:space="preserve" text-anchor="start" x="635.66" y="-1209.77" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="654.56,-1196.57 654.56,-1229.37 792.04,-1229.37 792.04,-1196.57 654.56,-1196.57"/>
+<text xml:space="preserve" text-anchor="start" x="657.56" y="-1207.37" font-family="Arial" font-size="14.00" fill="#c9c9c9">take：取得精确变化路径</text>
 </g>
 <!-- logic&#45;&gt;entities -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.78,-544.16C685.98,-563.4 947.13,-589.96 1144.95,-610.08"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1144.47,-612.67 1152.19,-610.82 1145,-607.45 1144.47,-612.67"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-603.19 559.89,-635.99 583.89,-635.99 583.89,-603.19 559.89,-603.19"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-616.39" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-603.19 586.89,-635.99 1059.65,-635.99 1059.65,-603.19 586.89,-603.19"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-613.99" font-family="Arial" font-size="14.00" fill="#c9c9c9">批次刷新：单次许可内分类、重读并取得同次完整语义基准，交付派生路径及更新删除标识</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.91,-539.97C576.21,-559.02 842.77,-587.33 1045,-608.81"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1044.45,-611.39 1052.18,-609.57 1045,-606.17 1044.45,-611.39"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-599.76 459.92,-632.56 483.92,-632.56 483.92,-599.76 459.92,-599.76"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-612.96" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-599.76 486.92,-632.56 959.68,-632.56 959.68,-599.76 486.92,-599.76"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-610.56" font-family="Arial" font-size="14.00" fill="#c9c9c9">批次刷新：单次许可内分类、重读并取得同次完整语义基准，交付派生路径及更新删除标识</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge3" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M418.77,-608.89C462.87,-629.81 510.93,-650.47 556.89,-666 1056.64,-834.84 1217.67,-871.36 1737.88,-784 1923.34,-752.86 2120.53,-665.86 2256.06,-596.66"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2257.14,-599.05 2262.62,-593.3 2254.74,-594.38 2257.14,-599.05"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1240.28,-832.83 1240.28,-865.63 1264.28,-865.63 1264.28,-832.83 1240.28,-832.83"/>
-<text xml:space="preserve" text-anchor="start" x="1248.39" y="-846.03" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1267.28,-832.83 1267.28,-865.63 1620.25,-865.63 1620.25,-832.83 1267.28,-832.83"/>
-<text xml:space="preserve" text-anchor="start" x="1270.28" y="-843.63" font-family="Arial" font-size="14.00" fill="#c9c9c9">refresh：交付实际变化、基准和展示依赖，取得受影响视图及展示</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M342.5,-608.93C378.81,-628.95 418.46,-648.51 456.92,-663 950.66,-849.03 1117.56,-871.38 1637.9,-784 1823.36,-752.86 2020.55,-665.86 2156.09,-596.66"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2157.16,-599.05 2162.64,-593.3 2154.77,-594.38 2157.16,-599.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1140.31,-836.2 1140.31,-869 1164.31,-869 1164.31,-836.2 1140.31,-836.2"/>
+<text xml:space="preserve" text-anchor="start" x="1148.41" y="-849.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1167.31,-836.2 1167.31,-869 1520.27,-869 1520.27,-836.2 1167.31,-836.2"/>
+<text xml:space="preserve" text-anchor="start" x="1170.31" y="-847" font-family="Arial" font-size="14.00" fill="#c9c9c9">refresh：交付实际变化、基准和展示依赖，取得受影响视图及展示</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge8" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.66,-496.11C671.36,-481.12 911.13,-462.92 1122.65,-455.2 1395.9,-445.23 1464.6,-445.92 1737.88,-455.2 1879.74,-460.02 2037.78,-470.41 2166.59,-480.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2166.3,-482.79 2173.97,-480.74 2166.7,-477.55 2166.3,-482.79"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1263.62,-458.2 1263.62,-491 1287.62,-491 1287.62,-458.2 1263.62,-458.2"/>
-<text xml:space="preserve" text-anchor="start" x="1271.73" y="-471.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1290.62,-458.2 1290.62,-491 1596.91,-491 1596.91,-458.2 1290.62,-458.2"/>
-<text xml:space="preserve" text-anchor="start" x="1293.62" y="-469" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：交回 PNG 与依赖，装配 HTML 展示壳</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.73,-499.4C563.34,-483.89 808.35,-463.49 1022.68,-455.2 1295.91,-444.63 1364.63,-445.92 1637.9,-455.2 1779.77,-460.02 1937.8,-470.41 2066.62,-480.18"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2066.32,-482.79 2074,-480.74 2066.72,-477.55 2066.32,-482.79"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1163.64,-458.2 1163.64,-491 1187.64,-491 1187.64,-458.2 1163.64,-458.2"/>
+<text xml:space="preserve" text-anchor="start" x="1171.75" y="-471.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">7</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1190.64,-458.2 1190.64,-491 1496.93,-491 1496.93,-458.2 1190.64,-458.2"/>
+<text xml:space="preserve" text-anchor="start" x="1193.64" y="-469" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：交回 PNG 与依赖，装配 HTML 展示壳</text>
 </g>
 <!-- logic&#45;&gt;preview -->
 <g id="edge7" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M337.4,-429.08C394.99,-375.35 474.61,-310.22 556.89,-271.4 764.48,-173.48 837.95,-213.79 1062.65,-167 1100.58,-159.1 1140.7,-150.71 1179.95,-142.48"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1180.41,-145.07 1187.21,-140.96 1179.33,-139.93 1180.41,-145.07"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="615.51,-274.4 615.51,-314 639.51,-314 639.51,-274.4 615.51,-274.4"/>
-<text xml:space="preserve" text-anchor="start" x="623.61" y="-291" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="642.51,-274.4 642.51,-314 1004.04,-314 1004.04,-274.4 642.51,-274.4"/>
-<text xml:space="preserve" text-anchor="start" x="645.51" y="-297" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：以固定视口、字体和时间渲染同次视图，取得 PNG</text>
-<text xml:space="preserve" text-anchor="start" x="794.1" y="-280.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">与实际依赖</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M270.11,-429.07C317.3,-375.16 383.94,-309.83 456.92,-271.4 660,-164.45 737.98,-213.79 962.68,-167 1000.6,-159.1 1040.73,-150.71 1079.97,-142.48"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1080.44,-145.07 1087.24,-140.96 1079.36,-139.93 1080.44,-145.07"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="515.53,-274.4 515.53,-314 539.53,-314 539.53,-274.4 515.53,-274.4"/>
+<text xml:space="preserve" text-anchor="start" x="523.64" y="-291" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">6</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="542.53,-274.4 542.53,-314 904.06,-314 904.06,-274.4 542.53,-274.4"/>
+<text xml:space="preserve" text-anchor="start" x="545.53" y="-297" font-family="Arial" font-size="14.00" fill="#c9c9c9">files Canvas：以固定视口、字体和时间渲染同次视图，取得 PNG</text>
+<text xml:space="preserve" text-anchor="start" x="694.13" y="-280.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">与实际依赖</text>
 </g>
 <!-- logic&#45;&gt;preview -->
 <g id="edge10" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M285.75,-429.34C331.97,-328.67 422.32,-170.34 556.89,-101.2 748.78,-2.61 997.19,-10.26 1179.83,-36.45"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1179.32,-39.03 1187.12,-37.51 1180.08,-33.83 1179.32,-39.03"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="626.02,-104.2 626.02,-137 650.02,-137 650.02,-104.2 626.02,-104.2"/>
-<text xml:space="preserve" text-anchor="start" x="634.13" y="-117.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="653.02,-104.2 653.02,-137 993.52,-137 993.52,-104.2 653.02,-104.2"/>
-<text xml:space="preserve" text-anchor="start" x="656.02" y="-115" font-family="Arial" font-size="14.00" fill="#c9c9c9">按实际影响刷新已打开的展示；memory 仅按展示请求生成视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M225.82,-429.41C260.64,-329.19 332.58,-171.68 456.92,-101.2 645.41,5.64 895.63,-3.42 1079.74,-32.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1079.3,-34.8 1087.12,-33.39 1080.13,-29.62 1079.3,-34.8"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="526.05,-104.2 526.05,-137 550.05,-137 550.05,-104.2 526.05,-104.2"/>
+<text xml:space="preserve" text-anchor="start" x="534.15" y="-117.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">9</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="553.05,-104.2 553.05,-137 893.55,-137 893.55,-104.2 553.05,-104.2"/>
+<text xml:space="preserve" text-anchor="start" x="556.05" y="-115" font-family="Arial" font-size="14.00" fill="#c9c9c9">按实际影响刷新已打开的展示；memory 仅按展示请求生成视图</text>
 </g>
 <!-- entities&#45;&gt;view_service -->
 <g id="edge4" class="edge">
 <title>entities&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1715.07,-599.92C1860.84,-579.84 2036.83,-555.6 2177.24,-536.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1715.14,-597.26 1708.06,-600.88 1715.85,-602.46 1715.14,-597.26"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1876.72,-589.8 1876.72,-622.6 1900.72,-622.6 1900.72,-589.8 1876.72,-589.8"/>
-<text xml:space="preserve" text-anchor="start" x="1884.83" y="-603" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1903.72,-589.8 1903.72,-622.6 2038.08,-622.6 2038.08,-589.8 1903.72,-589.8"/>
-<text xml:space="preserve" text-anchor="start" x="1906.72" y="-600.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取格式实体与实际资源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1615.09,-599.92C1760.86,-579.84 1936.85,-555.6 2077.26,-536.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1615.16,-597.26 1608.09,-600.88 1615.88,-602.46 1615.16,-597.26"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1776.75,-589.8 1776.75,-622.6 1800.75,-622.6 1800.75,-589.8 1776.75,-589.8"/>
+<text xml:space="preserve" text-anchor="start" x="1784.86" y="-603" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1803.75,-589.8 1803.75,-622.6 1938.11,-622.6 1938.11,-589.8 1803.75,-589.8"/>
+<text xml:space="preserve" text-anchor="start" x="1806.75" y="-600.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取格式实体与实际资源</text>
 </g>
 <!-- entities&#45;&gt;view_service -->
 <g id="edge9" class="edge">
 <title>entities&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1608.8,-544.78C1667.35,-518.47 1733.89,-493.46 1797.88,-480.2 1921.16,-454.65 2060.9,-456.56 2177.24,-466.36"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1607.97,-542.27 1602.23,-547.76 1610.14,-547.05 1607.97,-542.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1800.88,-483.2 1800.88,-516 1824.88,-516 1824.88,-483.2 1800.88,-483.2"/>
-<text xml:space="preserve" text-anchor="start" x="1808.98" y="-496.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1827.88,-483.2 1827.88,-516 2113.93,-516 2113.93,-483.2 1827.88,-483.2"/>
-<text xml:space="preserve" text-anchor="start" x="1830.88" y="-494" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：发布或删除派生内容；TS 正文与索引同批交付</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1508.82,-544.78C1567.37,-518.47 1633.91,-493.46 1697.9,-480.2 1821.18,-454.65 1960.93,-456.56 2077.26,-466.36"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1508,-542.27 1502.25,-547.76 1510.17,-547.05 1508,-542.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1700.9,-483.2 1700.9,-516 1724.9,-516 1724.9,-483.2 1700.9,-483.2"/>
+<text xml:space="preserve" text-anchor="start" x="1709.01" y="-496.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">8</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1727.9,-483.2 1727.9,-516 2013.96,-516 2013.96,-483.2 1727.9,-483.2"/>
+<text xml:space="preserve" text-anchor="start" x="1730.9" y="-494" font-family="Arial" font-size="14.00" fill="#c9c9c9">files：发布或删除派生内容；TS 正文与索引同批交付</text>
 </g>
 <!-- view_service&#45;&gt;ts -->
 <g id="edge5" class="edge">
 <title>view_service&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2677.04,-546C2772.59,-562.88 2882.01,-582.21 2979.38,-599.42"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2978.85,-601.99 2986.69,-600.71 2979.76,-596.82 2978.85,-601.99"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2750.26,-590.49 2750.26,-623.29 2774.26,-623.29 2774.26,-590.49 2750.26,-590.49"/>
-<text xml:space="preserve" text-anchor="start" x="2758.37" y="-603.69" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2777.26,-590.49 2777.26,-623.29 2913.95,-623.29 2913.95,-590.49 2777.26,-590.49"/>
-<text xml:space="preserve" text-anchor="start" x="2780.26" y="-601.29" font-family="Arial" font-size="14.00" fill="#c9c9c9">更新或删除 TS 派生结果</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2577.07,-546C2672.61,-562.88 2782.04,-582.21 2879.4,-599.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2878.87,-601.99 2886.71,-600.71 2879.78,-596.82 2878.87,-601.99"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2650.29,-590.49 2650.29,-623.29 2674.29,-623.29 2674.29,-590.49 2650.29,-590.49"/>
+<text xml:space="preserve" text-anchor="start" x="2658.39" y="-603.69" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2677.29,-590.49 2677.29,-623.29 2813.97,-623.29 2813.97,-590.49 2677.29,-590.49"/>
+<text xml:space="preserve" text-anchor="start" x="2680.29" y="-601.29" font-family="Arial" font-size="14.00" fill="#c9c9c9">更新或删除 TS 派生结果</text>
 </g>
 <!-- view_service&#45;&gt;html -->
 <g id="edge6" class="edge">
 <title>view_service&#45;&gt;html</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2677.04,-458C2771.79,-441.26 2880.19,-422.11 2976.94,-405.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2977.26,-407.62 2984.19,-403.73 2976.34,-402.45 2977.26,-407.62"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2740.15,-449.75 2740.15,-482.55 2764.15,-482.55 2764.15,-449.75 2740.15,-449.75"/>
-<text xml:space="preserve" text-anchor="start" x="2748.26" y="-462.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2767.15,-449.75 2767.15,-482.55 2924.06,-482.55 2924.06,-449.75 2767.15,-449.75"/>
-<text xml:space="preserve" text-anchor="start" x="2770.15" y="-460.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">更新或删除 HTML 派生结果</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2577.07,-458C2671.81,-441.26 2780.21,-422.11 2876.96,-405.01"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2877.28,-407.62 2884.21,-403.73 2876.37,-402.45 2877.28,-407.62"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2640.17,-449.75 2640.17,-482.55 2664.17,-482.55 2664.17,-449.75 2640.17,-449.75"/>
+<text xml:space="preserve" text-anchor="start" x="2648.28" y="-462.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2667.17,-449.75 2667.17,-482.55 2824.09,-482.55 2824.09,-449.75 2667.17,-449.75"/>
+<text xml:space="preserve" text-anchor="start" x="2670.17" y="-460.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">更新或删除 HTML 派生结果</text>
 </g>
 </g>
 </svg>
@@ -9447,118 +10453,118 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3447pt" height="509pt"
- viewBox="0.00 0.00 3447.00 509.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="3347pt" height="509pt"
+ viewBox="0.00 0.00 3347.00 509.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 494.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-334 0,-334 0,-154 496.89,-154 496.89,-334"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-265" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-242" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-224" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-206" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-334 0,-334 0,-154 396.92,-154 396.92,-334"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-265" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-242" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-224" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-206" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- editing -->
 <g id="node2" class="node">
 <title>editing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1529.54,-479 982.62,-479 982.62,-299 1529.54,-299 1529.54,-479"/>
-<text xml:space="preserve" text-anchor="start" x="1222.74" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
-<text xml:space="preserve" text-anchor="start" x="1002.68" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
-<text xml:space="preserve" text-anchor="start" x="1126.02" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
-<text xml:space="preserve" text-anchor="start" x="1017.28" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
-<text xml:space="preserve" text-anchor="start" x="1074.79" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1429.56,-479 882.65,-479 882.65,-299 1429.56,-299 1429.56,-479"/>
+<text xml:space="preserve" text-anchor="start" x="1122.76" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
+<text xml:space="preserve" text-anchor="start" x="902.71" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
+<text xml:space="preserve" text-anchor="start" x="1026.04" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
+<text xml:space="preserve" text-anchor="start" x="917.31" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
+<text xml:space="preserve" text-anchor="start" x="974.82" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
 </g>
 <!-- entities -->
 <g id="node3" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2448.84,-479 1898.58,-479 1898.58,-299 2448.84,-299 2448.84,-479"/>
-<text xml:space="preserve" text-anchor="start" x="2107.03" y="-428" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="1978.68" y="-405" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="1968.66" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="1918.63" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2038.26" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="2132.86" y="-333" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2348.86,-479 1798.6,-479 1798.6,-299 2348.86,-299 2348.86,-479"/>
+<text xml:space="preserve" text-anchor="start" x="2007.05" y="-428" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="1878.7" y="-405" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="1868.69" y="-387" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1818.66" y="-369" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="1938.29" y="-351" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="2032.88" y="-333" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- files -->
 <g id="node4" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3416.76,-479 2801.54,-479 2801.54,-299 3416.76,-299 3416.76,-479"/>
-<text xml:space="preserve" text-anchor="start" x="3017.47" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="2821.59" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="2901.18" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="2907.84" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="2917.02" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3316.79,-479 2701.56,-479 2701.56,-299 3316.79,-299 3316.79,-479"/>
+<text xml:space="preserve" text-anchor="start" x="2917.49" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="2721.62" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="2801.2" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="2807.86" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="2817.04" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
 </g>
 <!-- view_service -->
 <g id="node5" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1506.19,-180 1005.97,-180 1005.97,0 1506.19,0 1506.19,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1164.4" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="1026.03" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="1091.46" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="1041.46" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="1106.05" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1406.21,-180 906,-180 906,0 1406.21,0 1406.21,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1064.42" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="926.05" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="991.49" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="941.48" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="1006.08" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- logic&#45;&gt;editing -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;editing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.74,-279.66C640.71,-300.42 822.75,-326.66 972.38,-348.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="971.85,-350.81 979.65,-349.29 972.6,-345.62 971.85,-350.81"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="653.25,-340.96 653.25,-373.76 677.25,-373.76 677.25,-340.96 653.25,-340.96"/>
-<text xml:space="preserve" text-anchor="start" x="661.35" y="-354.16" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="680.25,-340.96 680.25,-373.76 826.27,-373.76 826.27,-340.96 680.25,-340.96"/>
-<text xml:space="preserve" text-anchor="start" x="683.25" y="-351.76" font-family="Arial" font-size="14.00" fill="#c9c9c9">提交明确候选与原读取基准</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.59,-274.73C416.96,-277.87 437.36,-281.01 456.92,-284 593.62,-304.9 745.43,-327.77 872.49,-346.82"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="871.96,-349.39 879.76,-347.91 872.73,-344.2 871.96,-349.39"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="553.27,-341.74 553.27,-374.54 577.27,-374.54 577.27,-341.74 553.27,-341.74"/>
+<text xml:space="preserve" text-anchor="start" x="561.38" y="-354.94" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="580.27,-341.74 580.27,-374.54 726.3,-374.54 726.3,-341.74 580.27,-341.74"/>
+<text xml:space="preserve" text-anchor="start" x="583.27" y="-352.54" font-family="Arial" font-size="14.00" fill="#c9c9c9">提交明确候选与原读取基准</text>
 </g>
 <!-- logic&#45;&gt;editing -->
 <g id="edge5" class="edge">
 <title>logic&#45;&gt;editing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M506.92,-206.33C633.65,-195.46 787.79,-193.79 922.62,-225.2 986.86,-240.16 1052.95,-269.4 1109.12,-299.09"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="506.94,-203.69 499.7,-206.96 507.41,-208.92 506.94,-203.69"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="594.9,-228.2 594.9,-261 618.9,-261 618.9,-228.2 594.9,-228.2"/>
-<text xml:space="preserve" text-anchor="start" x="603.01" y="-241.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="621.9,-228.2 621.9,-261 884.62,-261 884.62,-228.2 621.9,-228.2"/>
-<text xml:space="preserve" text-anchor="start" x="624.9" y="-239" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付实际变化与错误；重读失败时不生成变化集合</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M407.16,-207.01C529.7,-192.17 686.88,-185.36 822.65,-218.2 889.98,-234.48 958.96,-266.89 1016.52,-299.13"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="407.04,-204.38 399.91,-207.9 407.68,-209.59 407.04,-204.38"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="494.93,-221.2 494.93,-254 518.93,-254 518.93,-221.2 494.93,-221.2"/>
+<text xml:space="preserve" text-anchor="start" x="503.03" y="-234.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="521.93,-221.2 521.93,-254 784.64,-254 784.64,-221.2 521.93,-221.2"/>
+<text xml:space="preserve" text-anchor="start" x="524.93" y="-232" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付实际变化与错误；重读失败时不生成变化集合</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge6" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M476.55,-154.09C503.32,-145.9 530.5,-138.66 556.89,-133.2 700.19,-103.58 863.26,-92.27 995.74,-88.6"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="995.58,-91.23 1003.01,-88.41 995.44,-85.98 995.58,-91.23"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-136.2 559.89,-169 583.89,-169 583.89,-136.2 559.89,-136.2"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-149.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-136.2 586.89,-169 919.62,-169 919.62,-136.2 586.89,-136.2"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-147" font-family="Arial" font-size="14.00" fill="#c9c9c9">重读成功时按实际变化刷新，包括写入失败或请求中断后的收尾</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M379.06,-154.13C404.69,-144.21 431.12,-135.45 456.92,-129.2 599.51,-94.64 763.07,-83.98 896.02,-82.35"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="895.85,-84.97 903.32,-82.27 895.79,-79.72 895.85,-84.97"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-132.2 459.92,-165 483.92,-165 483.92,-132.2 459.92,-132.2"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-145.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">5</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-132.2 486.92,-165 819.65,-165 819.65,-132.2 486.92,-132.2"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-143" font-family="Arial" font-size="14.00" fill="#c9c9c9">重读成功时按实际变化刷新，包括写入失败或请求中断后的收尾</text>
 </g>
 <!-- editing&#45;&gt;entities -->
 <g id="edge2" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1529.32,-389C1642.53,-389 1773.98,-389 1888.43,-389"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1888.22,-391.63 1895.72,-389 1888.22,-386.38 1888.22,-391.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1628.33,-392 1628.33,-424.8 1652.33,-424.8 1652.33,-392 1628.33,-392"/>
-<text xml:space="preserve" text-anchor="start" x="1636.43" y="-405.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1655.33,-392 1655.33,-424.8 1799.79,-424.8 1799.79,-392 1655.33,-392"/>
-<text xml:space="preserve" text-anchor="start" x="1658.33" y="-402.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">commit：核对基准并提交</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1429.34,-389C1542.56,-389 1674,-389 1788.46,-389"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1788.25,-391.63 1795.75,-389 1788.25,-386.38 1788.25,-391.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1528.35,-392 1528.35,-424.8 1552.35,-424.8 1552.35,-392 1528.35,-392"/>
+<text xml:space="preserve" text-anchor="start" x="1536.46" y="-405.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1555.35,-392 1555.35,-424.8 1699.81,-424.8 1699.81,-392 1555.35,-392"/>
+<text xml:space="preserve" text-anchor="start" x="1558.35" y="-402.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">commit：核对基准并提交</text>
 </g>
 <!-- editing&#45;&gt;entities -->
 <g id="edge4" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1539.45,-329.21C1556.35,-326.85 1573.14,-324.81 1589.54,-323.2 1699.69,-312.4 1728.41,-312.46 1838.58,-323.2 1858.29,-325.12 1878.56,-327.67 1898.92,-330.64"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1539.54,-326.55 1532.49,-330.21 1540.28,-331.75 1539.54,-326.55"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1592.54,-326.2 1592.54,-359 1616.54,-359 1616.54,-326.2 1592.54,-326.2"/>
-<text xml:space="preserve" text-anchor="start" x="1600.64" y="-339.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1619.54,-326.2 1619.54,-359 1835.58,-359 1835.58,-326.2 1619.54,-326.2"/>
-<text xml:space="preserve" text-anchor="start" x="1622.54" y="-337" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付同次实际重读结果及写入或重读错误</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1439.48,-329.21C1456.37,-326.85 1473.16,-324.81 1489.56,-323.2 1599.72,-312.4 1628.44,-312.46 1738.6,-323.2 1758.31,-325.12 1778.59,-327.67 1798.94,-330.64"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1439.56,-326.55 1432.51,-330.21 1440.31,-331.75 1439.56,-326.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1492.56,-326.2 1492.56,-359 1516.56,-359 1516.56,-326.2 1492.56,-326.2"/>
+<text xml:space="preserve" text-anchor="start" x="1500.67" y="-339.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1519.56,-326.2 1519.56,-359 1735.6,-359 1735.6,-326.2 1519.56,-326.2"/>
+<text xml:space="preserve" text-anchor="start" x="1522.56" y="-337" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付同次实际重读结果及写入或重读错误</text>
 </g>
 <!-- entities&#45;&gt;files -->
 <g id="edge3" class="edge">
 <title>entities&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2448.78,-389C2556.23,-389 2680.21,-389 2791.46,-389"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2791.32,-391.63 2798.82,-389 2791.32,-386.38 2791.32,-391.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2511.84,-392 2511.84,-424.8 2535.84,-424.8 2535.84,-392 2511.84,-392"/>
-<text xml:space="preserve" text-anchor="start" x="2519.94" y="-405.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2538.84,-392 2538.84,-424.8 2738.54,-424.8 2738.54,-392 2538.84,-392"/>
-<text xml:space="preserve" text-anchor="start" x="2541.84" y="-402.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">实际 IO；成功或失败均重读磁盘事实</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2348.8,-389C2456.26,-389 2580.24,-389 2691.49,-389"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2691.34,-391.63 2698.84,-389 2691.34,-386.38 2691.34,-391.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2411.86,-392 2411.86,-424.8 2435.86,-424.8 2435.86,-392 2411.86,-392"/>
+<text xml:space="preserve" text-anchor="start" x="2419.97" y="-405.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2438.86,-392 2438.86,-424.8 2638.56,-424.8 2638.56,-392 2438.86,-392"/>
+<text xml:space="preserve" text-anchor="start" x="2441.86" y="-402.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">实际 IO；成功或失败均重读磁盘事实</text>
 </g>
 </g>
 </svg>
@@ -9568,108 +10574,108 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="3011pt" height="799pt"
- viewBox="0.00 0.00 3011.00 799.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="2911pt" height="799pt"
+ viewBox="0.00 0.00 2911.00 799.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 784.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-547 0,-547 0,-367 496.89,-367 496.89,-547"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-478" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-455" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-437" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-419" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-547 0,-547 0,-367 396.92,-367 396.92,-547"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-478" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-455" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-437" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-419" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- editing -->
 <g id="node2" class="node">
 <title>editing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1355.29,-547 808.38,-547 808.38,-367 1355.29,-367 1355.29,-547"/>
-<text xml:space="preserve" text-anchor="start" x="1048.49" y="-487" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
-<text xml:space="preserve" text-anchor="start" x="828.43" y="-464" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
-<text xml:space="preserve" text-anchor="start" x="951.77" y="-446" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
-<text xml:space="preserve" text-anchor="start" x="843.03" y="-428" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
-<text xml:space="preserve" text-anchor="start" x="900.55" y="-410" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1255.31,-547 708.4,-547 708.4,-367 1255.31,-367 1255.31,-547"/>
+<text xml:space="preserve" text-anchor="start" x="948.52" y="-487" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
+<text xml:space="preserve" text-anchor="start" x="728.46" y="-464" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
+<text xml:space="preserve" text-anchor="start" x="851.8" y="-446" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
+<text xml:space="preserve" text-anchor="start" x="743.06" y="-428" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
+<text xml:space="preserve" text-anchor="start" x="800.57" y="-410" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
 </g>
 <!-- entities -->
 <g id="node3" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2706.75,-769 2156.49,-769 2156.49,-589 2706.75,-589 2706.75,-769"/>
-<text xml:space="preserve" text-anchor="start" x="2364.94" y="-718" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="2236.59" y="-695" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="2226.58" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2176.55" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2296.18" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="2390.78" y="-623" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2606.78,-769 2056.52,-769 2056.52,-589 2606.78,-589 2606.78,-769"/>
+<text xml:space="preserve" text-anchor="start" x="2264.97" y="-718" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="2136.62" y="-695" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="2126.61" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="2076.58" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="2196.21" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="2290.8" y="-623" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- change_plan -->
 <g id="node4" class="node">
 <title>change_plan</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2980.96,-470 1882.29,-470 1882.29,-290 2980.96,-290 2980.96,-470"/>
-<text xml:space="preserve" text-anchor="start" x="2373.28" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
-<text xml:space="preserve" text-anchor="start" x="2329.1" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="1902.34" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
-<text xml:space="preserve" text-anchor="start" x="2322.01" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
-<text xml:space="preserve" text-anchor="start" x="2308.67" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
-<text xml:space="preserve" text-anchor="start" x="2181.99" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2880.99,-470 1782.31,-470 1782.31,-290 2880.99,-290 2880.99,-470"/>
+<text xml:space="preserve" text-anchor="start" x="2273.3" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="2229.12" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="1802.37" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
+<text xml:space="preserve" text-anchor="start" x="2222.03" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
+<text xml:space="preserve" text-anchor="start" x="2208.7" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
+<text xml:space="preserve" text-anchor="start" x="2082.01" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
 </g>
 <!-- logic_1 -->
 <g id="node5" class="node">
 <title>logic_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2795.5,-180 2067.75,-180 2067.75,0 2795.5,0 2795.5,-180"/>
-<text xml:space="preserve" text-anchor="start" x="2389.95" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">纯分析计算</text>
-<text xml:space="preserve" text-anchor="start" x="2338.26" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费实体快照、第一层 LocalAst</text>
-<text xml:space="preserve" text-anchor="start" x="2087.81" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的</text>
-<text xml:space="preserve" text-anchor="start" x="2314.1" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">SDK 文档准备，不读取文件、不持有状态</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2695.52,-180 1967.78,-180 1967.78,0 2695.52,0 2695.52,-180"/>
+<text xml:space="preserve" text-anchor="start" x="2289.97" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">纯分析计算</text>
+<text xml:space="preserve" text-anchor="start" x="2238.29" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费实体快照、第一层 LocalAst</text>
+<text xml:space="preserve" text-anchor="start" x="1987.83" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的</text>
+<text xml:space="preserve" text-anchor="start" x="2214.12" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">SDK 文档准备，不读取文件、不持有状态</text>
 </g>
 <!-- logic&#45;&gt;editing -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;editing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.64,-457C591.41,-457 700.24,-457 798.09,-457"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="797.91,-459.63 805.41,-457 797.91,-454.38 797.91,-459.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-460 559.89,-492.8 583.89,-492.8 583.89,-460 559.89,-460"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-473.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-460 586.89,-492.8 745.38,-492.8 745.38,-460 586.89,-460"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-470.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">refactor：目标与原读取基准</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.89,-457C488.25,-457 598.45,-457 698.39,-457"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="698.12,-459.63 705.62,-457 698.12,-454.38 698.12,-459.63"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-460 459.92,-492.8 483.92,-492.8 483.92,-460 459.92,-460"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-473.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-460 486.92,-492.8 645.4,-492.8 645.4,-460 486.92,-460"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-470.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">refactor：目标与原读取基准</text>
 </g>
 <!-- editing&#45;&gt;entities -->
 <g id="edge2" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1316.48,-546.92C1349.31,-557.29 1382.9,-566.73 1415.29,-574 1658.56,-628.58 1941.09,-654.88 2146.26,-667.5"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2145.92,-670.11 2153.57,-667.95 2146.24,-664.87 2145.92,-670.11"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1508.94,-640.34 1508.94,-673.14 1532.94,-673.14 1532.94,-640.34 1508.94,-640.34"/>
-<text xml:space="preserve" text-anchor="start" x="1517.04" y="-653.54" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1535.94,-640.34 1535.94,-673.14 1728.64,-673.14 1728.64,-640.34 1535.94,-640.34"/>
-<text xml:space="preserve" text-anchor="start" x="1538.94" y="-651.14" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取目标、关联实体与完整语义基准</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1216.5,-546.92C1249.33,-557.29 1282.92,-566.73 1315.31,-574 1558.58,-628.58 1841.12,-654.88 2046.29,-667.5"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2045.95,-670.11 2053.59,-667.95 2046.26,-664.87 2045.95,-670.11"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1408.96,-640.34 1408.96,-673.14 1432.96,-673.14 1432.96,-640.34 1408.96,-640.34"/>
+<text xml:space="preserve" text-anchor="start" x="1417.07" y="-653.54" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1435.96,-640.34 1435.96,-673.14 1628.66,-673.14 1628.66,-640.34 1435.96,-640.34"/>
+<text xml:space="preserve" text-anchor="start" x="1438.96" y="-651.14" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取目标、关联实体与完整语义基准</text>
 </g>
 <!-- editing&#45;&gt;entities -->
 <g id="edge4" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1354.86,-462.54C1495.27,-468.75 1668.86,-481.64 1822.29,-508.2 1822.85,-508.3 1988.46,-554.8 2146.71,-599.25"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2145.8,-601.72 2153.73,-601.22 2147.22,-596.66 2145.8,-601.72"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1418.29,-511.2 1418.29,-544 1442.29,-544 1442.29,-511.2 1418.29,-511.2"/>
-<text xml:space="preserve" text-anchor="start" x="1426.39" y="-524.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1445.29,-511.2 1445.29,-544 1819.29,-544 1819.29,-511.2 1445.29,-511.2"/>
-<text xml:space="preserve" text-anchor="start" x="1448.29" y="-522" font-family="Arial" font-size="14.00" fill="#c9c9c9">物化统一 EntityChange，从候选及未改变依赖准备语义输入，零写入</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1254.88,-462.54C1395.3,-468.75 1568.88,-481.64 1722.31,-508.2 1722.88,-508.3 1888.48,-554.8 2046.74,-599.25"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2045.82,-601.72 2053.75,-601.22 2047.24,-596.66 2045.82,-601.72"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1318.31,-511.2 1318.31,-544 1342.31,-544 1342.31,-511.2 1318.31,-511.2"/>
+<text xml:space="preserve" text-anchor="start" x="1326.42" y="-524.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1345.31,-511.2 1345.31,-544 1719.31,-544 1719.31,-511.2 1345.31,-511.2"/>
+<text xml:space="preserve" text-anchor="start" x="1348.31" y="-522" font-family="Arial" font-size="14.00" fill="#c9c9c9">物化统一 EntityChange，从候选及未改变依赖准备语义输入，零写入</text>
 </g>
 <!-- editing&#45;&gt;change_plan -->
 <g id="edge3" class="edge">
 <title>editing&#45;&gt;change_plan</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1354.92,-369.31C1375.2,-364.88 1395.48,-361.08 1415.29,-358.2 1562.61,-336.77 1723.2,-331.85 1872.29,-334.88"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1871.96,-337.5 1879.52,-335.03 1872.08,-332.25 1871.96,-337.5"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1462.61,-361.2 1462.61,-394 1486.61,-394 1486.61,-361.2 1462.61,-361.2"/>
-<text xml:space="preserve" text-anchor="start" x="1470.72" y="-374.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1489.61,-361.2 1489.61,-394 1774.97,-394 1774.97,-361.2 1489.61,-361.2"/>
-<text xml:space="preserve" text-anchor="start" x="1492.61" y="-372" font-family="Arial" font-size="14.00" fill="#c9c9c9">同次快照、分析与 RefactorChangePlanRequest</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1254.94,-369.31C1275.23,-364.88 1295.5,-361.08 1315.31,-358.2 1462.63,-336.77 1623.23,-331.85 1772.31,-334.88"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1771.99,-337.5 1779.54,-335.03 1772.1,-332.25 1771.99,-337.5"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1362.63,-361.2 1362.63,-394 1386.63,-394 1386.63,-361.2 1362.63,-361.2"/>
+<text xml:space="preserve" text-anchor="start" x="1370.74" y="-374.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1389.63,-361.2 1389.63,-394 1674.99,-394 1674.99,-361.2 1389.63,-361.2"/>
+<text xml:space="preserve" text-anchor="start" x="1392.63" y="-372" font-family="Arial" font-size="14.00" fill="#c9c9c9">同次快照、分析与 RefactorChangePlanRequest</text>
 </g>
 <!-- editing&#45;&gt;logic_1 -->
 <g id="edge5" class="edge">
 <title>editing&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1216.45,-367.16C1275.21,-331.41 1346.42,-292.96 1415.29,-268.2 1621.28,-194.15 1862.21,-150.18 2057.66,-124.45"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2057.72,-127.09 2064.82,-123.52 2057.04,-121.88 2057.72,-127.09"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1466.93,-271.2 1466.93,-304 1490.93,-304 1490.93,-271.2 1466.93,-271.2"/>
-<text xml:space="preserve" text-anchor="start" x="1475.04" y="-284.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1493.93,-271.2 1493.93,-304 1770.64,-304 1770.64,-271.2 1493.93,-271.2"/>
-<text xml:space="preserve" text-anchor="start" x="1496.93" y="-282" font-family="Arial" font-size="14.00" fill="#c9c9c9">分析候选语义并校验受影响绑定，提交复用 commit</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1116.47,-367.16C1175.24,-331.41 1246.45,-292.96 1315.31,-268.2 1521.3,-194.15 1762.23,-150.18 1957.69,-124.45"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1957.74,-127.09 1964.84,-123.52 1957.06,-121.88 1957.74,-127.09"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1366.96,-271.2 1366.96,-304 1390.96,-304 1390.96,-271.2 1366.96,-271.2"/>
+<text xml:space="preserve" text-anchor="start" x="1375.06" y="-284.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">4</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1393.96,-271.2 1393.96,-304 1670.67,-304 1670.67,-271.2 1393.96,-271.2"/>
+<text xml:space="preserve" text-anchor="start" x="1396.96" y="-282" font-family="Arial" font-size="14.00" fill="#c9c9c9">分析候选语义并校验受影响绑定，提交复用 commit</text>
 </g>
 </g>
 </svg>
@@ -9679,97 +10685,97 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="1445pt" height="1080pt"
- viewBox="0.00 0.00 1445.00 1080.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="1345pt" height="1080pt"
+ viewBox="0.00 0.00 1345.00 1080.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1065.05)">
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="496.89,-615 0,-615 0,-435 496.89,-435 496.89,-615"/>
-<text xml:space="preserve" text-anchor="start" x="158.43" y="-546" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="70.04" y="-523" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-505" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-487" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="396.92,-615 0,-615 0,-435 396.92,-435 396.92,-615"/>
+<text xml:space="preserve" text-anchor="start" x="108.44" y="-546" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-523" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="101.34" y="-505" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="42.18" y="-487" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- invocations -->
 <g id="node2" class="node">
 <title>invocations</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1384.63,-1050 830.25,-1050 830.25,-870 1384.63,-870 1384.63,-1050"/>
-<text xml:space="preserve" text-anchor="start" x="1049.1" y="-981" font-family="Arial" font-size="20.00" fill="#eff6ff">调用记录与取消</text>
-<text xml:space="preserve" text-anchor="start" x="910.31" y="-958" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope</text>
-<text xml:space="preserve" text-anchor="start" x="850.31" y="-940" font-family="Arial" font-size="15.00" fill="#bfdbfe">的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生</text>
-<text xml:space="preserve" text-anchor="start" x="886.14" y="-922" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1284.66,-1050 730.28,-1050 730.28,-870 1284.66,-870 1284.66,-1050"/>
+<text xml:space="preserve" text-anchor="start" x="949.12" y="-981" font-family="Arial" font-size="20.00" fill="#eff6ff">调用记录与取消</text>
+<text xml:space="preserve" text-anchor="start" x="810.33" y="-958" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope</text>
+<text xml:space="preserve" text-anchor="start" x="750.33" y="-940" font-family="Arial" font-size="15.00" fill="#bfdbfe">的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生</text>
+<text xml:space="preserve" text-anchor="start" x="786.16" y="-922" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。</text>
 </g>
 <!-- view_service -->
 <g id="node3" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1357.55,-760 857.33,-760 857.33,-580 1357.55,-580 1357.55,-760"/>
-<text xml:space="preserve" text-anchor="start" x="1015.76" y="-700" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="877.39" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="942.83" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="892.82" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="957.41" y="-623" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1257.58,-760 757.36,-760 757.36,-580 1257.58,-580 1257.58,-760"/>
+<text xml:space="preserve" text-anchor="start" x="915.78" y="-700" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="777.41" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="842.85" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="792.85" y="-641" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="857.44" y="-623" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- entities -->
 <g id="node4" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1382.57,-470 832.31,-470 832.31,-290 1382.57,-290 1382.57,-470"/>
-<text xml:space="preserve" text-anchor="start" x="1040.76" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="912.41" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="902.4" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="852.37" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="972" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="1066.6" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1282.6,-470 732.34,-470 732.34,-290 1282.6,-290 1282.6,-470"/>
+<text xml:space="preserve" text-anchor="start" x="940.79" y="-419" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="812.44" y="-396" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="802.43" y="-378" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="752.4" y="-360" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="872.03" y="-342" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="966.62" y="-324" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- files -->
 <g id="node5" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1415.06,-180 799.83,-180 799.83,0 1415.06,0 1415.06,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1015.76" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="819.89" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="899.47" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="906.13" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="915.31" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1315.08,-180 699.86,-180 699.86,0 1315.08,0 1315.08,-180"/>
+<text xml:space="preserve" text-anchor="start" x="915.78" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="719.91" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="799.49" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="806.15" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="815.34" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
 </g>
 <!-- logic&#45;&gt;invocations -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;invocations</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M415.58,-614.93C524.28,-673.18 669.76,-750.01 799.83,-815 833.32,-831.73 869.08,-849.09 903.92,-865.74"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="902.61,-868.02 910.51,-868.88 904.87,-863.28 902.61,-868.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="579.35,-787.63 579.35,-820.43 603.35,-820.43 603.35,-787.63 579.35,-787.63"/>
-<text xml:space="preserve" text-anchor="start" x="587.46" y="-800.83" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="606.35,-787.63 606.35,-820.43 717.37,-820.43 717.37,-787.63 606.35,-787.63"/>
-<text xml:space="preserve" text-anchor="start" x="609.35" y="-798.43" font-family="Arial" font-size="14.00" fill="#c9c9c9">结束调用与取消等待</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M347.08,-614.9C445.77,-673.93 579.17,-751.64 699.86,-815 732.28,-832.02 767.05,-849.33 801.1,-865.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="799.59,-867.97 807.49,-868.86 801.87,-863.24 799.59,-867.97"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="479.38,-780.84 479.38,-813.64 503.38,-813.64 503.38,-780.84 479.38,-780.84"/>
+<text xml:space="preserve" text-anchor="start" x="487.48" y="-794.04" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">0</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="506.38,-780.84 506.38,-813.64 617.4,-813.64 617.4,-780.84 506.38,-780.84"/>
+<text xml:space="preserve" text-anchor="start" x="509.38" y="-791.64" font-family="Arial" font-size="14.00" fill="#c9c9c9">结束调用与取消等待</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.75,-566.84C606.66,-585.44 736.07,-607.33 847.33,-626.16"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="846.87,-628.74 854.71,-627.41 847.75,-623.57 846.87,-628.74"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="567.68,-609.18 567.68,-641.98 591.68,-641.98 591.68,-609.18 567.68,-609.18"/>
-<text xml:space="preserve" text-anchor="start" x="575.79" y="-622.38" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="594.68,-609.18 594.68,-641.98 729.04,-641.98 729.04,-609.18 594.68,-609.18"/>
-<text xml:space="preserve" text-anchor="start" x="597.68" y="-619.98" font-family="Arial" font-size="14.00" fill="#c9c9c9">释放派生关联与转换资源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.88,-560.47C502.42,-579.43 633.67,-603.02 747.32,-623.44"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="746.74,-626 754.58,-624.74 747.66,-620.83 746.74,-626"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="467.71,-604.85 467.71,-637.65 491.71,-637.65 491.71,-604.85 467.71,-604.85"/>
+<text xml:space="preserve" text-anchor="start" x="475.82" y="-618.05" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">1</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="494.71,-604.85 494.71,-637.65 629.07,-637.65 629.07,-604.85 494.71,-604.85"/>
+<text xml:space="preserve" text-anchor="start" x="497.71" y="-615.65" font-family="Arial" font-size="14.00" fill="#c9c9c9">释放派生关联与转换资源</text>
 </g>
 <!-- logic&#45;&gt;entities -->
 <g id="edge3" class="edge">
 <title>logic&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M496.75,-483.16C598.53,-465.94 717.03,-445.89 822.35,-428.07"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="822.55,-430.7 829.51,-426.86 821.68,-425.52 822.55,-430.7"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="585.19,-472.75 585.19,-505.55 609.19,-505.55 609.19,-472.75 585.19,-472.75"/>
-<text xml:space="preserve" text-anchor="start" x="593.29" y="-485.95" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="612.19,-472.75 612.19,-505.55 711.54,-505.55 711.54,-472.75 612.19,-472.75"/>
-<text xml:space="preserve" text-anchor="start" x="615.19" y="-483.55" font-family="Arial" font-size="14.00" fill="#c9c9c9">释放文件派生快照</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M396.88,-489.53C494.84,-471.93 614.96,-450.34 722.6,-431"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="722.75,-433.65 729.66,-429.74 721.82,-428.48 722.75,-433.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="485.21,-481.1 485.21,-513.9 509.21,-513.9 509.21,-481.1 485.21,-481.1"/>
+<text xml:space="preserve" text-anchor="start" x="493.32" y="-494.3" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">2</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="512.21,-481.1 512.21,-513.9 611.56,-513.9 611.56,-481.1 512.21,-481.1"/>
+<text xml:space="preserve" text-anchor="start" x="515.21" y="-491.9" font-family="Arial" font-size="14.00" fill="#c9c9c9">释放文件派生快照</text>
 </g>
 <!-- logic&#45;&gt;files -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M415.58,-435.07C524.28,-376.82 669.76,-299.99 799.83,-235 833.32,-218.27 869.08,-200.91 903.92,-184.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="904.87,-186.72 910.51,-181.12 902.61,-181.98 904.87,-186.72"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="559.89,-362.94 559.89,-395.74 583.89,-395.74 583.89,-362.94 559.89,-362.94"/>
-<text xml:space="preserve" text-anchor="start" x="568" y="-376.14" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="586.89,-362.94 586.89,-395.74 736.83,-395.74 736.83,-362.94 586.89,-362.94"/>
-<text xml:space="preserve" text-anchor="start" x="589.89" y="-373.74" font-family="Arial" font-size="14.00" fill="#c9c9c9">关闭唯一监听与 IO Scope</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M347.08,-435.1C445.77,-376.07 579.17,-298.36 699.86,-235 732.28,-217.98 767.05,-200.67 801.1,-184.21"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="801.87,-186.76 807.49,-181.14 799.59,-182.03 801.87,-186.76"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="459.92,-368.87 459.92,-401.67 483.92,-401.67 483.92,-368.87 459.92,-368.87"/>
+<text xml:space="preserve" text-anchor="start" x="468.03" y="-382.07" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">3</text>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="486.92,-368.87 486.92,-401.67 636.86,-401.67 636.86,-368.87 486.92,-368.87"/>
+<text xml:space="preserve" text-anchor="start" x="489.92" y="-379.67" font-family="Arial" font-size="14.00" fill="#c9c9c9">关闭唯一监听与 IO Scope</text>
 </g>
 </g>
 </svg>
@@ -10231,8 +11237,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- diagnostics&#45;&gt;logic -->
 <g id="edge12" class="edge">
 <title>diagnostics&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2362.49,-1009.74C2384.82,-967.49 2409.83,-915.65 2427,-866.8 2504.75,-645.58 2552.57,-373.24 2574.25,-229.95"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2576.79,-230.66 2575.31,-222.85 2571.6,-229.88 2576.79,-230.66"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2368.97,-1009.66C2393.65,-967.72 2420.96,-916.15 2439,-866.8 2519.31,-647.14 2560.24,-373.9 2577.54,-230.12"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2580.11,-230.76 2578.39,-223 2574.89,-230.14 2580.11,-230.76"/>
 </g>
 <!-- diagnostics&#45;&gt;lint -->
 <g id="edge9" class="edge">
@@ -10253,10 +11259,10 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- diagnostics&#45;&gt;semantic -->
 <g id="edge11" class="edge">
 <title>diagnostics&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2294.61,-1009.79C2271.24,-890.38 2229.8,-678.73 2205.43,-554.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2208.01,-553.76 2203.99,-546.91 2202.86,-554.77 2208.01,-553.76"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2265.62,-765.4 2265.62,-788.2 2399.98,-788.2 2399.98,-765.4 2265.62,-765.4"/>
-<text xml:space="preserve" text-anchor="start" x="2268.62" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已装配的零件上下文</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2299.87,-1010.04C2285.57,-910.64 2259.71,-744.84 2228,-604 2224.3,-587.56 2219.89,-570.24 2215.34,-553.45"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2217.97,-553.1 2213.46,-546.56 2212.91,-554.48 2217.97,-553.1"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2277.57,-765.4 2277.57,-788.2 2411.93,-788.2 2411.93,-765.4 2277.57,-765.4"/>
+<text xml:space="preserve" text-anchor="start" x="2280.57" y="-771.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已装配的零件上下文</text>
 </g>
 <!-- lint&#45;&gt;logic -->
 <g id="edge13" class="edge">
@@ -10277,10 +11283,10 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- entities&#45;&gt;semantic -->
 <g id="edge20" class="edge">
 <title>entities&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1748,-686.87C1829.11,-643.93 1926.45,-592.4 2008.75,-548.83"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2009.86,-551.21 2015.26,-545.38 2007.4,-546.57 2009.86,-551.21"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1901.17,-604 1901.17,-626.8 1977.18,-626.8 1977.18,-604 1901.17,-604"/>
-<text xml:space="preserve" text-anchor="start" x="1904.17" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">快照语义装配</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1739.23,-686.94C1788.21,-659.97 1842.41,-630.47 1892.49,-604 1926.96,-585.78 1963.9,-566.69 1999.54,-548.49"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2000.39,-551.01 2005.88,-545.26 1998.01,-546.33 2000.39,-551.01"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1892.49,-604 1892.49,-626.8 2205,-626.8 2205,-604 1892.49,-604"/>
+<text xml:space="preserve" text-anchor="start" x="1895.49" y="-609.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档</text>
 </g>
 <!-- entities&#45;&gt;files -->
 <g id="edge19" class="edge">
@@ -10306,222 +11312,230 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="5628pt" height="1235pt"
- viewBox="0.00 0.00 5628.00 1235.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1220.05)">
+<svg width="6161pt" height="1236pt"
+ viewBox="0.00 0.00 6161.00 1236.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1221.25)">
 <g id="clust1" class="cluster">
 <title>cluster_conversion</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="8,-583.8 8,-865 1244,-865 1244,-583.8 8,-583.8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-852.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">仅缓存状态的转换服务</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="3326,-585 3326,-866.2 4562,-866.2 4562,-585 3326,-585"/>
+<text xml:space="preserve" text-anchor="start" x="3334" y="-853.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">仅缓存状态的转换服务</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_entities</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="2573,-261 2573,-1197 5056,-1197 5056,-261 2573,-261"/>
-<text xml:space="preserve" text-anchor="start" x="2581" y="-1184.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">第二层：工程实体</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-261 8,-1198.2 2492,-1198.2 2492,-261 8,-261"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-1185.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">第二层：工程实体</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_analysis</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1281,-591.8 1281,-857 2073,-857 2073,-591.8 1281,-591.8"/>
-<text xml:space="preserve" text-anchor="start" x="1289" y="-844.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">纯符号表与调用图</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="4346,-269 4346,-534.2 5138,-534.2 5138,-269 4346,-269"/>
+<text xml:space="preserve" text-anchor="start" x="4354" y="-521.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">纯符号表与调用图</text>
 </g>
 <!-- ts -->
 <g id="node1" class="node">
 <title>ts</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="568.11,-803.8 47.89,-803.8 47.89,-623.8 568.11,-623.8 568.11,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="214.65" y="-743.8" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="153.8" y="-720.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
-<text xml:space="preserve" text-anchor="start" x="67.95" y="-702.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="122.12" y="-684.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
-<text xml:space="preserve" text-anchor="start" x="176.72" y="-666.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4522.11,-805 4001.89,-805 4001.89,-625 4522.11,-625 4522.11,-805"/>
+<text xml:space="preserve" text-anchor="start" x="4168.65" y="-745" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="4107.8" y="-722" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
+<text xml:space="preserve" text-anchor="start" x="4021.95" y="-704" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="4076.12" y="-686" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
+<text xml:space="preserve" text-anchor="start" x="4130.72" y="-668" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
 </g>
 <!-- html -->
 <g id="node2" class="node">
 <title>html</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1203.61,-803.8 678.39,-803.8 678.39,-623.8 1203.61,-623.8 1203.61,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="793.74" y="-752.8" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="758.85" y="-729.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
-<text xml:space="preserve" text-anchor="start" x="698.45" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
-<text xml:space="preserve" text-anchor="start" x="745.96" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
-<text xml:space="preserve" text-anchor="start" x="722.2" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
-<text xml:space="preserve" text-anchor="start" x="847.63" y="-657.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3891.61,-805 3366.39,-805 3366.39,-625 3891.61,-625 3891.61,-805"/>
+<text xml:space="preserve" text-anchor="start" x="3481.74" y="-754" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="3446.85" y="-731" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
+<text xml:space="preserve" text-anchor="start" x="3386.45" y="-713" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
+<text xml:space="preserve" text-anchor="start" x="3433.96" y="-695" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
+<text xml:space="preserve" text-anchor="start" x="3410.2" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
+<text xml:space="preserve" text-anchor="start" x="3535.63" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
 </g>
 <!-- script_sources -->
 <g id="node3" class="node">
 <title>script_sources</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4904.86,-1135.8 4387.14,-1135.8 4387.14,-955.8 4904.86,-955.8 4904.86,-1135.8"/>
-<text xml:space="preserve" text-anchor="start" x="4579.32" y="-1057.8" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本来源批量读取</text>
-<text xml:space="preserve" text-anchor="start" x="4407.2" y="-1034.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">在同一实体许可和逻辑快照下读取选定的内联与仓库来源；复用 BeScript 解析器交付</text>
-<text xml:space="preserve" text-anchor="start" x="4473.05" y="-1016.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">AST 及原字节。交付前统一复核正文、清单和伴生身份修订。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2340.86,-1137 1823.14,-1137 1823.14,-957 2340.86,-957 2340.86,-1137"/>
+<text xml:space="preserve" text-anchor="start" x="2015.32" y="-1059" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本来源批量读取</text>
+<text xml:space="preserve" text-anchor="start" x="1843.2" y="-1036" font-family="Arial" font-size="15.00" fill="#bfdbfe">在同一实体许可和逻辑快照下读取选定的内联与仓库来源；复用 BeScript 解析器交付</text>
+<text xml:space="preserve" text-anchor="start" x="1909.05" y="-1018" font-family="Arial" font-size="15.00" fill="#bfdbfe">AST 及原字节。交付前统一复核正文、清单和伴生身份修订。</text>
 </g>
 <!-- assembly -->
 <g id="node4" class="node">
 <title>assembly</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5016.12,-803.8 4275.88,-803.8 4275.88,-623.8 5016.12,-623.8 5016.12,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="4554.32" y="-725.8" font-family="Arial" font-size="20.00" fill="#eff6ff">逻辑来源与单次归属装配</text>
-<text xml:space="preserve" text-anchor="start" x="4460.1" y="-702.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">LogicalEntitySources 按格式声明读取来源；EntityAssembly</text>
-<text xml:space="preserve" text-anchor="start" x="4295.93" y="-684.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">私有拥有同次实体、诊断和归属集合，通过实体目录声明登记父级并生成最终快照，查询仅交付只读集合，不跨快照保留状态。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2452.12,-805 1711.88,-805 1711.88,-625 2452.12,-625 2452.12,-805"/>
+<text xml:space="preserve" text-anchor="start" x="1990.32" y="-727" font-family="Arial" font-size="20.00" fill="#eff6ff">逻辑来源与单次归属装配</text>
+<text xml:space="preserve" text-anchor="start" x="1896.1" y="-704" font-family="Arial" font-size="15.00" fill="#bfdbfe">LogicalEntitySources 按格式声明读取来源；EntityAssembly</text>
+<text xml:space="preserve" text-anchor="start" x="1731.93" y="-686" font-family="Arial" font-size="15.00" fill="#bfdbfe">私有拥有同次实体、诊断和归属集合，通过实体目录声明登记父级并生成最终快照，查询仅交付只读集合，不跨快照保留状态。</text>
 </g>
 <!-- refresh -->
 <g id="node5" class="node">
 <title>refresh</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3702.9,-1135.8 2675.1,-1135.8 2675.1,-955.8 3702.9,-955.8 3702.9,-1135.8"/>
-<text xml:space="preserve" text-anchor="start" x="3113.99" y="-1084.8" font-family="Arial" font-size="20.00" fill="#eff6ff">显式重读与基准交付</text>
-<text xml:space="preserve" text-anchor="start" x="3158.99" y="-1061.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Host</text>
-<text xml:space="preserve" text-anchor="start" x="2695.15" y="-1043.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">传入的精确路径批次，在与提交共享的单次串行许可内分类源与派生路径、重读源目录并取得同次语义基准，一并交付派生路径及实际更新删除标识；派生目录事件保留目录范围供</text>
-<text xml:space="preserve" text-anchor="start" x="3094.4" y="-1025.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Views 计算受影响产物。重读 IO</text>
-<text xml:space="preserve" text-anchor="start" x="2882.69" y="-1007.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">失败后由后续源事件或业务读取触发共享的完整重建，以最后成功发布的逻辑快照与重建结果计算实际变化并交</text>
-<text xml:space="preserve" text-anchor="start" x="3173.58" y="-989.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1538.9,-1137 511.1,-1137 511.1,-957 1538.9,-957 1538.9,-1137"/>
+<text xml:space="preserve" text-anchor="start" x="949.99" y="-1086" font-family="Arial" font-size="20.00" fill="#eff6ff">显式重读与基准交付</text>
+<text xml:space="preserve" text-anchor="start" x="994.99" y="-1063" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Host</text>
+<text xml:space="preserve" text-anchor="start" x="531.15" y="-1045" font-family="Arial" font-size="15.00" fill="#bfdbfe">传入的精确路径批次，在与提交共享的单次串行许可内分类源与派生路径、重读源目录并取得同次语义基准，一并交付派生路径及实际更新删除标识；派生目录事件保留目录范围供</text>
+<text xml:space="preserve" text-anchor="start" x="930.4" y="-1027" font-family="Arial" font-size="15.00" fill="#bfdbfe">Views 计算受影响产物。重读 IO</text>
+<text xml:space="preserve" text-anchor="start" x="718.69" y="-1009" font-family="Arial" font-size="15.00" fill="#bfdbfe">失败后由后续源事件或业务读取触发共享的完整重建，以最后成功发布的逻辑快照与重建结果计算实际变化并交</text>
+<text xml:space="preserve" text-anchor="start" x="1009.58" y="-991" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host</text>
 </g>
 <!-- transaction -->
 <g id="node6" class="node">
 <title>transaction</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3765.41,-803.8 2612.59,-803.8 2612.59,-623.8 3765.41,-623.8 3765.41,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="3130.66" y="-734.8" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
-<text xml:space="preserve" text-anchor="start" x="3083.53" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
-<text xml:space="preserve" text-anchor="start" x="2632.64" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
-<text xml:space="preserve" text-anchor="start" x="2983.96" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1601.41,-805 448.59,-805 448.59,-625 1601.41,-625 1601.41,-805"/>
+<text xml:space="preserve" text-anchor="start" x="966.66" y="-736" font-family="Arial" font-size="20.00" fill="#eff6ff">提交与实际重读</text>
+<text xml:space="preserve" text-anchor="start" x="919.53" y="-713" font-family="Arial" font-size="15.00" fill="#bfdbfe">接受 Editing 的唯一 EntityChange</text>
+<text xml:space="preserve" text-anchor="start" x="468.64" y="-695" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向</text>
+<text xml:space="preserve" text-anchor="start" x="819.96" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。</text>
 </g>
 <!-- state -->
 <g id="node7" class="node">
 <title>state</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3471.61,-481 2906.39,-481 2906.39,-301 3471.61,-301 3471.61,-481"/>
-<text xml:space="preserve" text-anchor="start" x="3122.32" y="-412" font-family="Arial" font-size="20.00" fill="#eff6ff">文件派生实体快照</text>
-<text xml:space="preserve" text-anchor="start" x="2939.79" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；MST 持有文件派生快照和不可变逻辑快照，提供快照替换、读取及</text>
-<text xml:space="preserve" text-anchor="start" x="3170.25" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">GUID</text>
-<text xml:space="preserve" text-anchor="start" x="2926.45" y="-353" font-family="Arial" font-size="15.00" fill="#bfdbfe">身份查询。重读、语义装配、完整基准读取与派生文件发布由实体服务编排，不进入状态容器。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1307.61,-481 742.39,-481 742.39,-301 1307.61,-301 1307.61,-481"/>
+<text xml:space="preserve" text-anchor="start" x="958.32" y="-412" font-family="Arial" font-size="20.00" fill="#eff6ff">文件派生实体快照</text>
+<text xml:space="preserve" text-anchor="start" x="775.79" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；MST 持有文件派生快照和不可变逻辑快照，提供快照替换、读取及</text>
+<text xml:space="preserve" text-anchor="start" x="1006.25" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">GUID</text>
+<text xml:space="preserve" text-anchor="start" x="762.45" y="-353" font-family="Arial" font-size="15.00" fill="#bfdbfe">身份查询。重读、语义装配、完整基准读取与派生文件发布由实体服务编排，不进入状态容器。</text>
 </g>
 <!-- logic -->
 <g id="node8" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2040.87,-803.8 1313.13,-803.8 1313.13,-623.8 2040.87,-623.8 2040.87,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="1635.33" y="-734.8" font-family="Arial" font-size="20.00" fill="#eff6ff">纯分析计算</text>
-<text xml:space="preserve" text-anchor="start" x="1583.64" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费实体快照、第一层 LocalAst</text>
-<text xml:space="preserve" text-anchor="start" x="1333.18" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的</text>
-<text xml:space="preserve" text-anchor="start" x="1559.48" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">SDK 文档准备，不读取文件、不持有状态</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5105.87,-481 4378.13,-481 4378.13,-301 5105.87,-301 5105.87,-481"/>
+<text xml:space="preserve" text-anchor="start" x="4700.33" y="-412" font-family="Arial" font-size="20.00" fill="#eff6ff">纯分析计算</text>
+<text xml:space="preserve" text-anchor="start" x="4648.64" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费实体快照、第一层 LocalAst</text>
+<text xml:space="preserve" text-anchor="start" x="4398.18" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的</text>
+<text xml:space="preserve" text-anchor="start" x="4624.48" y="-353" font-family="Arial" font-size="15.00" fill="#bfdbfe">SDK 文档准备，不读取文件、不持有状态</text>
 </g>
 <!-- editing -->
 <g id="node9" class="node">
 <title>editing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1214.46,-1135.8 667.54,-1135.8 667.54,-955.8 1214.46,-955.8 1214.46,-1135.8"/>
-<text xml:space="preserve" text-anchor="start" x="907.66" y="-1075.8" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
-<text xml:space="preserve" text-anchor="start" x="687.6" y="-1052.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
-<text xml:space="preserve" text-anchor="start" x="810.94" y="-1034.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
-<text xml:space="preserve" text-anchor="start" x="702.2" y="-1016.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
-<text xml:space="preserve" text-anchor="start" x="759.71" y="-998.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4278.46,-1137 3731.54,-1137 3731.54,-957 4278.46,-957 4278.46,-1137"/>
+<text xml:space="preserve" text-anchor="start" x="3971.66" y="-1077" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
+<text xml:space="preserve" text-anchor="start" x="3751.6" y="-1054" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
+<text xml:space="preserve" text-anchor="start" x="3874.94" y="-1036" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
+<text xml:space="preserve" text-anchor="start" x="3766.2" y="-1018" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
+<text xml:space="preserve" text-anchor="start" x="3823.71" y="-1000" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
 </g>
 <!-- change_plan -->
 <g id="node10" class="node">
 <title>change_plan</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2533.34,-1135.8 1434.66,-1135.8 1434.66,-955.8 2533.34,-955.8 2533.34,-1135.8"/>
-<text xml:space="preserve" text-anchor="start" x="1925.66" y="-1084.8" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
-<text xml:space="preserve" text-anchor="start" x="1881.47" y="-1061.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="1454.72" y="-1043.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
-<text xml:space="preserve" text-anchor="start" x="1874.38" y="-1025.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
-<text xml:space="preserve" text-anchor="start" x="1861.05" y="-1007.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
-<text xml:space="preserve" text-anchor="start" x="1734.36" y="-989.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
-</g>
-<!-- refresh_1 -->
-<g id="node11" class="node">
-<title>refresh_1</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5598.35,-481 5095.65,-481 5095.65,-301 5598.35,-301 5598.35,-481"/>
-<text xml:space="preserve" text-anchor="start" x="5296.99" y="-430" font-family="Arial" font-size="20.00" fill="#eff6ff">唯一派生刷新</text>
-<text xml:space="preserve" text-anchor="start" x="5115.7" y="-407" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views</text>
-<text xml:space="preserve" text-anchor="start" x="5122.78" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="5137.34" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0</text>
-<text xml:space="preserve" text-anchor="start" x="5163.21" y="-353" font-family="Arial" font-size="15.00" fill="#bfdbfe">和组合根字体及后端调用 Preview，再将同次 PNG 交回 Views</text>
-<text xml:space="preserve" text-anchor="start" x="5159.87" y="-335" font-family="Arial" font-size="15.00" fill="#bfdbfe">嵌入展示壳并经实体发布或纠偏。Views 维护成功发布的 Canvas</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6131.34,-805 5032.66,-805 5032.66,-625 6131.34,-625 6131.34,-805"/>
+<text xml:space="preserve" text-anchor="start" x="5523.66" y="-754" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="5479.47" y="-731" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="5052.72" y="-713" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
+<text xml:space="preserve" text-anchor="start" x="5472.38" y="-695" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
+<text xml:space="preserve" text-anchor="start" x="5459.05" y="-677" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
+<text xml:space="preserve" text-anchor="start" x="5332.36" y="-659" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
 </g>
 <!-- files -->
-<g id="node12" class="node">
+<g id="node11" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3496.61,-180 2881.39,-180 2881.39,0 3496.61,0 3496.61,-180"/>
-<text xml:space="preserve" text-anchor="start" x="3097.32" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="2901.44" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="2981.03" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="2987.69" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="2996.87" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3507.61,-180 2892.39,-180 2892.39,0 3507.61,0 3507.61,-180"/>
+<text xml:space="preserve" text-anchor="start" x="3108.32" y="-120" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="2912.44" y="-97" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="2992.03" y="-79" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="2998.69" y="-61" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="3007.87" y="-43" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+</g>
+<!-- refresh_1 -->
+<g id="node12" class="node">
+<title>refresh_1</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3034.35,-481 2531.65,-481 2531.65,-301 3034.35,-301 3034.35,-481"/>
+<text xml:space="preserve" text-anchor="start" x="2732.99" y="-430" font-family="Arial" font-size="20.00" fill="#eff6ff">唯一派生刷新</text>
+<text xml:space="preserve" text-anchor="start" x="2551.7" y="-407" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views</text>
+<text xml:space="preserve" text-anchor="start" x="2558.78" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="2573.34" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0</text>
+<text xml:space="preserve" text-anchor="start" x="2599.21" y="-353" font-family="Arial" font-size="15.00" fill="#bfdbfe">和组合根字体及后端调用 Preview，再将同次 PNG 交回 Views</text>
+<text xml:space="preserve" text-anchor="start" x="2595.87" y="-335" font-family="Arial" font-size="15.00" fill="#bfdbfe">嵌入展示壳并经实体发布或纠偏。Views 维护成功发布的 Canvas</text>
 </g>
 <!-- script_sources&#45;&gt;assembly -->
 <!-- assembly&#45;&gt;refresh_1 -->
 <!-- refresh&#45;&gt;transaction -->
-<g id="edge9" class="edge">
+<g id="edge10" class="edge">
 <title>refresh&#45;&gt;transaction</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3189,-955.93C3189,-912.1 3189,-859.08 3189,-813.94"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3191.63,-814.07 3189,-806.57 3186.38,-814.07 3191.63,-814.07"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3189,-873 3189,-895.8 3370.03,-895.8 3370.03,-873 3189,-873"/>
-<text xml:space="preserve" text-anchor="start" x="3192" y="-878.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">重建后核对待恢复提交的预期效果</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1025,-957.13C1025,-913.3 1025,-860.28 1025,-815.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1027.63,-815.27 1025,-807.77 1022.38,-815.27 1027.63,-815.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1025,-874.2 1025,-897 1206.03,-897 1206.03,-874.2 1025,-874.2"/>
+<text xml:space="preserve" text-anchor="start" x="1028" y="-880" font-family="Arial" font-size="14.00" fill="#c9c9c9">重建后核对待恢复提交的预期效果</text>
 </g>
 <!-- refresh&#45;&gt;state -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>refresh&#45;&gt;state</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3642.74,-955.84C3725.08,-930.61 3793.41,-900.23 3820,-865 3895.3,-765.25 3894.42,-684.2 3820,-583.8 3777.3,-526.2 3625.35,-479.05 3481.26,-445.91"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3482.19,-443.43 3474.29,-444.32 3481.02,-448.55 3482.19,-443.43"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3876.14,-702.4 3876.14,-725.2 4057.18,-725.2 4057.18,-702.4 3876.14,-702.4"/>
-<text xml:space="preserve" text-anchor="start" x="3879.14" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">比较实际重读前后的逻辑实体事实</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M511.24,-984.54C375.74,-957.27 255.37,-919.02 212.97,-866.2 134.73,-768.74 135.48,-683.06 212.97,-585 277.68,-503.1 526.73,-452.26 732.15,-423.45"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="732.45,-426.06 739.51,-422.43 731.72,-420.86 732.45,-426.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="212.97,-703.6 212.97,-726.4 394,-726.4 394,-703.6 212.97,-703.6"/>
+<text xml:space="preserve" text-anchor="start" x="215.97" y="-709.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">比较实际重读前后的逻辑实体事实</text>
 </g>
 <!-- transaction&#45;&gt;state -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>transaction&#45;&gt;state</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3189,-623.87C3189,-582.67 3189,-533.56 3189,-491.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3191.63,-491.36 3189,-483.86 3186.38,-491.36 3191.63,-491.36"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3189,-541 3189,-563.8 3428.38,-563.8 3428.38,-541 3189,-541"/>
-<text xml:space="preserve" text-anchor="start" x="3192" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">提交收尾重读实际文件并更新快照或错误结果</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1025,-625.16C1025,-583.63 1025,-534.02 1025,-491.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1027.63,-491.36 1025,-483.86 1022.38,-491.36 1027.63,-491.36"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1025,-542.2 1025,-565 1264.38,-565 1264.38,-542.2 1025,-542.2"/>
+<text xml:space="preserve" text-anchor="start" x="1028" y="-548" font-family="Arial" font-size="14.00" fill="#c9c9c9">提交收尾重读实际文件并更新快照或错误结果</text>
 </g>
 <!-- state&#45;&gt;files -->
-<g id="edge12" class="edge">
+<g id="edge13" class="edge">
 <title>state&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3189,-261C3189,-237.31 3189,-212.93 3189,-190.28"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3191.63,-190.34 3189,-182.84 3186.38,-190.34 3191.63,-190.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2930.95,-220.25 2930.95,-243.05 3189,-243.05 3189,-220.25 2930.95,-220.25"/>
-<text xml:space="preserve" text-anchor="start" x="2933.95" y="-226.05" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体层唯一业务 IO；读取与提交分别授权到文件</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1963.35,-261C2292.28,-215.79 2639.76,-168.02 2882.35,-134.67"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2882.55,-137.29 2889.62,-133.67 2881.83,-132.09 2882.55,-137.29"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2197.19,-193.38 2197.19,-216.18 2455.23,-216.18 2455.23,-193.38 2197.19,-193.38"/>
+<text xml:space="preserve" text-anchor="start" x="2200.19" y="-199.18" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体层唯一业务 IO；读取与提交分别授权到文件</text>
 </g>
 <!-- editing&#45;&gt;ts -->
 <g id="edge2" class="edge">
 <title>editing&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M770.53,-955.93C683,-910.3 576.38,-854.72 487.58,-808.42"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="489.04,-806.22 481.18,-805.08 486.62,-810.88 489.04,-806.22"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="643.48,-873 643.48,-895.8 852.51,-895.8 852.51,-873 643.48,-873"/>
-<text xml:space="preserve" text-anchor="start" x="646.48" y="-878.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对当前视图并复用 fromTs 反向转换</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4074.21,-957.13C4108.92,-912.56 4151.03,-858.5 4186.56,-812.86"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4188.49,-814.66 4191.03,-807.13 4184.35,-811.43 4188.49,-814.66"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4133.5,-874.2 4133.5,-897 4342.53,-897 4342.53,-874.2 4133.5,-874.2"/>
+<text xml:space="preserve" text-anchor="start" x="4136.5" y="-880" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对当前视图并复用 fromTs 反向转换</text>
 </g>
 <!-- editing&#45;&gt;html -->
 <g id="edge3" class="edge">
 <title>editing&#45;&gt;html</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M941,-955.93C941,-912.1 941,-859.08 941,-813.94"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="943.63,-814.07 941,-806.57 938.38,-814.07 943.63,-814.07"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="941,-873 941,-895.8 1219.28,-895.8 1219.28,-873 941,-873"/>
-<text xml:space="preserve" text-anchor="start" x="944" y="-878.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复核独立 Canvas 视图并反向转换编辑后的 HTML</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3892.28,-957.14C3868.37,-937.66 3843.49,-916.9 3820.72,-897 3789.9,-870.06 3757.22,-839.86 3727.74,-811.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3729.76,-810.26 3722.51,-807 3726.14,-814.07 3729.76,-810.26"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3820.72,-874.2 3820.72,-897 4099,-897 4099,-874.2 3820.72,-874.2"/>
+<text xml:space="preserve" text-anchor="start" x="3823.72" y="-880" font-family="Arial" font-size="14.00" fill="#c9c9c9">复核独立 Canvas 视图并反向转换编辑后的 HTML</text>
 </g>
 <!-- editing&#45;&gt;transaction -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>editing&#45;&gt;transaction</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1214.21,-965.29C1348.62,-929.94 1513.79,-892.07 1664.63,-873 1760.64,-860.87 2003.53,-872.51 2100,-865 2272.02,-851.6 2458.35,-828.94 2627.43,-805.22"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2627.71,-807.83 2634.77,-804.19 2626.98,-802.63 2627.71,-807.83"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1664.63,-873 1664.63,-895.8 1834,-895.8 1834,-873 1664.63,-873"/>
-<text xml:space="preserve" text-anchor="start" x="1667.63" y="-878.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体提交、重读及工程恢复</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3731.59,-1030.47C3201.11,-999.46 2049.83,-927.53 1657,-866.2 1561.85,-851.34 1459.86,-829.69 1366.19,-807.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1366.83,-804.88 1358.92,-805.69 1365.61,-809.98 1366.83,-804.88"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1894.46,-874.2 1894.46,-897 2063.83,-897 2063.83,-874.2 1894.46,-874.2"/>
+<text xml:space="preserve" text-anchor="start" x="1897.46" y="-880" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体提交、重读及工程恢复</text>
 </g>
 <!-- editing&#45;&gt;logic -->
-<g id="edge4" class="edge">
+<g id="edge5" class="edge">
 <title>editing&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1139.2,-955.93C1241.39,-910.11 1365.95,-854.27 1469.45,-807.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1470.23,-810.39 1476,-804.92 1468.08,-805.6 1470.23,-810.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1309,-873 1309,-895.8 1490.03,-895.8 1490.03,-873 1309,-873"/>
-<text xml:space="preserve" text-anchor="start" x="1312" y="-878.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对原始与候选的符号和调用诊断</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4278.25,-1016.98C4387.24,-992.58 4506.22,-947.88 4589,-866.2 4690.61,-765.95 4724.8,-597.93 4736.26,-491.15"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4738.87,-491.43 4737.03,-483.7 4733.65,-490.89 4738.87,-491.43"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4720.64,-703.6 4720.64,-726.4 4901.67,-726.4 4901.67,-703.6 4720.64,-703.6"/>
+<text xml:space="preserve" text-anchor="start" x="4723.64" y="-709.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对原始与候选的符号和调用诊断</text>
 </g>
 <!-- editing&#45;&gt;change_plan -->
 <g id="edge1" class="edge">
 <title>editing&#45;&gt;change_plan</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1214.35,-1045.8C1279.57,-1045.8 1351.53,-1045.8 1424.49,-1045.8"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1424.26,-1048.43 1431.76,-1045.8 1424.26,-1043.18 1424.26,-1048.43"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1269.05,-1048.8 1269.05,-1071.6 1380.07,-1071.6 1380.07,-1048.8 1269.05,-1048.8"/>
-<text xml:space="preserve" text-anchor="start" x="1272.05" y="-1054.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">统一变更计划与候选</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4278.13,-1000.24C4437.96,-972.5 4643.4,-935.18 4825,-897 4953.43,-870 5093.36,-837.43 5217.59,-807.41"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5218.03,-810.01 5224.71,-805.69 5216.8,-804.91 5218.03,-810.01"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4928.46,-874.2 4928.46,-897 5202.84,-897 5202.84,-874.2 4928.46,-874.2"/>
+<text xml:space="preserve" text-anchor="start" x="4931.46" y="-880" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付同次快照、分析及读取基准，取得统一实体操作</text>
+</g>
+<!-- editing&#45;&gt;files -->
+<g id="edge4" class="edge">
+<title>editing&#45;&gt;files</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3731.55,-1008.52C3558.55,-978.97 3356.98,-931.75 3299,-866.2 3131.49,-676.83 3155.39,-352.39 3180.8,-189.87"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3183.32,-190.69 3181.92,-182.87 3178.14,-189.86 3183.32,-190.69"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3173.04,-542.2 3173.04,-565 3365.74,-565 3365.74,-542.2 3173.04,-542.2"/>
+<text xml:space="preserve" text-anchor="start" x="3176.04" y="-548" font-family="Arial" font-size="14.00" fill="#c9c9c9">保留编辑失败的错误对象和原始原因</text>
 </g>
 <!-- change_plan&#45;&gt;logic -->
-<g id="edge6" class="edge">
+<g id="edge7" class="edge">
 <title>change_plan&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1926.54,-956.04C1907.04,-928.36 1884.28,-898.44 1861,-873 1841.41,-851.59 1819.05,-830.25 1796.81,-810.49"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1798.59,-808.56 1791.23,-805.57 1795.12,-812.5 1798.59,-808.56"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1879.85,-873 1879.85,-895.8 1990.87,-895.8 1990.87,-873 1879.85,-873"/>
-<text xml:space="preserve" text-anchor="start" x="1882.85" y="-878.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读符号表与调用图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5349.96,-625.05C5236.02,-581.37 5098.82,-528.78 4983.61,-484.62"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4984.72,-482.23 4976.77,-482 4982.84,-487.13 4984.72,-482.23"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5187.19,-542.2 5187.19,-565 5298.21,-565 5298.21,-542.2 5187.19,-542.2"/>
+<text xml:space="preserve" text-anchor="start" x="5190.19" y="-548" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读符号表与调用图</text>
 </g>
 </g>
 </svg>
@@ -10536,28 +11550,28 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1142.85)">
 <g id="clust1" class="cluster">
 <title>cluster_host</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="172.13,-613.6 172.13,-878.8 732.13,-878.8 732.13,-613.6 172.13,-613.6"/>
-<text xml:space="preserve" text-anchor="start" x="180.13" y="-865.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="272.13,-613.6 272.13,-878.8 732.13,-878.8 732.13,-613.6 272.13,-613.6"/>
+<text xml:space="preserve" text-anchor="start" x="280.13" y="-865.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
 </g>
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="700.58,-825.6 203.68,-825.6 203.68,-645.6 700.58,-645.6 700.58,-825.6"/>
-<text xml:space="preserve" text-anchor="start" x="362.11" y="-756.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="273.73" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="223.74" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="334.6" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="700.59,-825.6 303.67,-825.6 303.67,-645.6 700.59,-645.6 700.59,-825.6"/>
+<text xml:space="preserve" text-anchor="start" x="412.11" y="-756.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="323.73" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="405.01" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="345.85" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- plugin -->
 <g id="node2" class="node">
 <title>plugin</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1169,-1127.8 671.25,-1127.8 671.25,-947.8 1169,-947.8 1169,-1127.8"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1157.74,-1127.8 682.52,-1127.8 682.52,-947.8 1157.74,-947.8 1157.74,-1127.8"/>
 <text xml:space="preserve" text-anchor="start" x="798.97" y="-1076.8" font-family="Arial" font-size="20.00" fill="#eff6ff">VSCode 宿主与 Effect 组合根</text>
 <text xml:space="preserve" text-anchor="start" x="809.27" y="-1053.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">绑定原生配置、webview 与同一 Host</text>
 <text xml:space="preserve" text-anchor="start" x="750.93" y="-1035.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">生命周期；组件经具名入口获取和关闭，调用方以 try/finally</text>
-<text xml:space="preserve" text-anchor="start" x="691.31" y="-1017.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="723.83" y="-999.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示</text>
-<text xml:space="preserve" text-anchor="start" x="734.26" y="-981.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。</text>
+<text xml:space="preserve" text-anchor="start" x="710.07" y="-1017.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber</text>
+<text xml:space="preserve" text-anchor="start" x="733" y="-999.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="702.58" y="-981.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给</text>
 </g>
 <!-- preview -->
 <g id="node3" class="node">
@@ -10592,24 +11606,24 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic&#45;&gt;preview -->
 <g id="edge3" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M467.56,-646.02C476.54,-616.43 490.69,-585.29 512.94,-562.8 538.16,-537.31 601.01,-510.16 669.97,-486.11"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="670.65,-488.65 676.88,-483.73 668.94,-483.69 670.65,-488.65"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M489.38,-645.87C489.73,-616.94 495.42,-586.27 512.94,-562.8 534.87,-533.43 599.04,-504.85 670.13,-480.7"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="670.6,-483.31 676.87,-478.44 668.93,-478.34 670.6,-483.31"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="512.94,-562.8 512.94,-585.6 837.13,-585.6 837.13,-562.8 512.94,-562.8"/>
 <text xml:space="preserve" text-anchor="start" x="515.94" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令</text>
 </g>
 <!-- logic&#45;&gt;entities -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M395.52,-645.67C371.44,-603.84 345.32,-552.35 329.5,-502.8 296.46,-399.26 283.48,-274.9 278.39,-190.13"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="281.01,-190.09 277.96,-182.75 275.77,-190.39 281.01,-190.09"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M419.11,-645.69C385.85,-605.06 350.5,-554.52 329.5,-502.8 288.42,-401.62 276.91,-276.05 274.37,-190.34"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="276.99,-190.29 274.18,-182.86 271.75,-190.43 276.99,-190.29"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="329.5,-401.4 329.5,-424.2 624.13,-424.2 624.13,-401.4 329.5,-401.4"/>
 <text xml:space="preserve" text-anchor="start" x="332.5" y="-407.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 主动重读实体；WorkspaceServices 读取状态</text>
 </g>
 <!-- plugin&#45;&gt;logic -->
 <g id="edge1" class="edge">
 <title>plugin&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M781.61,-947.95C724.2,-911.12 657.52,-868.35 599.23,-830.96"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="600.97,-828.96 593.24,-827.12 598.14,-833.38 600.97,-828.96"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M796.41,-947.95C745.34,-911.27 686.07,-868.7 634.16,-831.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="635.97,-829.49 628.35,-827.25 632.91,-833.76 635.97,-829.49"/>
 </g>
 <!-- plugin&#45;&gt;preview -->
 <g id="edge2" class="edge">
@@ -10766,48 +11780,48 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="1905pt" height="1171pt"
- viewBox="0.00 0.00 1905.00 1171.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1156.25)">
+<svg width="2133pt" height="1198pt"
+ viewBox="0.00 0.00 2133.00 1198.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1183.45)">
 <g id="clust1" class="cluster">
 <title>cluster_conversion</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="442.09,-868 442.09,-1133.2 1208.09,-1133.2 1208.09,-868 442.09,-868"/>
-<text xml:space="preserve" text-anchor="start" x="450.09" y="-1120.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">三层纯转换设计</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="869.09,-895.2 869.09,-1160.4 1635.09,-1160.4 1635.09,-895.2 869.09,-895.2"/>
+<text xml:space="preserve" text-anchor="start" x="877.09" y="-1147.5" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">三层纯转换设计</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_context</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="520.09,-568 520.09,-833.2 974.09,-833.2 974.09,-568 520.09,-568"/>
-<text xml:space="preserve" text-anchor="start" x="528.09" y="-820.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">零件上下文层</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="742.09,-593 742.09,-858.2 1196.09,-858.2 1196.09,-593 742.09,-593"/>
+<text xml:space="preserve" text-anchor="start" x="750.09" y="-845.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">零件上下文层</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_ast</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="1237.09,-268 1237.09,-533.2 1691.09,-533.2 1691.09,-268 1237.09,-268"/>
-<text xml:space="preserve" text-anchor="start" x="1245.09" y="-520.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">局部 AST 层</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="1103.09,-290.8 1103.09,-556 1557.09,-556 1557.09,-290.8 1103.09,-290.8"/>
+<text xml:space="preserve" text-anchor="start" x="1111.09" y="-543.1" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">局部 AST 层</text>
 </g>
 <!-- second -->
 <g id="node1" class="node">
 <title>second</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1176.46,-1080 473.72,-1080 473.72,-900 1176.46,-900 1176.46,-1080"/>
-<text xml:space="preserve" text-anchor="start" x="688.94" y="-1029" font-family="Arial" font-size="20.00" fill="#eff6ff">Context 与官方 TS AST 业务转换</text>
-<text xml:space="preserve" text-anchor="start" x="692.96" y="-1006" font-family="Arial" font-size="15.00" fill="#bfdbfe">Issue 46 的实现归属：DeviceTsConverter</text>
-<text xml:space="preserve" text-anchor="start" x="656.7" y="-988" font-family="Arial" font-size="15.00" fill="#bfdbfe">组合零件外壳、全局变量与组，单向调用 MethodMapping</text>
-<text xml:space="preserve" text-anchor="start" x="628.79" y="-970" font-family="Arial" font-size="15.00" fill="#bfdbfe">完成方法来源、签名、可见性及正文双向映射；变量、调用和 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="722.14" y="-952" font-family="Arial" font-size="15.00" fill="#bfdbfe">各由所属映射负责。仅消费 Context</text>
-<text xml:space="preserve" text-anchor="start" x="493.78" y="-934" font-family="Arial" font-size="15.00" fill="#bfdbfe">与显式语义输入，不读取工程或缓存；可接受第三层传入的同身份官方方法节点以避免重复生成，不持有缓存或失效规则</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1603.46,-1107.2 900.72,-1107.2 900.72,-927.2 1603.46,-927.2 1603.46,-1107.2"/>
+<text xml:space="preserve" text-anchor="start" x="1115.94" y="-1056.2" font-family="Arial" font-size="20.00" fill="#eff6ff">Context 与官方 TS AST 业务转换</text>
+<text xml:space="preserve" text-anchor="start" x="1119.96" y="-1033.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">Issue 46 的实现归属：DeviceTsConverter</text>
+<text xml:space="preserve" text-anchor="start" x="1083.7" y="-1015.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">组合零件外壳、全局变量与组，单向调用 MethodMapping</text>
+<text xml:space="preserve" text-anchor="start" x="1055.79" y="-997.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">完成方法来源、签名、可见性及正文双向映射；变量、调用和 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="1149.14" y="-979.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">各由所属映射负责。仅消费 Context</text>
+<text xml:space="preserve" text-anchor="start" x="920.78" y="-961.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">与显式语义输入，不读取工程或缓存；可接受第三层传入的同身份官方方法节点以避免重复生成，不持有缓存或失效规则</text>
 </g>
 <!-- device_context -->
 <g id="node2" class="node">
 <title>device_context</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="942.18,-780 552,-780 552,-600 942.18,-600 942.18,-780"/>
-<text xml:space="preserve" text-anchor="start" x="613.73" y="-693" font-family="Arial" font-size="20.00" fill="#eff6ff">全局变量、零件元数据与零件上下文</text>
-<text xml:space="preserve" text-anchor="start" x="572.06" y="-670" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载调用方提供的变量、元数据和脚本关联；不现场查询工程。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1164.18,-805 774,-805 774,-625 1164.18,-625 1164.18,-805"/>
+<text xml:space="preserve" text-anchor="start" x="835.73" y="-718" font-family="Arial" font-size="20.00" fill="#eff6ff">全局变量、零件元数据与零件上下文</text>
+<text xml:space="preserve" text-anchor="start" x="794.06" y="-695" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载调用方提供的变量、元数据和脚本关联；不现场查询工程。</text>
 </g>
 <!-- local_ast -->
 <g id="node3" class="node">
 <title>local_ast</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1659.18,-480 1269,-480 1269,-300 1659.18,-300 1659.18,-480"/>
-<text xml:space="preserve" text-anchor="start" x="1425.19" y="-393" font-family="Arial" font-size="20.00" fill="#eff6ff">局部 AST</text>
-<text xml:space="preserve" text-anchor="start" x="1289.06" y="-370" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载局部脚本语句与源码布局；不保存跨工程身份或进程缓存。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1525.18,-502.8 1135,-502.8 1135,-322.8 1525.18,-322.8 1525.18,-502.8"/>
+<text xml:space="preserve" text-anchor="start" x="1291.19" y="-415.8" font-family="Arial" font-size="20.00" fill="#eff6ff">局部 AST</text>
+<text xml:space="preserve" text-anchor="start" x="1155.06" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">承载局部脚本语句与源码布局；不保存跨工程身份或进程缓存。</text>
 </g>
 <!-- tests -->
 <g id="node4" class="node">
@@ -10826,76 +11840,84 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic -->
 <g id="node6" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1481.79,-780 1052.39,-780 1052.39,-600 1481.79,-600 1481.79,-780"/>
-<text xml:space="preserve" text-anchor="start" x="1217.08" y="-693" font-family="Arial" font-size="20.00" fill="#eff6ff">四向格式转换</text>
-<text xml:space="preserve" text-anchor="start" x="1072.45" y="-670" font-family="Arial" font-size="15.00" fill="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2102.79,-180 1673.39,-180 1673.39,0 2102.79,0 2102.79,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1838.08" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">四向格式转换</text>
+<text xml:space="preserve" text-anchor="start" x="1693.45" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">以 Canvas 节点为中心的纯计算。Base64 是原版旧数据兼容格式。</text>
 </g>
 <!-- bescript -->
 <g id="node7" class="node">
 <title>bescript</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1874.68,-180 1459.5,-180 1459.5,0 1874.68,0 1874.68,-180"/>
-<text xml:space="preserve" text-anchor="start" x="1592.07" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">BEScript 内部格式</text>
-<text xml:space="preserve" text-anchor="start" x="1479.55" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">约束文本、AST 和 TS 转换的保真行为；不承担 Host 生命周期。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1537.68,-180 1122.5,-180 1122.5,0 1537.68,0 1537.68,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1255.07" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">BEScript 内部格式</text>
+<text xml:space="preserve" text-anchor="start" x="1142.55" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">约束文本、AST 和 TS 转换的保真行为；不承担 Host 生命周期。</text>
 </g>
 <!-- second&#45;&gt;device_context -->
-<g id="edge3" class="edge">
+<g id="edge2" class="edge">
 <title>second&#45;&gt;device_context</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M801.9,-900.4C792.79,-865.58 782.29,-825.47 772.93,-789.73"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="775.53,-789.3 771.09,-782.7 770.45,-790.62 775.53,-789.3"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1168.33,-927.35C1134.18,-891.12 1094.61,-849.15 1059.78,-812.2"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1062.01,-810.74 1054.96,-807.09 1058.19,-814.34 1062.01,-810.74"/>
 </g>
 <!-- second&#45;&gt;local_ast -->
-<g id="edge4" class="edge">
+<g id="edge3" class="edge">
 <title>second&#45;&gt;local_ast</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1176.07,-953.59C1331.39,-929.96 1489.69,-892.1 1537.09,-833.2 1615.43,-735.87 1566.77,-586.67 1519.62,-488.96"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1522.05,-487.96 1516.39,-482.38 1517.34,-490.27 1522.05,-487.96"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1263.6,-927.31C1277.94,-816.6 1302.35,-628.01 1317.27,-512.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1319.85,-513.34 1318.21,-505.56 1314.64,-512.66 1319.85,-513.34"/>
 </g>
 <!-- second&#45;&gt;logic_1 -->
 <g id="edge5" class="edge">
 <title>second&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M558.13,-900.07C532.54,-881.72 509.91,-859.67 493.09,-833.2 359.81,-623.43 545.61,-335.59 663.31,-187.57"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="665.03,-189.62 667.67,-182.12 660.93,-186.34 665.03,-189.62"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M900.94,-947.32C815.64,-923.22 741.32,-893.26 715.09,-858.2 567.35,-660.72 649.85,-348 706.98,-189.73"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="709.39,-190.79 709.49,-182.84 704.46,-188.99 709.39,-190.79"/>
 </g>
 <!-- second&#45;&gt;logic -->
-<g id="edge2" class="edge">
+<g id="edge4" class="edge">
 <title>second&#45;&gt;logic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M956.81,-900.2C1010.3,-864.13 1072.18,-822.41 1126.55,-785.76"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1127.94,-787.98 1132.69,-781.61 1125.01,-783.63 1127.94,-787.98"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1465.47,-927.42C1497.42,-907.85 1528.01,-884.84 1553.09,-858.2 1737.44,-662.35 1830.32,-348.73 1867.64,-189.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1870.19,-190.58 1869.34,-182.68 1865.08,-189.39 1870.19,-190.58"/>
 </g>
 <!-- second&#45;&gt;bescript -->
 <g id="edge6" class="edge">
 <title>second&#45;&gt;bescript</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1176.33,-959.27C1365.21,-936.22 1573.06,-897.1 1641.09,-833.2 1816.1,-668.81 1750.25,-350.84 1701.35,-189.72"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1703.91,-189.1 1699.19,-182.7 1698.89,-190.64 1703.91,-189.1"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1321.25,-927.31C1338.39,-904.9 1356.57,-880.79 1373.09,-858.2 1469.8,-725.99 1522.69,-707.87 1584.09,-556 1633.56,-433.65 1620.61,-394.36 1631.09,-262.8 1631.89,-252.7 1636.43,-248.61 1631.09,-240 1610.55,-206.92 1580.25,-180.95 1546.67,-160.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1548,-158.39 1540.2,-156.87 1545.35,-162.92 1548,-158.39"/>
 </g>
 <!-- device_context&#45;&gt;local_ast -->
 <g id="edge7" class="edge">
 <title>device_context&#45;&gt;local_ast</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M918.52,-600.13C944.47,-588.41 971.21,-577.27 997.09,-568 1059.08,-545.8 1078.71,-554.28 1141.09,-533.2 1182.82,-519.1 1226.59,-501.7 1267.96,-483.97"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1268.96,-486.4 1274.81,-481.02 1266.88,-481.58 1268.96,-486.4"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1075.94,-625.15C1119.77,-588.7 1170.6,-546.42 1215.24,-509.31"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1216.79,-511.43 1220.88,-504.62 1213.43,-507.4 1216.79,-511.43"/>
 </g>
 <!-- device_context&#45;&gt;logic_1 -->
 <g id="edge8" class="edge">
 <title>device_context&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M747.09,-600.12C747.09,-490.48 747.09,-304.62 747.09,-190.37"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="749.72,-190.41 747.09,-182.91 744.47,-190.41 749.72,-190.41"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M915.29,-625C904.78,-605.62 894.44,-584.94 886.09,-565 833.52,-439.53 792.73,-287.54 769.3,-190.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="771.88,-189.58 767.58,-182.89 766.77,-190.8 771.88,-189.58"/>
 </g>
 <!-- device_context&#45;&gt;bescript -->
 <g id="edge9" class="edge">
 <title>device_context&#45;&gt;bescript</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M825.57,-600.41C912.05,-507.23 1059,-361.41 1210.09,-268 1283.89,-222.37 1371.42,-185.01 1450.02,-156.57"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1450.54,-159.17 1456.71,-154.17 1448.76,-154.23 1450.54,-159.17"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M974.86,-625.11C984.37,-534.57 1009.53,-393.29 1076.09,-290.8 1101.98,-250.93 1138.55,-215.57 1175.9,-186.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1177.18,-188.43 1181.49,-181.76 1173.96,-184.29 1177.18,-188.43"/>
 </g>
 <!-- local_ast&#45;&gt;logic_1 -->
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>local_ast&#45;&gt;logic_1</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1269.11,-307.96C1176.81,-269.6 1066.1,-223.59 970.43,-183.83"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="971.66,-181.49 963.72,-181.04 969.64,-186.34 971.66,-181.49"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1168.47,-322.87C1090.51,-279.97 996.98,-228.5 917.86,-184.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="919.26,-182.74 911.43,-181.43 916.73,-187.34 919.26,-182.74"/>
+</g>
+<!-- local_ast&#45;&gt;logic -->
+<g id="edge10" class="edge">
+<title>local_ast&#45;&gt;logic</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1484.78,-322.87C1559.47,-279.92 1649.11,-228.39 1724.88,-184.83"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1725.76,-187.35 1730.96,-181.34 1723.15,-182.8 1725.76,-187.35"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1625.82,-240 1625.82,-262.8 1725.17,-262.8 1725.17,-240 1625.82,-240"/>
+<text xml:space="preserve" text-anchor="start" x="1628.82" y="-245.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享内联文本标记</text>
 </g>
 <!-- local_ast&#45;&gt;bescript -->
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>local_ast&#45;&gt;bescript</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1524.45,-300.4C1548.47,-265.14 1576.19,-224.44 1600.77,-188.36"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1602.86,-189.95 1604.91,-182.28 1598.52,-187 1602.86,-189.95"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1330.09,-322.87C1330.09,-281.67 1330.09,-232.56 1330.09,-190.17"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1332.72,-190.36 1330.09,-182.86 1327.47,-190.36 1332.72,-190.36"/>
 </g>
 <!-- tests&#45;&gt;logic_1 -->
 <g id="edge1" class="edge">
@@ -10916,8 +11938,8 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1552.85)">
 <g id="clust1" class="cluster">
 <title>cluster_host</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="739,-1264.6 739,-1529.8 1299,-1529.8 1299,-1264.6 739,-1264.6"/>
-<text xml:space="preserve" text-anchor="start" x="747" y="-1516.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="789,-1264.6 789,-1529.8 1249,-1529.8 1249,-1264.6 789,-1264.6"/>
+<text xml:space="preserve" text-anchor="start" x="797" y="-1516.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_conversion</title>
@@ -10932,11 +11954,11 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1267.45,-1476.6 770.55,-1476.6 770.55,-1296.6 1267.45,-1296.6 1267.45,-1476.6"/>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1217.46,-1476.6 820.54,-1476.6 820.54,-1296.6 1217.46,-1296.6 1217.46,-1476.6"/>
 <text xml:space="preserve" text-anchor="start" x="928.98" y="-1407.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
 <text xml:space="preserve" text-anchor="start" x="840.6" y="-1384.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="790.61" y="-1366.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="901.48" y="-1348.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<text xml:space="preserve" text-anchor="start" x="921.88" y="-1366.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="862.72" y="-1348.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- ts -->
 <g id="node2" class="node">
@@ -10986,7 +12008,7 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- logic&#45;&gt;ts -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M770.62,-1345.11C648.34,-1311.28 511.54,-1249.51 437.27,-1137 393.2,-1070.24 396.94,-1026.09 437.27,-957 474.24,-893.66 534.69,-845.65 598.62,-809.83"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M820.74,-1357.69C687.72,-1327.53 521.91,-1265.21 437.27,-1137 393.2,-1070.24 396.94,-1026.09 437.27,-957 474.24,-893.66 534.69,-845.65 598.62,-809.83"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="599.71,-812.23 605.01,-806.32 597.17,-807.63 599.71,-812.23"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="437.27,-1035.6 437.27,-1058.4 714,-1058.4 714,-1035.6 437.27,-1035.6"/>
 <text xml:space="preserve" text-anchor="start" x="440.27" y="-1041.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配；缓存由视图驱动</text>
@@ -11147,862 +12169,894 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="10682pt" height="3093pt"
- viewBox="0.00 0.00 10682.00 3093.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="12609pt" height="3093pt"
+ viewBox="0.00 0.00 12609.00 3093.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 3078.45)">
 <!-- pi_plugin -->
 <g id="node1" class="node">
 <title>pi_plugin</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="616.35,-3063.4 133.65,-3063.4 133.65,-2883.4 616.35,-2883.4 616.35,-3063.4"/>
-<text xml:space="preserve" text-anchor="start" x="279.98" y="-2985.4" font-family="Arial" font-size="20.00" fill="#eff6ff">Pi 官方扩展适配（搁置）</text>
-<text xml:space="preserve" text-anchor="start" x="204.14" y="-2962.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">只保留 Pi 进程内扩展、memory Host、回环 HTTP MCP</text>
-<text xml:space="preserve" text-anchor="start" x="153.71" y="-2944.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">及结果交付的架构参考。Pi 集成搁置，排除在主要任务、发布和验收范围之外。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2128.35,-3063.4 1645.65,-3063.4 1645.65,-2883.4 2128.35,-2883.4 2128.35,-3063.4"/>
+<text xml:space="preserve" text-anchor="start" x="1791.98" y="-2985.4" font-family="Arial" font-size="20.00" fill="#eff6ff">Pi 官方扩展适配（搁置）</text>
+<text xml:space="preserve" text-anchor="start" x="1716.14" y="-2962.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">只保留 Pi 进程内扩展、memory Host、回环 HTTP MCP</text>
+<text xml:space="preserve" text-anchor="start" x="1665.71" y="-2944.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">及结果交付的架构参考。Pi 集成搁置，排除在主要任务、发布和验收范围之外。</text>
 </g>
 <!-- host -->
 <g id="node2" class="node">
 <title>host</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4389.1,-2740.6 3848.9,-2740.6 3848.9,-2560.6 4389.1,-2560.6 4389.1,-2740.6"/>
-<text xml:space="preserve" text-anchor="start" x="4070.66" y="-2662.6" font-family="Arial" font-size="20.00" fill="#eff6ff">工作区 Host</text>
-<text xml:space="preserve" text-anchor="start" x="3868.95" y="-2639.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">拥有单工作区服务生命周期、共享装配与受控入口；领域事实由实体服务提供。共享文件和</text>
-<text xml:space="preserve" text-anchor="start" x="3896.01" y="-2621.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 测试资源由 test_support 单独承载，供各现役测试主动持有和释放。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5134.1,-2740.6 4593.9,-2740.6 4593.9,-2560.6 5134.1,-2560.6 5134.1,-2740.6"/>
+<text xml:space="preserve" text-anchor="start" x="4815.66" y="-2662.6" font-family="Arial" font-size="20.00" fill="#eff6ff">工作区 Host</text>
+<text xml:space="preserve" text-anchor="start" x="4613.95" y="-2639.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">拥有单工作区服务生命周期、共享装配与受控入口；领域事实由实体服务提供。共享文件和</text>
+<text xml:space="preserve" text-anchor="start" x="4641.01" y="-2621.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 测试资源由 test_support 单独承载，供各现役测试主动持有和释放。</text>
 </g>
 <!-- mcp -->
 <g id="node3" class="node">
 <title>mcp</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3957.51,-2417.8 3416.49,-2417.8 3416.49,-2237.8 3957.51,-2237.8 3957.51,-2417.8"/>
-<text xml:space="preserve" text-anchor="start" x="3628.66" y="-2339.8" font-family="Arial" font-size="20.00" fill="#eff6ff">MCP 协议接入</text>
-<text xml:space="preserve" text-anchor="start" x="3443.62" y="-2316.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的</text>
-<text xml:space="preserve" text-anchor="start" x="3436.54" y="-2298.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3148.51,-2417.8 2607.49,-2417.8 2607.49,-2237.8 3148.51,-2237.8 3148.51,-2417.8"/>
+<text xml:space="preserve" text-anchor="start" x="2819.66" y="-2339.8" font-family="Arial" font-size="20.00" fill="#eff6ff">MCP 协议接入</text>
+<text xml:space="preserve" text-anchor="start" x="2634.62" y="-2316.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的</text>
+<text xml:space="preserve" text-anchor="start" x="2627.54" y="-2298.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。</text>
 </g>
 <!-- config -->
 <g id="node4" class="node">
 <title>config</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="993.09,-1772.2 652.91,-1772.2 652.91,-1592.2 993.09,-1592.2 993.09,-1772.2"/>
-<text xml:space="preserve" text-anchor="start" x="747.99" y="-1685.2" font-family="Arial" font-size="20.00" fill="#eff6ff">配置来源抽象与实现</text>
-<text xml:space="preserve" text-anchor="start" x="672.97" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义只读配置来源合同；默认值由前端原生配置声明。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="505.09,-1772.2 164.91,-1772.2 164.91,-1592.2 505.09,-1592.2 505.09,-1772.2"/>
+<text xml:space="preserve" text-anchor="start" x="259.99" y="-1685.2" font-family="Arial" font-size="20.00" fill="#eff6ff">配置来源抽象与实现</text>
+<text xml:space="preserve" text-anchor="start" x="184.97" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">定义只读配置来源合同；默认值由前端原生配置声明。</text>
 </g>
 <!-- language_tests -->
 <g id="node5" class="node">
 <title>language_tests</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7375.61,-3063.4 6900.39,-3063.4 6900.39,-2883.4 7375.61,-2883.4 7375.61,-3063.4"/>
-<text xml:space="preserve" text-anchor="start" x="7071.32" y="-2976.4" font-family="Arial" font-size="20.00" fill="#eff6ff">语言查询合同测试</text>
-<text xml:space="preserve" text-anchor="start" x="6920.45" y="-2953.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">真实实体与诊断 Layer 装配，验证缺少 SDK 时的请求保真及源工程零写入。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="10348.61,-3063.4 9873.39,-3063.4 9873.39,-2883.4 10348.61,-2883.4 10348.61,-3063.4"/>
+<text xml:space="preserve" text-anchor="start" x="10044.32" y="-2976.4" font-family="Arial" font-size="20.00" fill="#eff6ff">语言查询合同测试</text>
+<text xml:space="preserve" text-anchor="start" x="9893.45" y="-2953.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">真实实体与诊断 Layer 装配，验证缺少 SDK 时的请求保真及源工程零写入。</text>
 </g>
 <!-- language -->
 <g id="node6" class="node">
 <title>language</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8615.67,-2417.8 7560.33,-2417.8 7560.33,-2237.8 8615.67,-2237.8 8615.67,-2417.8"/>
-<text xml:space="preserve" text-anchor="start" x="8037.99" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">语言查询业务</text>
-<text xml:space="preserve" text-anchor="start" x="7600.4" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义</text>
-<text xml:space="preserve" text-anchor="start" x="7580.38" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP</text>
-<text xml:space="preserve" text-anchor="start" x="7875.46" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="9680.67,-2417.8 8625.33,-2417.8 8625.33,-2237.8 9680.67,-2237.8 9680.67,-2417.8"/>
+<text xml:space="preserve" text-anchor="start" x="9102.99" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">语言查询业务</text>
+<text xml:space="preserve" text-anchor="start" x="8665.4" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义</text>
+<text xml:space="preserve" text-anchor="start" x="8645.38" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP</text>
+<text xml:space="preserve" text-anchor="start" x="8940.46" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。</text>
 </g>
 <!-- view_service -->
 <g id="node7" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5110.11,-2095 4609.89,-2095 4609.89,-1915 5110.11,-1915 5110.11,-2095"/>
-<text xml:space="preserve" text-anchor="start" x="4768.32" y="-2035" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="4629.95" y="-2012" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="4695.38" y="-1994" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="4645.38" y="-1976" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="4709.97" y="-1958" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="11101.11,-2095 10600.89,-2095 10600.89,-1915 11101.11,-1915 11101.11,-2095"/>
+<text xml:space="preserve" text-anchor="start" x="10759.32" y="-2035" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="10620.95" y="-2012" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="10686.38" y="-1994" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="10636.38" y="-1976" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="10700.97" y="-1958" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- diagnostics -->
 <g id="node8" class="node">
 <title>diagnostics</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7788.03,-1772.2 7361.97,-1772.2 7361.97,-1592.2 7788.03,-1592.2 7788.03,-1772.2"/>
-<text xml:space="preserve" text-anchor="start" x="7541.66" y="-1703.2" font-family="Arial" font-size="20.00" fill="#eff6ff">诊断业务</text>
-<text xml:space="preserve" text-anchor="start" x="7382.03" y="-1680.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint</text>
-<text xml:space="preserve" text-anchor="start" x="7387.45" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host</text>
-<text xml:space="preserve" text-anchor="start" x="7531.24" y="-1644.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有编译程序。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8547.03,-1772.2 8120.97,-1772.2 8120.97,-1592.2 8547.03,-1592.2 8547.03,-1772.2"/>
+<text xml:space="preserve" text-anchor="start" x="8300.66" y="-1703.2" font-family="Arial" font-size="20.00" fill="#eff6ff">诊断业务</text>
+<text xml:space="preserve" text-anchor="start" x="8141.03" y="-1680.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint</text>
+<text xml:space="preserve" text-anchor="start" x="8146.45" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host</text>
+<text xml:space="preserve" text-anchor="start" x="8290.24" y="-1644.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有编译程序。</text>
 </g>
 <!-- conversion -->
 <g id="node9" class="node">
 <title>conversion</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4429.36,-1772.2 3876.64,-1772.2 3876.64,-1592.2 4429.36,-1592.2 4429.36,-1772.2"/>
-<text xml:space="preserve" text-anchor="start" x="4069.65" y="-1685.2" font-family="Arial" font-size="20.00" fill="#eff6ff">仅缓存状态的转换服务</text>
-<text xml:space="preserve" text-anchor="start" x="3896.7" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">组织共享转换缓存与完整语义输入；工程文件是唯一权威，实体层负责文件派生快照和写入。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="11290.36,-1772.2 10737.64,-1772.2 10737.64,-1592.2 11290.36,-1592.2 11290.36,-1772.2"/>
+<text xml:space="preserve" text-anchor="start" x="10930.65" y="-1685.2" font-family="Arial" font-size="20.00" fill="#eff6ff">仅缓存状态的转换服务</text>
+<text xml:space="preserve" text-anchor="start" x="10757.7" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">组织共享转换缓存与完整语义输入；工程文件是唯一权威，实体层负责文件派生快照和写入。</text>
 </g>
 <!-- entities -->
 <g id="node10" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5888.13,-1449.4 5337.87,-1449.4 5337.87,-1269.4 5888.13,-1269.4 5888.13,-1449.4"/>
-<text xml:space="preserve" text-anchor="start" x="5546.32" y="-1398.4" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="5417.97" y="-1375.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="5407.96" y="-1357.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="5357.93" y="-1339.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="5477.56" y="-1321.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="5572.15" y="-1303.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7985.13,-1449.4 7434.87,-1449.4 7434.87,-1269.4 7985.13,-1269.4 7985.13,-1449.4"/>
+<text xml:space="preserve" text-anchor="start" x="7643.32" y="-1398.4" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="7514.97" y="-1375.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="7504.96" y="-1357.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="7454.93" y="-1339.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="7574.56" y="-1321.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="7669.15" y="-1303.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- files -->
 <g id="node11" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2565.61,-1126.6 1950.39,-1126.6 1950.39,-946.6 2565.61,-946.6 2565.61,-1126.6"/>
-<text xml:space="preserve" text-anchor="start" x="2166.32" y="-1066.6" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="1970.44" y="-1043.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="2050.03" y="-1025.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="2056.69" y="-1007.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="2065.87" y="-989.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5195.61,-1126.6 4580.39,-1126.6 4580.39,-946.6 5195.61,-946.6 5195.61,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="4796.32" y="-1066.6" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="4600.44" y="-1043.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="4680.03" y="-1025.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="4686.69" y="-1007.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="4695.87" y="-989.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
 </g>
 <!-- project_model -->
 <g id="node12" class="node">
 <title>project_model</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5527.35,-180 5094.65,-180 5094.65,0 5527.35,0 5527.35,-180"/>
-<text xml:space="preserve" text-anchor="start" x="5244.32" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">工程格式纯计算包</text>
-<text xml:space="preserve" text-anchor="start" x="5114.71" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供工程格式数据合同和纯计算；不持有 IO、Host 或实体运行状态。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7056.35,-180 6623.65,-180 6623.65,0 7056.35,0 7056.35,-180"/>
+<text xml:space="preserve" text-anchor="start" x="6773.32" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">工程格式纯计算包</text>
+<text xml:space="preserve" text-anchor="start" x="6643.71" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供工程格式数据合同和纯计算；不持有 IO、Host 或实体运行状态。</text>
 </g>
 <!-- lint_tests -->
 <g id="node13" class="node">
 <title>lint_tests</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="10121.87,-3063.4 9444.13,-3063.4 9444.13,-2883.4 10121.87,-2883.4 10121.87,-3063.4"/>
-<text xml:space="preserve" text-anchor="start" x="9699.65" y="-2985.4" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本静态检查合同测试</text>
-<text xml:space="preserve" text-anchor="start" x="9692.56" y="-2962.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">以真实解析、完整零件 Context</text>
-<text xml:space="preserve" text-anchor="start" x="9464.19" y="-2944.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">和调用分析验证规则结果、来源定位、多绑定作用域、直接及潜在递归，以独立预期与属性输入验证错误发现能力。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="12048.87,-3063.4 11371.13,-3063.4 11371.13,-2883.4 12048.87,-2883.4 12048.87,-3063.4"/>
+<text xml:space="preserve" text-anchor="start" x="11626.65" y="-2985.4" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本静态检查合同测试</text>
+<text xml:space="preserve" text-anchor="start" x="11619.56" y="-2962.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">以真实解析、完整零件 Context</text>
+<text xml:space="preserve" text-anchor="start" x="11391.19" y="-2944.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">和调用分析验证规则结果、来源定位、多绑定作用域、直接及潜在递归，以独立预期与属性输入验证错误发现能力。</text>
 </g>
 <!-- lint_test_support -->
 <g id="node14" class="node">
 <title>lint_test_support</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="9701.85,-1449.4 9174.15,-1449.4 9174.15,-1269.4 9701.85,-1269.4 9701.85,-1449.4"/>
-<text xml:space="preserve" text-anchor="start" x="9354.65" y="-1362.4" font-family="Arial" font-size="20.00" fill="#eff6ff">纯检查结构化测试输入</text>
-<text xml:space="preserve" text-anchor="start" x="9194.2" y="-1339.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="11585.85,-1449.4 11058.15,-1449.4 11058.15,-1269.4 11585.85,-1269.4 11585.85,-1449.4"/>
+<text xml:space="preserve" text-anchor="start" x="11238.65" y="-1362.4" font-family="Arial" font-size="20.00" fill="#eff6ff">纯检查结构化测试输入</text>
+<text xml:space="preserve" text-anchor="start" x="11078.2" y="-1339.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。</text>
 </g>
 <!-- lint -->
 <g id="node15" class="node">
 <title>lint</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8684.62,-1126.6 7969.38,-1126.6 7969.38,-946.6 8684.62,-946.6 8684.62,-1126.6"/>
-<text xml:space="preserve" text-anchor="start" x="8251.99" y="-1057.6" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本静态检查纯计算</text>
-<text xml:space="preserve" text-anchor="start" x="8135.7" y="-1034.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整</text>
-<text xml:space="preserve" text-anchor="start" x="8249.04" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context，CallGraphLint</text>
-<text xml:space="preserve" text-anchor="start" x="7989.43" y="-998.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="9682.62,-1126.6 8967.38,-1126.6 8967.38,-946.6 9682.62,-946.6 9682.62,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="9249.99" y="-1057.6" font-family="Arial" font-size="20.00" fill="#eff6ff">脚本静态检查纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="9133.7" y="-1034.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整</text>
+<text xml:space="preserve" text-anchor="start" x="9247.04" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context，CallGraphLint</text>
+<text xml:space="preserve" text-anchor="start" x="8987.43" y="-998.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。</text>
 </g>
 <!-- script -->
 <g id="node16" class="node">
 <title>script</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6509.68,-481 6000.32,-481 6000.32,-301 6509.68,-301 6509.68,-481"/>
-<text xml:space="preserve" text-anchor="start" x="6179.98" y="-403" font-family="Arial" font-size="20.00" fill="#eff6ff">BEScript 纯计算包</text>
-<text xml:space="preserve" text-anchor="start" x="6020.37" y="-380" font-family="Arial" font-size="15.00" fill="#bfdbfe">数据合同与三层纯转换设计分开登记；纯转换函数不读取工程或拥有跨请求缓存，TS</text>
-<text xml:space="preserve" text-anchor="start" x="6123.72" y="-362" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图转换服务持有缓存状态并传入完整语义依据</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="10338.68,-481 9829.32,-481 9829.32,-301 10338.68,-301 10338.68,-481"/>
+<text xml:space="preserve" text-anchor="start" x="10008.98" y="-403" font-family="Arial" font-size="20.00" fill="#eff6ff">BEScript 纯计算包</text>
+<text xml:space="preserve" text-anchor="start" x="9849.37" y="-380" font-family="Arial" font-size="15.00" fill="#bfdbfe">数据合同与三层纯转换设计分开登记；纯转换函数不读取工程或拥有跨请求缓存，TS</text>
+<text xml:space="preserve" text-anchor="start" x="9952.72" y="-362" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图转换服务持有缓存状态并传入完整语义依据</text>
 </g>
 <!-- assets -->
 <g id="node17" class="node">
 <title>assets</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2343.38,-2417.8 1590.62,-2417.8 1590.62,-2237.8 2343.38,-2237.8 2343.38,-2417.8"/>
-<text xml:space="preserve" text-anchor="start" x="1891.99" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">生成任务与候选选择</text>
-<text xml:space="preserve" text-anchor="start" x="1913.64" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有 Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="1610.68" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由</text>
-<text xml:space="preserve" text-anchor="start" x="1893.23" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 的工程提交链执行。</text>
-</g>
-<!-- editing -->
-<g id="node18" class="node">
-<title>editing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5526.46,-2417.8 4979.54,-2417.8 4979.54,-2237.8 5526.46,-2237.8 5526.46,-2417.8"/>
-<text xml:space="preserve" text-anchor="start" x="5219.66" y="-2357.8" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
-<text xml:space="preserve" text-anchor="start" x="4999.6" y="-2334.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
-<text xml:space="preserve" text-anchor="start" x="5122.94" y="-2316.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
-<text xml:space="preserve" text-anchor="start" x="5014.2" y="-2298.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
-<text xml:space="preserve" text-anchor="start" x="5071.71" y="-2280.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
-</g>
-<!-- invocations -->
-<g id="node19" class="node">
-<title>invocations</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4869.19,-2417.8 4314.81,-2417.8 4314.81,-2237.8 4869.19,-2237.8 4869.19,-2417.8"/>
-<text xml:space="preserve" text-anchor="start" x="4533.66" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">调用记录与取消</text>
-<text xml:space="preserve" text-anchor="start" x="4394.86" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope</text>
-<text xml:space="preserve" text-anchor="start" x="4334.86" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生</text>
-<text xml:space="preserve" text-anchor="start" x="4370.7" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。</text>
-</g>
-<!-- preview -->
-<g id="node20" class="node">
-<title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6117.51,-2417.8 5636.49,-2417.8 5636.49,-2237.8 6117.51,-2237.8 6117.51,-2417.8"/>
-<text xml:space="preserve" text-anchor="start" x="5806.98" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="5656.54" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="5674.03" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="5658.21" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
-</g>
-<!-- asset_generation -->
-<g id="node21" class="node">
-<title>asset_generation</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1351.04,-2095 874.96,-2095 874.96,-1915 1351.04,-1915 1351.04,-2095"/>
-<text xml:space="preserve" text-anchor="start" x="1037.99" y="-2035" font-family="Arial" font-size="20.00" fill="#eff6ff">生成能力与远端执行</text>
-<text xml:space="preserve" text-anchor="start" x="900.46" y="-2012" font-family="Arial" font-size="15.00" fill="#bfdbfe">能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生</text>
-<text xml:space="preserve" text-anchor="start" x="983.36" y="-1994" font-family="Arial" font-size="15.00" fill="#bfdbfe">graph。Toolkit 侧复用 Node.js、Effect 和</text>
-<text xml:space="preserve" text-anchor="start" x="895.02" y="-1976" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地</text>
-<text xml:space="preserve" text-anchor="start" x="1077.58" y="-1958" font-family="Arial" font-size="15.00" fill="#bfdbfe">ComfyUI。</text>
-</g>
-<!-- asset_processing -->
-<g id="node22" class="node">
-<title>asset_processing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2260.86,-2095 1683.14,-2095 1683.14,-1915 2260.86,-1915 2260.86,-2095"/>
-<text xml:space="preserve" text-anchor="start" x="1896.99" y="-2017" font-family="Arial" font-size="20.00" fill="#eff6ff">产物校验与切片预览</text>
-<text xml:space="preserve" text-anchor="start" x="1703.2" y="-1994" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费具名的候选文件组及其验收要求，交付实际解码和测量结果。九宫格预览按显式参数装配现有</text>
-<text xml:space="preserve" text-anchor="start" x="1836.95" y="-1976" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument 并复用 CPU renderer。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4011.38,-2417.8 3258.62,-2417.8 3258.62,-2237.8 4011.38,-2237.8 4011.38,-2417.8"/>
+<text xml:space="preserve" text-anchor="start" x="3559.99" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">生成任务与候选选择</text>
+<text xml:space="preserve" text-anchor="start" x="3581.64" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="3278.68" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由</text>
+<text xml:space="preserve" text-anchor="start" x="3561.23" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 的工程提交链执行。</text>
 </g>
 <!-- asset_candidates -->
-<g id="node23" class="node">
+<g id="node18" class="node">
 <title>asset_candidates</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3336.65,-2095 2371.35,-2095 2371.35,-1915 3336.65,-1915 3336.65,-2095"/>
-<text xml:space="preserve" text-anchor="start" x="2795.66" y="-2008" font-family="Arial" font-size="20.00" fill="#eff6ff">工程外字节暂存</text>
-<text xml:space="preserve" text-anchor="start" x="2391.41" y="-1985" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1466.65,-2417.8 501.35,-2417.8 501.35,-2237.8 1466.65,-2237.8 1466.65,-2417.8"/>
+<text xml:space="preserve" text-anchor="start" x="925.66" y="-2330.8" font-family="Arial" font-size="20.00" fill="#eff6ff">工程外字节暂存</text>
+<text xml:space="preserve" text-anchor="start" x="521.41" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。</text>
+</g>
+<!-- editing -->
+<g id="node19" class="node">
+<title>editing</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6530.46,-2417.8 5983.54,-2417.8 5983.54,-2237.8 6530.46,-2237.8 6530.46,-2417.8"/>
+<text xml:space="preserve" text-anchor="start" x="6223.66" y="-2357.8" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
+<text xml:space="preserve" text-anchor="start" x="6003.6" y="-2334.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
+<text xml:space="preserve" text-anchor="start" x="6126.94" y="-2316.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
+<text xml:space="preserve" text-anchor="start" x="6018.2" y="-2298.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
+<text xml:space="preserve" text-anchor="start" x="6075.71" y="-2280.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
+</g>
+<!-- invocations -->
+<g id="node20" class="node">
+<title>invocations</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2131.19,-2417.8 1576.81,-2417.8 1576.81,-2237.8 2131.19,-2237.8 2131.19,-2417.8"/>
+<text xml:space="preserve" text-anchor="start" x="1795.66" y="-2348.8" font-family="Arial" font-size="20.00" fill="#eff6ff">调用记录与取消</text>
+<text xml:space="preserve" text-anchor="start" x="1656.86" y="-2325.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope</text>
+<text xml:space="preserve" text-anchor="start" x="1596.86" y="-2307.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生</text>
+<text xml:space="preserve" text-anchor="start" x="1632.7" y="-2289.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。</text>
+</g>
+<!-- preview -->
+<g id="node21" class="node">
+<title>preview</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5198.51,-1772.2 4717.49,-1772.2 4717.49,-1592.2 5198.51,-1592.2 5198.51,-1772.2"/>
+<text xml:space="preserve" text-anchor="start" x="4887.98" y="-1703.2" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="4737.54" y="-1680.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="4755.03" y="-1662.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="4739.21" y="-1644.2" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+</g>
+<!-- asset_generation -->
+<g id="node22" class="node">
+<title>asset_generation</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2589.04,-2095 2112.96,-2095 2112.96,-1915 2589.04,-1915 2589.04,-2095"/>
+<text xml:space="preserve" text-anchor="start" x="2275.99" y="-2035" font-family="Arial" font-size="20.00" fill="#eff6ff">生成能力与远端执行</text>
+<text xml:space="preserve" text-anchor="start" x="2138.46" y="-2012" font-family="Arial" font-size="15.00" fill="#bfdbfe">能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生</text>
+<text xml:space="preserve" text-anchor="start" x="2221.36" y="-1994" font-family="Arial" font-size="15.00" fill="#bfdbfe">graph。Toolkit 侧复用 Node.js、Effect 和</text>
+<text xml:space="preserve" text-anchor="start" x="2133.02" y="-1976" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地</text>
+<text xml:space="preserve" text-anchor="start" x="2315.58" y="-1958" font-family="Arial" font-size="15.00" fill="#bfdbfe">ComfyUI。</text>
+</g>
+<!-- asset_processing -->
+<g id="node23" class="node">
+<title>asset_processing</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3961.11,-2095 3320.89,-2095 3320.89,-1915 3961.11,-1915 3961.11,-2095"/>
+<text xml:space="preserve" text-anchor="start" x="3524.31" y="-2017" font-family="Arial" font-size="20.00" fill="#eff6ff">贴图合成、产物校验与切片预览</text>
+<text xml:space="preserve" text-anchor="start" x="3340.94" y="-1994" font-family="Arial" font-size="15.00" fill="#bfdbfe">按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有</text>
+<text xml:space="preserve" text-anchor="start" x="3505.95" y="-1976" font-family="Arial" font-size="15.00" fill="#bfdbfe">CanvasDocument 并复用 CPU renderer。</text>
 </g>
 <!-- semantic -->
 <g id="node24" class="node">
 <title>semantic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6289.52,-1126.6 5818.48,-1126.6 5818.48,-946.6 6289.52,-946.6 6289.52,-1126.6"/>
-<text xml:space="preserve" text-anchor="start" x="6020.66" y="-1075.6" font-family="Arial" font-size="20.00" fill="#eff6ff">语义装配</text>
-<text xml:space="preserve" text-anchor="start" x="5838.95" y="-1052.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON</text>
-<text xml:space="preserve" text-anchor="start" x="5921.89" y="-1034.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">校验原始签名、参数及枚举成员显示名、Notes</text>
-<text xml:space="preserve" text-anchor="start" x="5952.72" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">和零件类型。SemanticAssembly</text>
-<text xml:space="preserve" text-anchor="start" x="5838.53" y="-998.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context</text>
-<text xml:space="preserve" text-anchor="start" x="5946.89" y="-980.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">和转换依据。复用既有身份、Context</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7731.52,-1126.6 7260.48,-1126.6 7260.48,-946.6 7731.52,-946.6 7731.52,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="7462.66" y="-1075.6" font-family="Arial" font-size="20.00" fill="#eff6ff">语义装配</text>
+<text xml:space="preserve" text-anchor="start" x="7280.95" y="-1052.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON</text>
+<text xml:space="preserve" text-anchor="start" x="7363.89" y="-1034.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">校验原始签名、参数及枚举成员显示名、Notes</text>
+<text xml:space="preserve" text-anchor="start" x="7394.72" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">和零件类型。SemanticAssembly</text>
+<text xml:space="preserve" text-anchor="start" x="7280.53" y="-998.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context</text>
+<text xml:space="preserve" text-anchor="start" x="7388.89" y="-980.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">和转换依据。复用既有身份、Context</text>
 </g>
 <!-- analysis -->
 <g id="node25" class="node">
 <title>analysis</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="7531.44,-803.8 6964.56,-803.8 6964.56,-623.8 7531.44,-623.8 7531.44,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="7181.32" y="-734.8" font-family="Arial" font-size="20.00" fill="#eff6ff">纯符号表与调用图</text>
-<text xml:space="preserve" text-anchor="start" x="7154.64" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">基于实体快照、第一层 LocalAst</text>
-<text xml:space="preserve" text-anchor="start" x="6984.61" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层</text>
-<text xml:space="preserve" text-anchor="start" x="7188.81" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context 或转换依据</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="8346.44,-803.8 7779.56,-803.8 7779.56,-623.8 8346.44,-623.8 8346.44,-803.8"/>
+<text xml:space="preserve" text-anchor="start" x="7996.32" y="-734.8" font-family="Arial" font-size="20.00" fill="#eff6ff">纯符号表与调用图</text>
+<text xml:space="preserve" text-anchor="start" x="7969.64" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">基于实体快照、第一层 LocalAst</text>
+<text xml:space="preserve" text-anchor="start" x="7799.61" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层</text>
+<text xml:space="preserve" text-anchor="start" x="8003.81" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context 或转换依据</text>
 </g>
 <!-- configuration -->
 <g id="node26" class="node">
 <title>configuration</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="10652.1,-3063.4 10231.9,-3063.4 10231.9,-2883.4 10652.1,-2883.4 10652.1,-3063.4"/>
-<text xml:space="preserve" text-anchor="start" x="10375.32" y="-2976.4" font-family="Arial" font-size="20.00" fill="#eff6ff">产品类型检查配置</text>
-<text xml:space="preserve" text-anchor="start" x="10251.96" y="-2953.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">声明产品 TypeScript 检查范围并继承根选项；不提供运行时配置。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="12579.1,-3063.4 12158.9,-3063.4 12158.9,-2883.4 12579.1,-2883.4 12579.1,-3063.4"/>
+<text xml:space="preserve" text-anchor="start" x="12302.32" y="-2976.4" font-family="Arial" font-size="20.00" fill="#eff6ff">产品类型检查配置</text>
+<text xml:space="preserve" text-anchor="start" x="12178.96" y="-2953.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">声明产品 TypeScript 检查范围并继承根选项；不提供运行时配置。</text>
 </g>
 <!-- pi_plugin&#45;&gt;host -->
 <g id="edge1" class="edge">
 <title>pi_plugin&#45;&gt;host</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M616.33,-2951.72C1280.16,-2894.84 3130.98,-2736.26 3838.81,-2675.61"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3838.88,-2678.24 3846.13,-2674.98 3838.43,-2673.01 3838.88,-2678.24"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2359.26,-2800.6 2359.26,-2823.4 2386.25,-2823.4 2386.25,-2800.6 2359.26,-2800.6"/>
-<text xml:space="preserve" text-anchor="start" x="2362.26" y="-2808.8" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2128.1,-2946.42C2674.07,-2887.59 4002.49,-2744.44 4583.81,-2681.79"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4583.83,-2684.43 4591,-2681.02 4583.27,-2679.21 4583.83,-2684.43"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3464.76,-2800.6 3464.76,-2823.4 3491.76,-2823.4 3491.76,-2800.6 3464.76,-2800.6"/>
+<text xml:space="preserve" text-anchor="start" x="3467.76" y="-2808.8" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- pi_plugin&#45;&gt;mcp -->
 <g id="edge2" class="edge">
 <title>pi_plugin&#45;&gt;mcp</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M616.28,-2897.8C984.81,-2787.07 1711.8,-2581.18 2344,-2477.8 2681.45,-2422.62 2771.36,-2457.27 3111,-2417.8 3207.49,-2406.59 3312.62,-2391.27 3406.33,-2376.5"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3406.54,-2379.12 3413.54,-2375.36 3405.72,-2373.94 3406.54,-2379.12"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1888.96,-2639.2 1888.96,-2662 2157.88,-2662 2157.88,-2639.2 1888.96,-2639.2"/>
-<text xml:space="preserve" text-anchor="start" x="1891.96" y="-2645" font-family="Arial" font-size="14.00" fill="#c9c9c9">启动回环 HTTP，交由 Pi 官方 MCP 客户端消费</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1907.78,-2883.45C1939.25,-2769.88 2010.48,-2576.34 2148,-2477.8 2285.56,-2379.23 2358.22,-2451.8 2524,-2417.8 2547.87,-2412.9 2572.56,-2407.47 2597.28,-2401.77"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2597.83,-2404.34 2604.54,-2400.09 2596.64,-2399.23 2597.83,-2404.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2058.51,-2639.2 2058.51,-2662 2327.44,-2662 2327.44,-2639.2 2058.51,-2639.2"/>
+<text xml:space="preserve" text-anchor="start" x="2061.51" y="-2645" font-family="Arial" font-size="14.00" fill="#c9c9c9">启动回环 HTTP，交由 Pi 官方 MCP 客户端消费</text>
 </g>
 <!-- pi_plugin&#45;&gt;config -->
 <g id="edge3" class="edge">
 <title>pi_plugin&#45;&gt;config</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M341.01,-2883.57C326.48,-2841 311.23,-2788.88 304,-2740.6 270.73,-2518.39 262.88,-2441.99 356.63,-2237.8 441.3,-2053.39 604.41,-1881.2 713.51,-1779.03"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="715.03,-1781.2 718.73,-1774.17 711.45,-1777.36 715.03,-1781.2"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="356.63,-2316.4 356.63,-2339.2 526,-2339.2 526,-2316.4 356.63,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="359.63" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">官方显式参数进入统一只读配置</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1646.09,-2956.22C1137.38,-2918.81 0,-2816.71 0,-2651.6 0,-2651.6 0,-2651.6 0,-2004 0,-1905.52 76.45,-1827.92 156.31,-1773.73"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="157.75,-1775.92 162.53,-1769.58 154.83,-1771.56 157.75,-1775.92"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="0,-2316.4 0,-2339.2 169.37,-2339.2 169.37,-2316.4 0,-2316.4"/>
+<text xml:space="preserve" text-anchor="start" x="3" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">官方显式参数进入统一只读配置</text>
 </g>
 <!-- host&#45;&gt;mcp -->
-<g id="edge20" class="edge">
+<g id="edge21" class="edge">
 <title>host&#45;&gt;mcp</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3848.92,-2614.29C3783.22,-2592.25 3720.31,-2556.95 3679.92,-2500.6 3664.96,-2479.71 3660.85,-2453.45 3662,-2427.79"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3664.6,-2428.3 3662.51,-2420.63 3659.36,-2427.93 3664.6,-2428.3"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3679.92,-2477.8 3679.92,-2500.6 3973,-2500.6 3973,-2477.8 3679.92,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="3682.92" y="-2483.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">实际调用 patch 匹配空壳验证明确失败与顺序输入保真</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594,-2624.06C4339.42,-2598.43 3947.6,-2555 3609.92,-2500.6 3428.14,-2471.31 3383.11,-2460.47 3204,-2417.8 3189.14,-2414.26 3173.92,-2410.52 3158.58,-2406.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3159.34,-2404.14 3151.42,-2404.84 3158.05,-2409.22 3159.34,-2404.14"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3609.92,-2477.8 3609.92,-2500.6 3903,-2500.6 3903,-2477.8 3609.92,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="3612.92" y="-2483.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">实际调用 patch 匹配空壳验证明确失败与顺序输入保真</text>
 </g>
 <!-- host&#45;&gt;config -->
 <g id="edge26" class="edge">
 <title>host&#45;&gt;config</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3848.91,-2637.3C3144.78,-2605.02 1303,-2519.09 1241,-2500.6 992.01,-2426.35 910.65,-2338.5 820,-2095 782.19,-1993.43 790.21,-1867.76 803.04,-1782.14"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="805.61,-1782.71 804.16,-1774.89 800.42,-1781.9 805.61,-1782.71"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="851.28,-2155 851.28,-2177.8 985.64,-2177.8 985.64,-2155 851.28,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="854.28" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证公开参数和独立凭据</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594.22,-2640.04C3646.56,-2605.86 522.95,-2488.08 446,-2417.8 269.17,-2256.29 290.45,-1942.63 315.49,-1782.49"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="318.07,-1782.98 316.67,-1775.16 312.89,-1782.15 318.07,-1782.98"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="317.61,-2155 317.61,-2177.8 451.96,-2177.8 451.96,-2155 317.61,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="320.61" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证公开参数和独立凭据</text>
 </g>
 <!-- host&#45;&gt;language -->
-<g id="edge17" class="edge">
+<g id="edge18" class="edge">
 <title>host&#45;&gt;language</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4388.82,-2645.14C5073.05,-2632.61 6863.25,-2591.87 7451,-2500.6 7484.3,-2495.43 7621.58,-2458.71 7760.21,-2420.54"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7760.74,-2423.12 7767.28,-2418.59 7759.35,-2418.06 7760.74,-2423.12"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7545.06,-2477.8 7545.06,-2500.6 7572.06,-2500.6 7572.06,-2477.8 7545.06,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="7548.06" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.99,-2645.45C5674.35,-2635.22 6926.83,-2601.74 7974,-2500.6 8184.32,-2480.29 8414.51,-2448.83 8615.24,-2418.36"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8615.36,-2420.99 8622.38,-2417.27 8614.58,-2415.8 8615.36,-2420.99"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8167.8,-2477.8 8167.8,-2500.6 8194.79,-2500.6 8194.79,-2477.8 8167.8,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="8170.8" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;view_service -->
 <g id="edge24" class="edge">
 <title>host&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4120.84,-2560.87C4127.4,-2468.99 4151.3,-2326.68 4233.01,-2237.8 4328.12,-2134.34 4473.54,-2076.89 4600.4,-2045.08"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4600.68,-2047.71 4607.34,-2043.37 4599.43,-2042.61 4600.68,-2047.71"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4233.01,-2316.4 4233.01,-2339.2 4260,-2339.2 4260,-2316.4 4233.01,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="4236.01" y="-2324.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5134.09,-2648.7C5842.12,-2644.62 7810.03,-2622.31 9443,-2500.6 9759.38,-2477.02 9851.29,-2518.9 10152,-2417.8 10369.4,-2344.71 10593.05,-2197.98 10727.04,-2100.87"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10728.37,-2103.15 10732.89,-2096.62 10725.28,-2098.91 10728.37,-2103.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10515.81,-2316.4 10515.81,-2339.2 10542.8,-2339.2 10542.8,-2316.4 10515.81,-2316.4"/>
+<text xml:space="preserve" text-anchor="start" x="10518.81" y="-2324.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;diagnostics -->
 <g id="edge25" class="edge">
 <title>host&#45;&gt;diagnostics</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4389,-2648.42C5066.68,-2643.68 6801.94,-2619.91 7033,-2500.6 7323.99,-2350.34 7483.68,-1964.47 7545.1,-1781.84"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7547.55,-1782.78 7547.43,-1774.84 7542.57,-1781.12 7547.55,-1782.78"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7370.8,-2155 7370.8,-2177.8 7397.8,-2177.8 7397.8,-2155 7370.8,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="7373.8" y="-2163.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.97,-2645.93C5773.23,-2635.65 7342.15,-2600.46 7558,-2500.6 7899.21,-2342.75 8165.35,-1961.42 8276.91,-1780.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8279.15,-1782.35 8280.84,-1774.58 8274.68,-1779.59 8279.15,-1782.35"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7997.62,-2155 7997.62,-2177.8 8024.61,-2177.8 8024.61,-2155 7997.62,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="8000.62" y="-2163.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;conversion -->
 <g id="edge27" class="edge">
 <title>host&#45;&gt;conversion</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3849.03,-2601.99C3656.05,-2561.83 3420.39,-2498.07 3361,-2417.8 3313.42,-2353.49 3322.46,-2307.91 3361,-2237.8 3418.06,-2134.01 3488.04,-2161.57 3586,-2095 3740.28,-1990.17 3913.14,-1863.19 4026.98,-1778.21"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4028.21,-1780.56 4032.65,-1773.97 4025.07,-1776.36 4028.21,-1780.56"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3451.41,-2155 3451.41,-2177.8 3478.4,-2177.8 3478.4,-2155 3451.41,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="3454.41" y="-2163.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.87,-2645.99C5966.18,-2634.01 8486.15,-2591.04 9300,-2500.6 9353.96,-2494.6 9366.34,-2486.04 9420,-2477.8 9532.79,-2460.47 9835.27,-2481.42 9930,-2417.8 10141.98,-2275.43 10008.31,-2074.14 10208,-1915 10356.06,-1797 10561.67,-1739.07 10728.15,-1710.63"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10728.11,-1713.3 10735.07,-1709.46 10727.24,-1708.12 10728.11,-1713.3"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10076.94,-2155 10076.94,-2177.8 10103.93,-2177.8 10103.93,-2155 10076.94,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="10079.94" y="-2163.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;entities -->
 <g id="edge28" class="edge">
 <title>host&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4389.1,-2638.81C4919.52,-2614.82 6056.12,-2548.61 6173,-2417.8 6318.19,-2255.3 6346.32,-2020.98 6026,-1592.2 5982.76,-1534.32 5920.55,-1488.87 5857.48,-1454.12"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5859.08,-1452.01 5851.24,-1450.74 5856.58,-1456.62 5859.08,-1452.01"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6272.27,-1993.6 6272.27,-2016.4 6299.27,-2016.4 6299.27,-1993.6 6272.27,-1993.6"/>
-<text xml:space="preserve" text-anchor="start" x="6275.27" y="-2001.8" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5134.05,-2644.38C5610.78,-2630.94 6578.58,-2583.49 6868,-2417.8 7152.06,-2255.18 7139.82,-2111.62 7343,-1855 7450.17,-1719.65 7568.14,-1558.28 7640.66,-1457.56"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7642.65,-1459.29 7644.9,-1451.67 7638.39,-1456.22 7642.65,-1459.29"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7296.9,-1993.6 7296.9,-2016.4 7323.89,-2016.4 7323.89,-1993.6 7296.9,-1993.6"/>
+<text xml:space="preserve" text-anchor="start" x="7299.9" y="-2001.8" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;files -->
 <g id="edge29" class="edge">
 <title>host&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3849.01,-2635C3202.69,-2598.77 1614.2,-2501.59 1536,-2417.8 1362.08,-2231.45 1517,-2099.5 1517,-1844.6 1517,-1844.6 1517,-1844.6 1517,-1358.4 1517,-1260.09 1739.45,-1173.2 1940.59,-1114.73"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1941.07,-1117.33 1947.55,-1112.72 1939.61,-1112.28 1941.07,-1117.33"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1517,-1832.2 1517,-1855 1543.99,-1855 1543.99,-1832.2 1517,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="1520" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4811.99,-2560.77C4762.36,-2476.77 4684.87,-2347.6 4614,-2237.8 4477.97,-2027.04 4369.21,-2011.81 4295,-1772.2 4228.78,-1558.38 4194.24,-1451.79 4324,-1269.4 4382.81,-1186.73 4476.63,-1133.48 4571.01,-1099.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4571.69,-1101.73 4577.88,-1096.74 4569.93,-1096.79 4571.69,-1101.73"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4325.32,-1832.2 4325.32,-1855 4352.32,-1855 4352.32,-1832.2 4325.32,-1832.2"/>
+<text xml:space="preserve" text-anchor="start" x="4328.32" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;project_model -->
 <g id="edge33" class="edge">
 <title>host&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3848.98,-2636.86C3129.31,-2602.79 1215.14,-2511.46 1149,-2500.6 1015.47,-2478.67 964.77,-2498.3 856,-2417.8 612.46,-2237.56 487,-2147.58 487,-1844.6 487,-1844.6 487,-1844.6 487,-390 487,-156.66 4129.88,-103.07 5084.33,-93.04"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5084.25,-95.66 5091.72,-92.96 5084.19,-90.41 5084.25,-95.66"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4744.97,-2560.63C4694.57,-2520 4636.99,-2469.46 4591,-2417.8 4527.07,-2345.99 4533.46,-2310.9 4471,-2237.8 4318.46,-2059.3 3694,-1756.6 3694,-1521.8 3694,-1521.8 3694,-1521.8 3694,-390 3694,-243.25 5891.91,-132.93 6613.51,-100.66"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6613.36,-103.3 6620.74,-100.34 6613.13,-98.05 6613.36,-103.3"/>
 </g>
 <!-- host&#45;&gt;script -->
 <g id="edge32" class="edge">
 <title>host&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4389.05,-2642.53C5043.6,-2624.31 6668.11,-2572.1 6761,-2500.6 6791.67,-2476.99 6777.95,-2455.18 6788,-2417.8 6819,-2302.47 6805.78,-2268.14 6844,-2155 6928.1,-1906.07 7079.8,-1849.17 7025,-1592.2 7016.59,-1552.78 7019.71,-1534.28 6988,-1509.4 6870.71,-1417.39 6775.02,-1541.75 6658,-1449.4 6500.93,-1325.44 6338.67,-729.27 6278.92,-490.85"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6281.51,-490.38 6277.14,-483.74 6276.42,-491.65 6281.51,-490.38"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7009.15,-1509.4 7009.15,-1532.2 7166.84,-1532.2 7166.84,-1509.4 7009.15,-1509.4"/>
-<text xml:space="preserve" text-anchor="start" x="7012.15" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">独立序列化验证实体反向语义</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.95,-2641.21C6144.09,-2609.26 9647.94,-2493.19 9736,-2417.8 10014.75,-2179.16 9603.43,-1936.99 9729,-1592.2 9821.47,-1338.29 10027.53,-1380.51 10120,-1126.6 10147.38,-1051.43 10122.59,-1026.56 10120,-946.6 10114.82,-786.92 10101.28,-601.78 10092.36,-490.93"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10095.01,-491.04 10091.79,-483.78 10089.77,-491.47 10095.01,-491.04"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9768.25,-1509.4 9768.25,-1532.2 9925.95,-1532.2 9925.95,-1509.4 9768.25,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="9771.25" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">独立序列化验证实体反向语义</text>
 </g>
 <!-- host&#45;&gt;assets -->
 <g id="edge15" class="edge">
 <title>host&#45;&gt;assets</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3848.98,-2646.15C3516.84,-2637.18 2937.48,-2606.14 2453.01,-2500.6 2365.72,-2481.59 2272.62,-2451.28 2191.5,-2421.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2192.45,-2418.93 2184.51,-2418.79 2190.63,-2423.86 2192.45,-2418.93"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2453.01,-2477.8 2453.01,-2500.6 2480,-2500.6 2480,-2477.8 2453.01,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="2456.01" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
-</g>
-<!-- host&#45;&gt;editing -->
-<g id="edge16" class="edge">
-<title>host&#45;&gt;editing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4388.82,-2573.27C4564.02,-2523.71 4791.98,-2459.22 4969.78,-2408.92"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4970.39,-2411.48 4976.89,-2406.91 4968.96,-2406.42 4970.39,-2411.48"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4720,-2477.8 4720,-2500.6 4747,-2500.6 4747,-2477.8 4720,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="4723" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
-</g>
-<!-- host&#45;&gt;invocations -->
-<g id="edge18" class="edge">
-<title>host&#45;&gt;invocations</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4250.13,-2560.67C4313.06,-2517.99 4388.5,-2466.82 4452.48,-2423.43"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4453.79,-2425.71 4458.52,-2419.33 4450.84,-2421.37 4453.79,-2425.71"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4369.68,-2477.8 4369.68,-2500.6 4396.68,-2500.6 4396.68,-2477.8 4369.68,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="4372.68" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
-</g>
-<!-- host&#45;&gt;preview -->
-<g id="edge19" class="edge">
-<title>host&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4388.86,-2617.9C4683.83,-2580.68 5169.34,-2511.87 5581,-2417.8 5595.91,-2414.39 5611.17,-2410.64 5626.52,-2406.66"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5627.1,-2409.22 5633.69,-2404.78 5625.77,-2404.15 5627.1,-2409.22"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5263.47,-2477.8 5263.47,-2500.6 5290.47,-2500.6 5290.47,-2477.8 5263.47,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="5266.47" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
-</g>
-<!-- host&#45;&gt;asset_generation -->
-<g id="edge21" class="edge">
-<title>host&#45;&gt;asset_generation</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3848.97,-2642.15C3197.95,-2623.2 1578.07,-2569.69 1342,-2500.6 1270.4,-2479.64 1239.74,-2478.22 1195.97,-2417.8 1129.71,-2326.33 1113.26,-2194.83 1110.59,-2105.2"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1113.22,-2105.21 1110.41,-2097.78 1107.97,-2105.34 1113.22,-2105.21"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1195.97,-2316.4 1195.97,-2339.2 1342,-2339.2 1342,-2316.4 1195.97,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="1198.97" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证请求和实际工作流产物</text>
-</g>
-<!-- host&#45;&gt;asset_processing -->
-<g id="edge22" class="edge">
-<title>host&#45;&gt;asset_processing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3849.02,-2638.77C3609.77,-2623.63 3253.01,-2587.35 2954,-2500.6 2854.3,-2471.67 2586.73,-2315.64 2271,-2155 2235.5,-2136.94 2197.52,-2117.84 2160.96,-2099.57"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2162.29,-2097.3 2154.41,-2096.29 2159.94,-2101.99 2162.29,-2097.3"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2768.56,-2316.4 2768.56,-2339.2 2795.55,-2339.2 2795.55,-2316.4 2768.56,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="2771.56" y="-2324.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594.09,-2623.45C4419.01,-2601.66 4187.6,-2563.72 3990.3,-2500.6 3927.28,-2480.43 3861.23,-2451.03 3803.42,-2422.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3804.8,-2419.99 3796.92,-2418.97 3802.45,-2424.68 3804.8,-2419.99"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3990.3,-2477.8 3990.3,-2500.6 4148,-2500.6 4148,-2477.8 3990.3,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="3993.3" y="-2483.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">固定候选并交付工程提交回执</text>
 </g>
 <!-- host&#45;&gt;asset_candidates -->
-<g id="edge23" class="edge">
+<g id="edge16" class="edge">
 <title>host&#45;&gt;asset_candidates</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3849.15,-2637.76C3525.36,-2617.21 3011.17,-2562.17 2893.01,-2417.8 2821.95,-2330.98 2823.09,-2196.76 2834.78,-2105.33"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2837.37,-2105.74 2835.77,-2097.95 2832.17,-2105.04 2837.37,-2105.74"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2893.01,-2316.4 2893.01,-2339.2 2920,-2339.2 2920,-2316.4 2893.01,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="2896.01" y="-2324.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594.28,-2644.96C4090.52,-2634.17 2972.88,-2600.21 2036.98,-2500.6 1850.65,-2480.77 1647.16,-2449.78 1469.16,-2419.56"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1469.64,-2416.98 1461.81,-2418.3 1468.76,-2422.15 1469.64,-2416.98"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2036.98,-2477.8 2036.98,-2500.6 2148,-2500.6 2148,-2477.8 2036.98,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="2039.98" y="-2483.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证流式暂存和释放</text>
+</g>
+<!-- host&#45;&gt;editing -->
+<g id="edge17" class="edge">
+<title>host&#45;&gt;editing</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.82,-2587.46C5375.31,-2531.85 5728.11,-2450.6 5973.64,-2394.06"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5974.12,-2396.64 5980.84,-2392.4 5972.94,-2391.52 5974.12,-2396.64"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5602.27,-2477.8 5602.27,-2500.6 5629.26,-2500.6 5629.26,-2477.8 5602.27,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="5605.27" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- host&#45;&gt;invocations -->
+<g id="edge19" class="edge">
+<title>host&#45;&gt;invocations</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594.14,-2646.55C4017.37,-2638.02 2681.3,-2607.07 2241.01,-2500.6 2168.82,-2483.14 2093.33,-2452.71 2028.39,-2422.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2029.53,-2419.89 2021.63,-2419.06 2027.29,-2424.64 2029.53,-2419.89"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2241.01,-2477.8 2241.01,-2500.6 2268,-2500.6 2268,-2477.8 2241.01,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="2244.01" y="-2486" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- host&#45;&gt;preview -->
+<g id="edge20" class="edge">
+<title>host&#45;&gt;preview</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4872.63,-2560.85C4890.2,-2380.21 4930.01,-1970.98 4948.38,-1782.12"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4950.96,-1782.65 4949.08,-1774.93 4945.74,-1782.14 4950.96,-1782.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4912.08,-2155 4912.08,-2177.8 4939.08,-2177.8 4939.08,-2155 4912.08,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="4915.08" y="-2163.2" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+</g>
+<!-- host&#45;&gt;asset_generation -->
+<g id="edge22" class="edge">
+<title>host&#45;&gt;asset_generation</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594.16,-2642.79C3988.41,-2624.88 2561.22,-2567.15 2405.97,-2417.8 2323.56,-2338.51 2322.14,-2199.47 2333.01,-2105.11"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2335.61,-2105.46 2333.91,-2097.7 2330.4,-2104.82 2335.61,-2105.46"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2405.97,-2316.4 2405.97,-2339.2 2552,-2339.2 2552,-2316.4 2405.97,-2316.4"/>
+<text xml:space="preserve" text-anchor="start" x="2408.97" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证请求和实际工作流产物</text>
+</g>
+<!-- host&#45;&gt;asset_processing -->
+<g id="edge23" class="edge">
+<title>host&#45;&gt;asset_processing</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4594.04,-2562.19C4544.71,-2543.61 4494.24,-2522.83 4448,-2500.6 4384.78,-2470.21 4371.91,-2456.85 4313.64,-2417.8 4200.61,-2342.05 4181,-2310.53 4066,-2237.8 3989.04,-2189.13 3901.1,-2140.13 3825.25,-2099.81"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3826.59,-2097.55 3818.74,-2096.35 3824.13,-2102.19 3826.59,-2097.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4313.64,-2316.4 4313.64,-2339.2 4448,-2339.2 4448,-2316.4 4313.64,-2316.4"/>
+<text xml:space="preserve" text-anchor="start" x="4316.64" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证真实内容与切片结果</text>
 </g>
 <!-- host&#45;&gt;semantic -->
 <g id="edge30" class="edge">
 <title>host&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4389.05,-2643.18C5028.3,-2626.72 6586.92,-2578.75 6668,-2500.6 6779.1,-2393.52 6661.69,-2304.21 6701,-2155 6777.37,-1865.16 7092.31,-1735.9 6896,-1509.4 6834.54,-1438.49 6562.22,-1490.78 6478,-1449.4 6329.07,-1376.23 6199.11,-1231.19 6123.58,-1134.27"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6125.86,-1132.93 6119.2,-1128.61 6121.71,-1136.14 6125.86,-1132.93"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6883.67,-1832.2 6883.67,-1855 6910.67,-1855 6910.67,-1832.2 6883.67,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="6886.67" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.99,-2633.68C5552.23,-2605.62 6334.68,-2538.58 6585,-2417.8 6747.61,-2339.34 7072.93,-2006.6 7171,-1855 7321.1,-1622.97 7271.52,-1523.56 7380,-1269.4 7399.09,-1224.67 7422.74,-1176.39 7443.69,-1135.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7445.91,-1136.96 7447.01,-1129.09 7441.24,-1134.56 7445.91,-1136.96"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7185.36,-1832.2 7185.36,-1855 7212.35,-1855 7212.35,-1832.2 7185.36,-1832.2"/>
+<text xml:space="preserve" text-anchor="start" x="7188.36" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- host&#45;&gt;analysis -->
 <g id="edge31" class="edge">
 <title>host&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4388.93,-2646.61C5368.84,-2634.43 8689.07,-2581.2 8842,-2417.8 8896.67,-2359.39 8873.31,-2311.42 8842,-2237.8 8821.23,-2188.98 8796.66,-2189.08 8756,-2155 8617.02,-2038.5 8586.93,-1998.6 8426,-1915 8338.95,-1869.78 8069.7,-1848.7 8008.29,-1772.2 7867.52,-1596.85 8069.56,-1461.09 7952,-1269.4 7891.64,-1170.98 7827.47,-1195.73 7735,-1126.6 7598.58,-1024.61 7450.26,-896.49 7353.6,-810.48"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7355.47,-808.63 7348.12,-805.6 7351.98,-812.55 7355.47,-808.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8008.29,-1670.8 8008.29,-1693.6 8236,-1693.6 8236,-1670.8 8008.29,-1670.8"/>
-<text xml:space="preserve" text-anchor="start" x="8011.29" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">运行实际符号与调用分析验证零件语义装配</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5133.78,-2598.49C5275.05,-2554.41 5419,-2473.9 5419,-2328.8 5419,-2328.8 5419,-2328.8 5419,-1842.6 5419,-1537.4 5394.63,-1390.19 5622,-1186.6 5905.22,-933.01 6926.77,-924.81 7302,-863.8 7501.15,-831.42 7554.48,-845 7752,-803.8 7757.9,-802.57 7763.85,-801.29 7769.84,-799.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7770.26,-802.55 7777,-798.34 7769.1,-797.43 7770.26,-802.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5420.32,-1670.8 5420.32,-1693.6 5648.03,-1693.6 5648.03,-1670.8 5420.32,-1670.8"/>
+<text xml:space="preserve" text-anchor="start" x="5423.32" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">运行实际符号与调用分析验证零件语义装配</text>
 </g>
 <!-- mcp&#45;&gt;host -->
-<g id="edge54" class="edge">
+<g id="edge57" class="edge">
 <title>mcp&#45;&gt;host</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3906.96,-2417.74C3938.46,-2435.24 3969.22,-2455.28 3996,-2477.8 4020.95,-2498.79 4043.4,-2525.91 4062.08,-2552.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4059.86,-2553.78 4066.29,-2558.45 4064.18,-2550.79 4059.86,-2553.78"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3136.55,-2417.79C3233.53,-2448.19 3345.36,-2479.74 3449,-2500.6 3838.35,-2578.95 4296.78,-2617.66 4583.94,-2635.61"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4583.41,-2638.21 4591.06,-2636.06 4583.74,-2632.97 4583.41,-2638.21"/>
+</g>
+<!-- mcp&#45;&gt;project_model -->
+<g id="edge58" class="edge">
+<title>mcp&#45;&gt;project_model</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2908.95,-2238.11C2928.47,-2174.36 2950,-2085.91 2950,-2006 2950,-2006 2950,-2006 2950,-390 2950,-88.75 3312.48,-280.43 3611,-240 4192.56,-161.23 5979.17,-111.71 6613.6,-96.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6613.31,-98.86 6620.75,-96.06 6613.18,-93.61 6613.31,-98.86"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2950,-1186.6 2950,-1209.4 3187.83,-1209.4 3187.83,-1186.6 2950,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="2953" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用实体种类声明作为 MCP schema 输入</text>
 </g>
 <!-- language_tests&#45;&gt;host -->
 <g id="edge4" class="edge">
 <title>language_tests&#45;&gt;host</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6900.47,-2947.16C6350.02,-2888.67 4989.23,-2744.07 4399.28,-2681.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4399.67,-2678.78 4391.94,-2680.6 4399.12,-2684.01 4399.67,-2678.78"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5719.02,-2800.6 5719.02,-2823.4 5841.71,-2823.4 5841.71,-2800.6 5719.02,-2800.6"/>
-<text xml:space="preserve" text-anchor="start" x="5722.02" y="-2806.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">独占测试工程生命周期</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9873.62,-2970.62C9264.67,-2964.46 7597.67,-2937.63 6214.31,-2823.4 5842.81,-2792.72 5416.46,-2734.63 5143.9,-2694.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5144.67,-2692 5136.86,-2693.51 5143.9,-2697.2 5144.67,-2692"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6214.31,-2800.6 6214.31,-2823.4 6337,-2823.4 6337,-2800.6 6214.31,-2800.6"/>
+<text xml:space="preserve" text-anchor="start" x="6217.31" y="-2806.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">独占测试工程生命周期</text>
 </g>
 <!-- language_tests&#45;&gt;language -->
 <g id="edge5" class="edge">
 <title>language_tests&#45;&gt;language</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7375.28,-2945.88C7553.71,-2921.79 7779.55,-2881.15 7853,-2823.4 7979.04,-2724.29 8041.01,-2541.09 8068.62,-2427.62"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8071.13,-2428.39 8070.32,-2420.49 8066.03,-2427.17 8071.13,-2428.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8027,-2639.2 8027,-2662 8161.36,-2662 8161.36,-2639.2 8027,-2639.2"/>
-<text xml:space="preserve" text-anchor="start" x="8030" y="-2645" font-family="Arial" font-size="14.00" fill="#c9c9c9">真实装配与四类请求执行</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10066.69,-2883.69C10006.15,-2771.77 9886.94,-2581.42 9730,-2477.8 9697.17,-2456.12 9661.36,-2437.6 9624.18,-2421.77"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9625.42,-2419.44 9617.49,-2418.97 9623.4,-2424.28 9625.42,-2419.44"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9979.29,-2639.2 9979.29,-2662 10113.65,-2662 10113.65,-2639.2 9979.29,-2639.2"/>
+<text xml:space="preserve" text-anchor="start" x="9982.29" y="-2645" font-family="Arial" font-size="14.00" fill="#c9c9c9">真实装配与四类请求执行</text>
 </g>
 <!-- language_tests&#45;&gt;view_service -->
 <g id="edge6" class="edge">
 <title>language_tests&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7052.04,-2883.4C6893.99,-2725.61 6539.71,-2398.36 6173,-2237.8 5828.75,-2087.07 5393.07,-2034.29 5120.37,-2015.85"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5120.61,-2013.24 5112.95,-2015.36 5120.26,-2018.48 5120.61,-2013.24"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6609.31,-2477.8 6609.31,-2500.6 6724.24,-2500.6 6724.24,-2477.8 6609.31,-2477.8"/>
-<text xml:space="preserve" text-anchor="start" x="6612.31" y="-2483.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">装配真实视图 Layer</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10188.76,-2883.69C10282.23,-2775.88 10442.44,-2587.33 10570,-2417.8 10648.86,-2312.99 10732.83,-2187.96 10788.22,-2103.38"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10790.26,-2105.06 10792.17,-2097.35 10785.86,-2102.19 10790.26,-2105.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10519.78,-2477.8 10519.78,-2500.6 10634.7,-2500.6 10634.7,-2477.8 10519.78,-2477.8"/>
+<text xml:space="preserve" text-anchor="start" x="10522.78" y="-2483.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">装配真实视图 Layer</text>
 </g>
 <!-- language_tests&#45;&gt;diagnostics -->
 <g id="edge7" class="edge">
 <title>language_tests&#45;&gt;diagnostics</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7375.33,-2938.38C7537.9,-2912.73 7757.68,-2873.43 7948,-2823.4 8304.34,-2729.73 8497.33,-2742.75 8671,-2417.8 8708.71,-2347.24 8710.3,-2307.48 8671,-2237.8 8578.3,-2073.46 8090.1,-1871.33 7797.44,-1762.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7798.76,-1759.86 7790.81,-1759.7 7796.93,-1764.78 7798.76,-1759.86"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8699.88,-2316.4 8699.88,-2339.2 8814.81,-2339.2 8814.81,-2316.4 8699.88,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="8702.88" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">注入真实诊断 Layer</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9983.56,-2883.46C9927.07,-2842.14 9860.9,-2791.07 9805,-2740.6 9686.47,-2633.59 9704.65,-2545.43 9560,-2477.8 9448.62,-2425.73 8546.63,-2499.87 8455.08,-2417.8 8276.26,-2257.5 8293.22,-1942.94 8315.98,-1782.47"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8318.57,-1782.92 8317.05,-1775.12 8313.37,-1782.17 8318.57,-1782.92"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8455.08,-2316.4 8455.08,-2339.2 8570,-2339.2 8570,-2316.4 8455.08,-2316.4"/>
+<text xml:space="preserve" text-anchor="start" x="8458.08" y="-2322.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">注入真实诊断 Layer</text>
 </g>
 <!-- language_tests&#45;&gt;conversion -->
 <g id="edge8" class="edge">
 <title>language_tests&#45;&gt;conversion</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6900.75,-2972.5C5813.84,-2971.8 1354.25,-2955.77 1157,-2740.6 1102.94,-2681.63 1102.73,-2619.38 1157,-2560.6 1427.09,-2268.06 2569.2,-2554.91 2943,-2417.8 3173.74,-2333.17 3206.77,-2256.54 3392,-2095 3475.16,-2022.47 3471.48,-1976.64 3563,-1915 3655.08,-1852.99 3766.19,-1803.86 3867.05,-1767.08"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3867.77,-1769.61 3873.93,-1764.59 3865.99,-1764.68 3867.77,-1769.61"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3237.37,-2316.4 3237.37,-2339.2 3264.36,-2339.2 3264.36,-2316.4 3237.37,-2316.4"/>
-<text xml:space="preserve" text-anchor="start" x="3240.37" y="-2324.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10300,-2883.51C10553.01,-2752.3 10989.29,-2480.05 11156,-2095 11187.79,-2021.59 11177.71,-1992 11156,-1915 11142.58,-1867.4 11116.35,-1819.93 11090.05,-1780.45"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="11092.51,-1779.41 11086.13,-1774.66 11088.16,-1782.35 11092.51,-1779.41"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="11074.14,-2316.4 11074.14,-2339.2 11101.14,-2339.2 11101.14,-2316.4 11074.14,-2316.4"/>
+<text xml:space="preserve" text-anchor="start" x="11077.14" y="-2324.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- language_tests&#45;&gt;entities -->
 <g id="edge9" class="edge">
 <title>language_tests&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7325.42,-2883.46C7489.46,-2792.39 7688.63,-2641.34 7599,-2477.8 7575.18,-2434.34 7545.19,-2446.8 7505,-2417.8 7183.25,-2185.62 7090.15,-2137.95 6812,-1855 6675.16,-1715.8 6709.17,-1608.5 6541,-1509.4 6513,-1492.9 6160.4,-1439.23 5898.09,-1401.04"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5898.81,-1398.49 5891.01,-1400.01 5898.05,-1403.69 5898.81,-1398.49"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7170.42,-2155 7170.42,-2177.8 7285.34,-2177.8 7285.34,-2155 7170.42,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="7173.42" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">建立真实实体 Layer</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9873.86,-2924.67C9343.22,-2812.62 8087.2,-2516.49 7840.08,-2177.8 7681.73,-1960.78 7685.29,-1624.78 7698.73,-1459.33"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7701.32,-1459.88 7699.33,-1452.18 7696.08,-1459.44 7701.32,-1459.88"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7840.08,-2155 7840.08,-2177.8 7955,-2177.8 7955,-2155 7840.08,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="7843.08" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">建立真实实体 Layer</text>
 </g>
 <!-- language_tests&#45;&gt;files -->
 <g id="edge10" class="edge">
 <title>language_tests&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6900.55,-2970.56C5878.93,-2962.07 1884.31,-2922.75 1331,-2823.4 1118.58,-2785.26 550.38,-2519.63 526,-2500.6 410.51,-2410.45 418.09,-2352.55 327,-2237.8 185.69,-2059.77 0,-2071.89 0,-1844.6 0,-1844.6 0,-1844.6 0,-1358.4 0,-1164.8 1317.97,-1079.77 1940.07,-1050.42"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1940.15,-1053.04 1947.51,-1050.07 1939.9,-1047.8 1940.15,-1053.04"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="159.31,-1993.6 159.31,-2016.4 258.66,-2016.4 258.66,-1993.6 159.31,-1993.6"/>
-<text xml:space="preserve" text-anchor="start" x="162.31" y="-1999.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">建立真实文件边界</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9873.41,-2949.69C8905.01,-2855.34 5288.05,-2484.9 4883,-2177.8 4661.33,-2009.73 4608.51,-1865.19 4662,-1592.2 4694.83,-1424.65 4778.53,-1243.85 4834.34,-1135.74"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4836.62,-1137.03 4837.75,-1129.16 4831.96,-1134.61 4836.62,-1137.03"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4785.28,-1993.6 4785.28,-2016.4 4884.63,-2016.4 4884.63,-1993.6 4785.28,-1993.6"/>
+<text xml:space="preserve" text-anchor="start" x="4788.28" y="-1999.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">建立真实文件边界</text>
 </g>
 <!-- language_tests&#45;&gt;project_model -->
 <g id="edge11" class="edge">
 <title>language_tests&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7375.41,-2936.68C7565.23,-2907.64 7838.02,-2864.84 8076,-2823.4 8270.75,-2789.49 8325.65,-2803.66 8513,-2740.6 8724.64,-2669.36 10312,-2067.91 10312,-1844.6 10312,-1844.6 10312,-1844.6 10312,-390 10312,-189.29 10078.72,-271.74 9669,-240 8091.07,-117.76 6184.01,-95.81 5537.68,-91.86"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5537.87,-89.24 5530.35,-91.82 5537.84,-94.49 5537.87,-89.24"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10312,-1509.4 10312,-1532.2 10411.35,-1532.2 10411.35,-1509.4 10312,-1509.4"/>
-<text xml:space="preserve" text-anchor="start" x="10315" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取实际文件修订</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10348.4,-2899.46C10470.87,-2858.56 10621.17,-2803.21 10750,-2740.6 11175.66,-2533.71 11321.01,-2514.12 11654,-2177.8 11772.75,-2057.87 12437,-1044.97 12437,-876.2 12437,-876.2 12437,-876.2 12437,-390 12437,-116.31 8113.22,-92.75 7066.26,-91.05"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7066.51,-88.43 7059.01,-91.04 7066.5,-93.68 7066.51,-88.43"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="12110.06,-1509.4 12110.06,-1532.2 12209.41,-1532.2 12209.41,-1509.4 12110.06,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="12113.06" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取实际文件修订</text>
 </g>
 <!-- language&#45;&gt;view_service -->
-<g id="edge47" class="edge">
+<g id="edge48" class="edge">
 <title>language&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7560.38,-2274.36C6859.83,-2204.74 5649.62,-2084.47 5120.41,-2031.88"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5120.7,-2029.27 5112.97,-2031.14 5120.18,-2034.49 5120.7,-2029.27"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6570.79,-2155 6570.79,-2177.8 6672.47,-2177.8 6672.47,-2155 6570.79,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="6573.79" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取 TS 派生坐标</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9459.71,-2237.85C9575.03,-2207.36 9707.87,-2175.73 9830.32,-2155 10132.81,-2103.79 10215.84,-2148.14 10518,-2095 10541.83,-2090.81 10566.44,-2085.72 10590.98,-2080.13"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10591.45,-2082.71 10598.17,-2078.47 10590.27,-2077.6 10591.45,-2082.71"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9830.32,-2155 9830.32,-2177.8 9932,-2177.8 9932,-2155 9830.32,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="9833.32" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取 TS 派生坐标</text>
 </g>
 <!-- language&#45;&gt;diagnostics -->
-<g id="edge48" class="edge">
+<g id="edge49" class="edge">
 <title>language&#45;&gt;diagnostics</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8017.21,-2237.99C7921.46,-2117.86 7751.3,-1904.38 7652.3,-1780.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7654.5,-1778.73 7647.78,-1774.5 7650.4,-1782 7654.5,-1778.73"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7899.18,-1993.6 7899.18,-2016.4 8056.88,-2016.4 8056.88,-1993.6 7899.18,-1993.6"/>
-<text xml:space="preserve" text-anchor="start" x="7902.18" y="-1999.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享诊断服务和唯一结果类型</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8934.59,-2237.88C8854.64,-2200.01 8766.02,-2151.46 8693.3,-2095 8576.12,-2004.01 8468.03,-1870.54 8401.66,-1780.43"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8403.9,-1779.05 8397.35,-1774.56 8399.67,-1782.16 8403.9,-1779.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8693.3,-1993.6 8693.3,-2016.4 8851,-2016.4 8851,-1993.6 8693.3,-1993.6"/>
+<text xml:space="preserve" text-anchor="start" x="8696.3" y="-1999.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享诊断服务和唯一结果类型</text>
 </g>
 <!-- language&#45;&gt;entities -->
-<g id="edge50" class="edge">
+<g id="edge51" class="edge">
 <title>language&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7761.87,-2237.8C7467.17,-2153.1 7024.2,-2015.07 6654.3,-1855 6359.67,-1727.5 6312.49,-1641.75 6020,-1509.4 5976.48,-1489.71 5929.51,-1470.62 5883.49,-1453.05"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5884.46,-1450.61 5876.51,-1450.39 5882.59,-1455.51 5884.46,-1450.61"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6654.3,-1832.2 6654.3,-1855 6812,-1855 6812,-1832.2 6654.3,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="6657.3" y="-1838" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享实体服务与完整读取基准</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8827.88,-2237.89C8715.28,-2201.03 8590.44,-2153.13 8483,-2095 8276.86,-1983.48 8236.15,-1933.38 8066,-1772.2 7960.55,-1672.3 7853.39,-1543.92 7784.59,-1457.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7786.86,-1455.89 7780.14,-1451.64 7782.74,-1459.15 7786.86,-1455.89"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8151.9,-1832.2 8151.9,-1855 8309.6,-1855 8309.6,-1832.2 8151.9,-1832.2"/>
+<text xml:space="preserve" text-anchor="start" x="8154.9" y="-1838" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享实体服务与完整读取基准</text>
 </g>
 <!-- language&#45;&gt;project_model -->
-<g id="edge52" class="edge">
+<g id="edge54" class="edge">
 <title>language&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8323.55,-2237.86C8554.67,-2151.66 8917.76,-2019.03 9236,-1915 9448.77,-1845.45 9539.71,-1906.23 9719,-1772.2 9962.06,-1590.51 10090,-1502.46 10090,-1199 10090,-1199 10090,-1199 10090,-390 10090,-100.14 10485.13,-316.83 9106,-240 7752.86,-164.62 6126.2,-114.23 5537.5,-97.3"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5537.8,-94.68 5530.22,-97.09 5537.65,-99.93 5537.8,-94.68"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10090,-1186.6 10090,-1209.4 10224.36,-1209.4 10224.36,-1186.6 10090,-1186.6"/>
-<text xml:space="preserve" text-anchor="start" x="10093" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">定位工程文档的来源实体</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8625.56,-2241.87C8615.96,-2240.49 8606.44,-2239.13 8597,-2237.8 8296.4,-2195.4 8220.87,-2187.15 7919,-2155 7626.11,-2123.81 7534,-2200.5 7259,-2095 7092.69,-2031.19 7056.53,-1987.98 6938,-1855 6848.07,-1754.11 6888.36,-1679.28 6785,-1592.2 6726.6,-1543 6691.29,-1568.31 6624,-1532.2 6597.11,-1517.77 6193.5,-1236.59 6179.64,-1209.4 6175.04,-1200.37 6178.76,-1196.69 6179.64,-1186.6 6185.52,-1119.61 6206,-1104.85 6206,-1037.6 6206,-1037.6 6206,-1037.6 6206,-390 6206,-204.12 6431.68,-133.61 6613.75,-106.97"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6613.98,-109.59 6621.03,-105.93 6613.24,-104.39 6613.98,-109.59"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6179.64,-1186.6 6179.64,-1209.4 6314,-1209.4 6314,-1186.6 6179.64,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="6182.64" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">定位工程文档的来源实体</text>
 </g>
 <!-- language&#45;&gt;lint -->
-<g id="edge49" class="edge">
+<g id="edge50" class="edge">
 <title>language&#45;&gt;lint</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8122.65,-2238.08C8163.34,-2129.87 8229.53,-1940.54 8263,-1772.2 8307.6,-1547.88 8321.12,-1278.89 8325.22,-1136.82"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8327.84,-1136.99 8325.42,-1129.42 8322.59,-1136.85 8327.84,-1136.99"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8291.22,-1670.8 8291.22,-1693.6 8413.91,-1693.6 8413.91,-1670.8 8291.22,-1670.8"/>
-<text xml:space="preserve" text-anchor="start" x="8294.22" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">保留纯检查诊断及来源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9231.21,-2238.15C9244.21,-2219.31 9256.03,-2198.75 9264,-2177.8 9402,-1814.92 9364.55,-1339.95 9339.34,-1136.77"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9341.95,-1136.54 9338.41,-1129.43 9336.75,-1137.2 9341.95,-1136.54"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9362.87,-1670.8 9362.87,-1693.6 9485.56,-1693.6 9485.56,-1670.8 9362.87,-1670.8"/>
+<text xml:space="preserve" text-anchor="start" x="9365.87" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">保留纯检查诊断及来源</text>
+</g>
+<!-- language&#45;&gt;script -->
+<g id="edge53" class="edge">
+<title>language&#45;&gt;script</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9348.75,-2237.87C9666.66,-2092.52 10262.75,-1815.81 10290,-1772.2 10321.87,-1721.19 10439.68,-905.7 10263,-541 10253.6,-521.59 10240.34,-503.81 10225.25,-487.81"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10227.43,-486.28 10220.31,-482.75 10223.67,-489.95 10227.43,-486.28"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10354.71,-1348 10354.71,-1370.8 10500.74,-1370.8 10500.74,-1348 10354.71,-1348"/>
+<text xml:space="preserve" text-anchor="start" x="10357.71" y="-1353.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享调用位置的源码字段键</text>
 </g>
 <!-- language&#45;&gt;analysis -->
-<g id="edge51" class="edge">
+<g id="edge52" class="edge">
 <title>language&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8184.61,-2237.91C8321.32,-2100.78 8543.8,-1828.7 8441,-1592.2 8316.41,-1305.57 8144.98,-1337.15 7914,-1126.6 7794.86,-1018 7799.1,-951.76 7664,-863.8 7626.12,-839.13 7583.63,-817.93 7540.67,-799.9"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7541.94,-797.58 7534.01,-797.14 7539.93,-802.43 7541.94,-797.58"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8411.7,-1509.4 8411.7,-1532.2 8581.07,-1532.2 8581.07,-1509.4 8411.7,-1509.4"/>
-<text xml:space="preserve" text-anchor="start" x="8414.7" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取同次分析的绑定与调用关系</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9157.74,-2237.89C9168.18,-2014.61 9185.73,-1436.28 9098,-1269.4 9049.5,-1177.15 8982.77,-1203.11 8912,-1126.6 8817.38,-1024.3 8855.6,-943.07 8741,-863.8 8677.84,-820.11 8509.52,-782.99 8356.4,-756.73"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8357.16,-754.2 8349.32,-755.52 8356.27,-759.37 8357.16,-754.2"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9153.65,-1509.4 9153.65,-1532.2 9323.01,-1532.2 9323.01,-1509.4 9153.65,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="9156.65" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取同次分析的绑定与调用关系</text>
 </g>
 <!-- view_service&#45;&gt;conversion -->
-<g id="edge56" class="edge">
+<g id="edge60" class="edge">
 <title>view_service&#45;&gt;conversion</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4625.94,-1915.16C4578.91,-1896.14 4530.1,-1875.57 4485.01,-1855 4432.64,-1831.12 4376.72,-1803.17 4325.99,-1776.84"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4327.46,-1774.64 4319.59,-1773.51 4325.03,-1779.3 4327.46,-1774.64"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4485.01,-1832.2 4485.01,-1855 4512,-1855 4512,-1832.2 4485.01,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="4488.01" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10896.19,-1915.07C10917.3,-1873.52 10942.49,-1823.93 10964.16,-1781.3"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10966.44,-1782.6 10967.49,-1774.73 10961.76,-1780.23 10966.44,-1782.6"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10937.39,-1832.2 10937.39,-1855 10964.38,-1855 10964.38,-1832.2 10937.39,-1832.2"/>
+<text xml:space="preserve" text-anchor="start" x="10940.39" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- view_service&#45;&gt;entities -->
-<g id="edge57" class="edge">
+<g id="edge61" class="edge">
 <title>view_service&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4856.61,-1915.34C4857.93,-1823.52 4874.21,-1681.26 4953.62,-1592.2 5048.95,-1485.28 5196.57,-1427.68 5327.99,-1396.65"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5328.56,-1399.21 5335.28,-1394.96 5327.38,-1394.09 5328.56,-1399.21"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4953.62,-1670.8 4953.62,-1693.6 5193,-1693.6 5193,-1670.8 4953.62,-1670.8"/>
-<text xml:space="preserve" text-anchor="start" x="4956.62" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图主动读取实体；派生结果经实体入口交付</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10625.56,-1915.1C10365.93,-1817.13 9924.41,-1663.93 9530,-1592.2 9074.48,-1509.35 8949.95,-1585.21 8490,-1532.2 8276.24,-1507.56 8222.56,-1498.2 8013,-1449.4 8007.1,-1448.03 8001.14,-1446.6 7995.15,-1445.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7995.87,-1442.62 7987.96,-1443.37 7994.62,-1447.72 7995.87,-1442.62"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10199.52,-1670.8 10199.52,-1693.6 10438.9,-1693.6 10438.9,-1670.8 10199.52,-1670.8"/>
+<text xml:space="preserve" text-anchor="start" x="10202.52" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图主动读取实体；派生结果经实体入口交付</text>
 </g>
 <!-- view_service&#45;&gt;project_model -->
-<g id="edge58" class="edge">
+<g id="edge62" class="edge">
 <title>view_service&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4841.23,-1915.26C4817.13,-1812.79 4769.21,-1641.42 4694,-1509.4 4582.77,-1314.15 4442.02,-1337.22 4363.72,-1126.6 4324.94,-1022.29 4364,-987.49 4364,-876.2 4364,-876.2 4364,-876.2 4364,-390 4364,-239.49 4804.47,-155.21 5084.61,-116.82"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5084.85,-119.44 5091.93,-115.82 5084.14,-114.23 5084.85,-119.44"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4363.72,-1025.2 4363.72,-1048 4600,-1048 4600,-1025.2 4363.72,-1025.2"/>
-<text xml:space="preserve" text-anchor="start" x="4366.72" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">从本次逻辑快照识别独立 Canvas 及其来源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11069.2,-1915.11C11411.23,-1759.6 12035,-1403.69 12035,-876.2 12035,-876.2 12035,-876.2 12035,-390 12035,-137.31 8065.96,-97.92 7066.38,-92.01"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7066.74,-89.39 7059.23,-91.97 7066.71,-94.64 7066.74,-89.39"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="12031.14,-1025.2 12031.14,-1048 12267.42,-1048 12267.42,-1025.2 12031.14,-1025.2"/>
+<text xml:space="preserve" text-anchor="start" x="12034.14" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">从本次逻辑快照识别独立 Canvas 及其来源</text>
 </g>
 <!-- diagnostics&#45;&gt;entities -->
-<g id="edge60" class="edge">
+<g id="edge64" class="edge">
 <title>diagnostics&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7362.38,-1638.65C7176.82,-1602.16 6900.12,-1549.32 6658,-1509.4 6401.6,-1467.12 6108.61,-1425.96 5898.25,-1397.66"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5898.76,-1395.08 5890.98,-1396.68 5898.06,-1400.28 5898.76,-1395.08"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6783.09,-1509.4 6783.09,-1532.2 6905.78,-1532.2 6905.78,-1509.4 6783.09,-1509.4"/>
-<text xml:space="preserve" text-anchor="start" x="6786.09" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">诊断主动读取实体快照</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8161.01,-1592.27C8077.4,-1549.28 7977.05,-1497.69 7892.26,-1454.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7893.62,-1451.85 7885.75,-1450.75 7891.22,-1456.52 7893.62,-1451.85"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8040.71,-1509.4 8040.71,-1532.2 8163.4,-1532.2 8163.4,-1509.4 8040.71,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="8043.71" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">诊断主动读取实体快照</text>
 </g>
 <!-- diagnostics&#45;&gt;project_model -->
-<g id="edge63" class="edge">
+<g id="edge67" class="edge">
 <title>diagnostics&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7787.87,-1611.23C7815.61,-1603.87 7843.83,-1597.25 7871,-1592.2 8284.23,-1515.37 9413.59,-1691.75 9757,-1449.4 9856.46,-1379.21 9868,-1320.73 9868,-1199 9868,-1199 9868,-1199 9868,-390 9868,-159.16 9838.48,-292.59 9023,-240 7703.7,-154.92 6117.29,-110.56 5537.35,-96.26"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5537.78,-93.64 5530.22,-96.08 5537.66,-98.89 5537.78,-93.64"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9868,-863.8 9868,-886.6 9967.35,-886.6 9967.35,-863.8 9868,-863.8"/>
-<text xml:space="preserve" text-anchor="start" x="9871" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">关联诊断所属零件</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8121.06,-1661.79C7919.7,-1636.19 7614.32,-1578.2 7380,-1449.4 7198.81,-1349.8 7173.34,-1288.71 7045,-1126.6 6857.8,-890.14 6866.16,-781.08 6836,-481 6825.28,-374.35 6822.34,-347.08 6827,-240 6827.7,-223.89 6828.83,-206.82 6830.13,-190.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6832.73,-190.65 6830.72,-182.97 6827.5,-190.23 6832.73,-190.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6900.23,-863.8 6900.23,-886.6 6999.58,-886.6 6999.58,-863.8 6900.23,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="6903.23" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">关联诊断所属零件</text>
 </g>
 <!-- diagnostics&#45;&gt;lint -->
-<g id="edge59" class="edge">
+<g id="edge63" class="edge">
 <title>diagnostics&#45;&gt;lint</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7678.77,-1592.39C7819.69,-1471.78 8070.56,-1257.07 8215.41,-1133.1"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8216.79,-1135.37 8220.79,-1128.5 8213.38,-1131.39 8216.79,-1135.37"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8050.21,-1348 8050.21,-1370.8 8260.82,-1370.8 8260.82,-1348 8050.21,-1348"/>
-<text xml:space="preserve" text-anchor="start" x="8053.21" y="-1353.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">调用纯检查，诊断状态归 Diagnostics</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8547.01,-1613.11C8605.18,-1590.83 8667.01,-1563.6 8721,-1532.2 8917.03,-1418.17 9114.84,-1241.91 9228.36,-1133.47"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9229.93,-1135.61 9233.53,-1128.53 9226.29,-1131.82 9229.93,-1135.61"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9071.59,-1348 9071.59,-1370.8 9282.21,-1370.8 9282.21,-1348 9071.59,-1348"/>
+<text xml:space="preserve" text-anchor="start" x="9074.59" y="-1353.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">调用纯检查，诊断状态归 Diagnostics</text>
 </g>
 <!-- diagnostics&#45;&gt;semantic -->
-<g id="edge61" class="edge">
+<g id="edge65" class="edge">
 <title>diagnostics&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7436.54,-1592.38C7389.68,-1564.09 7336.43,-1533.83 7286,-1509.4 7239.44,-1486.85 6644.89,-1261.11 6299.08,-1130.23"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6300.21,-1127.85 6292.26,-1127.65 6298.35,-1132.76 6300.21,-1127.85"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7132.54,-1348 7132.54,-1370.8 7266.9,-1370.8 7266.9,-1348 7132.54,-1348"/>
-<text xml:space="preserve" text-anchor="start" x="7135.54" y="-1353.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已装配的零件上下文</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8289.53,-1592.31C8239.75,-1500.63 8151.28,-1358.8 8040,-1269.4 7952.49,-1199.09 7840.48,-1146.56 7740.87,-1109.44"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7742.06,-1107.08 7734.12,-1106.94 7740.24,-1112 7742.06,-1107.08"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8198.47,-1348 8198.47,-1370.8 8332.82,-1370.8 8332.82,-1348 8198.47,-1348"/>
+<text xml:space="preserve" text-anchor="start" x="8201.47" y="-1353.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已装配的零件上下文</text>
 </g>
 <!-- diagnostics&#45;&gt;analysis -->
-<g id="edge62" class="edge">
+<g id="edge66" class="edge">
 <title>diagnostics&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7544.97,-1592.45C7483.82,-1411.72 7345.24,-1002.18 7281.37,-813.43"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7283.88,-812.65 7278.99,-806.39 7278.91,-814.33 7283.88,-812.65"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8351.45,-1592.59C8365.17,-1508.76 8379.06,-1379.7 8360,-1269.4 8334.07,-1119.33 8318.54,-1079.97 8245,-946.6 8218.83,-899.13 8183.15,-851.26 8150.31,-811.44"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8152.54,-810.01 8145.72,-805.91 8148.5,-813.36 8152.54,-810.01"/>
 </g>
 <!-- conversion&#45;&gt;entities -->
-<g id="edge64" class="edge">
+<g id="edge68" class="edge">
 <title>conversion&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4429.17,-1596.72C4532.66,-1566.77 4651.66,-1534.34 4761.01,-1509.4 4948.5,-1466.63 5161.63,-1429.37 5327.81,-1402.8"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5328.21,-1405.4 5335.2,-1401.62 5327.38,-1400.21 5328.21,-1405.4"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4761.01,-1509.4 4761.01,-1532.2 4788,-1532.2 4788,-1509.4 4761.01,-1509.4"/>
-<text xml:space="preserve" text-anchor="start" x="4764.01" y="-1517.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10738,-1646.31C10583.28,-1627.83 10386.65,-1606.14 10211,-1592.2 9259.44,-1516.67 9009.12,-1608.97 8068,-1449.4 8044.14,-1445.35 8019.52,-1440.56 7994.88,-1435.33"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7995.55,-1432.79 7987.66,-1433.78 7994.44,-1437.93 7995.55,-1432.79"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8686.45,-1509.4 8686.45,-1532.2 8713.44,-1532.2 8713.44,-1509.4 8686.45,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="8689.45" y="-1517.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- conversion&#45;&gt;project_model -->
-<g id="edge66" class="edge">
+<g id="edge70" class="edge">
 <title>conversion&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4125.06,-1592.29C4107.44,-1528.44 4088,-1439.96 4088,-1360.4 4088,-1360.4 4088,-1360.4 4088,-390 4088,-187.15 4730.89,-121.27 5084.44,-100.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5084.46,-103.01 5091.79,-99.95 5084.15,-97.76 5084.46,-103.01"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4088,-863.8 4088,-886.6 4114.99,-886.6 4114.99,-863.8 4088,-863.8"/>
-<text xml:space="preserve" text-anchor="start" x="4091" y="-872" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11290.1,-1612.63C11437.8,-1569.77 11598.01,-1511.12 11641,-1449.4 11740.56,-1306.45 11811.46,-1077.9 11564,-623.8 11478.16,-466.29 11242.89,-369.51 10995,-301 10616.23,-196.32 7878.67,-117.86 7066.53,-96.68"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7066.78,-94.06 7059.21,-96.49 7066.64,-99.31 7066.78,-94.06"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="11682.08,-863.8 11682.08,-886.6 11709.07,-886.6 11709.07,-863.8 11682.08,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="11685.08" y="-872" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- conversion&#45;&gt;script -->
-<g id="edge65" class="edge">
+<g id="edge69" class="edge">
 <title>conversion&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4196.99,-1592.6C4254.3,-1484.71 4363.6,-1302.57 4501,-1186.6 4548.4,-1146.59 4573.17,-1157.42 4627,-1126.6 5029.56,-896.09 5062.68,-719.14 5491,-541 5649.87,-474.93 5839.7,-437.72 5990.39,-417.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5990.64,-419.63 5997.72,-416.02 5989.93,-414.42 5990.64,-419.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4887.79,-1025.2 4887.79,-1048 4914.78,-1048 4914.78,-1025.2 4887.79,-1025.2"/>
-<text xml:space="preserve" text-anchor="start" x="4890.79" y="-1033.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11001.92,-1592.52C10967.25,-1351.03 10860.05,-689.79 10707,-541 10654.92,-490.37 10493.79,-452.62 10348.45,-427.78"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10349.27,-425.26 10341.44,-426.59 10348.4,-430.43 10349.27,-425.26"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10919.43,-1025.2 10919.43,-1048 10946.43,-1048 10946.43,-1025.2 10919.43,-1025.2"/>
+<text xml:space="preserve" text-anchor="start" x="10922.43" y="-1033.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- entities&#45;&gt;files -->
-<g id="edge69" class="edge">
+<g id="edge73" class="edge">
 <title>entities&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5338.09,-1332.11C4721.39,-1273.15 3230.5,-1130.59 2575.56,-1067.96"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2576.23,-1065.39 2568.52,-1067.29 2575.73,-1070.62 2576.23,-1065.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4036.1,-1186.6 4036.1,-1209.4 4294.14,-1209.4 4294.14,-1186.6 4036.1,-1186.6"/>
-<text xml:space="preserve" text-anchor="start" x="4039.1" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体层唯一业务 IO；读取与提交分别授权到文件</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7434.89,-1322.02C7158.61,-1285.92 6720.6,-1229.88 6341,-1186.6 5950.54,-1142.09 5500.34,-1096.86 5205.82,-1068.1"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5206.15,-1065.5 5198.43,-1067.38 5205.64,-1070.72 5206.15,-1065.5"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6527.38,-1186.6 6527.38,-1209.4 6785.43,-1209.4 6785.43,-1186.6 6527.38,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="6530.38" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体层唯一业务 IO；读取与提交分别授权到文件</text>
 </g>
 <!-- entities&#45;&gt;project_model -->
-<g id="edge73" class="edge">
+<g id="edge77" class="edge">
 <title>entities&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5512.25,-1269.56C5367.34,-1134.28 5106.47,-860.83 5006,-563.8 4957.45,-420.27 5079.72,-277.09 5183.62,-186.53"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5185.13,-188.7 5189.09,-181.81 5181.7,-184.72 5185.13,-188.7"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7435.06,-1276.56C7352.7,-1241.21 7267.71,-1192.43 7205,-1126.6 6947.16,-855.95 6870.16,-392.31 6848.25,-190.13"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6850.88,-190.02 6847.48,-182.84 6845.66,-190.57 6850.88,-190.02"/>
 </g>
 <!-- entities&#45;&gt;script -->
-<g id="edge72" class="edge">
+<g id="edge76" class="edge">
 <title>entities&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5634.83,-1269.78C5658.47,-1183.37 5701.26,-1050.2 5763,-946.6 5870.09,-766.92 6039.49,-591.86 6148.93,-487.97"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6150.54,-490.07 6154.18,-483.01 6146.93,-486.25 6150.54,-490.07"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5813.29,-863.8 5813.29,-886.6 5840.29,-886.6 5840.29,-863.8 5813.29,-863.8"/>
-<text xml:space="preserve" text-anchor="start" x="5816.29" y="-872" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7917.02,-1269.47C8016.36,-1226.6 8136.99,-1174.26 8245,-1126.6 8505.78,-1011.54 8566.49,-972.44 8830.01,-863.8 9170.38,-723.48 9569.22,-576.32 9824.11,-484.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9824.86,-486.94 9831.03,-481.93 9823.08,-482 9824.86,-486.94"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8830.01,-863.8 8830.01,-886.6 8857,-886.6 8857,-863.8 8830.01,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="8833.01" y="-872" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- entities&#45;&gt;semantic -->
-<g id="edge70" class="edge">
+<g id="edge74" class="edge">
 <title>entities&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5735.26,-1269.47C5793.81,-1226.87 5863.98,-1175.83 5923.55,-1132.49"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5924.92,-1134.74 5929.44,-1128.21 5921.83,-1130.5 5924.92,-1134.74"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5846.72,-1186.6 5846.72,-1209.4 5922.74,-1209.4 5922.74,-1186.6 5846.72,-1186.6"/>
-<text xml:space="preserve" text-anchor="start" x="5849.72" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">快照语义装配</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7554.57,-1269.5C7535.12,-1252.01 7517.77,-1231.98 7505.49,-1209.4 7493.57,-1187.49 7488.42,-1161.6 7486.89,-1136.65"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7489.52,-1136.81 7486.58,-1129.43 7484.28,-1137.03 7489.52,-1136.81"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7505.49,-1186.6 7505.49,-1209.4 7818,-1209.4 7818,-1186.6 7505.49,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="7508.49" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档</text>
 </g>
 <!-- entities&#45;&gt;analysis -->
-<g id="edge71" class="edge">
+<g id="edge75" class="edge">
 <title>entities&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5887.73,-1280.02C6026.24,-1238.33 6196.02,-1183.92 6345,-1126.6 6597.51,-1029.45 6879.98,-896.56 7060.66,-808.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7061.68,-810.73 7067.27,-805.08 7059.38,-806.01 7061.68,-810.73"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6762.08,-1025.2 6762.08,-1048 7001.46,-1048 7001.46,-1025.2 6762.08,-1025.2"/>
-<text xml:space="preserve" text-anchor="start" x="6765.08" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">从同次快照与脚本 AST 构造符号表及调用图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7798.82,-1269.59C7815.35,-1250.62 7831.6,-1230.04 7845,-1209.4 7928.01,-1081.48 7993.48,-916.66 8030.23,-813.33"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8032.66,-814.33 8032.68,-806.38 8027.71,-812.58 8032.66,-814.33"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7978.23,-1025.2 7978.23,-1048 8217.61,-1048 8217.61,-1025.2 7978.23,-1025.2"/>
+<text xml:space="preserve" text-anchor="start" x="7981.23" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">从同次快照与脚本 AST 构造符号表及调用图</text>
 </g>
 <!-- files&#45;&gt;project_model -->
-<g id="edge74" class="edge">
+<g id="edge78" class="edge">
 <title>files&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2347.17,-946.61C2526.4,-774.21 2950.89,-397.81 3390,-240 3696.09,-129.99 4645.67,-101.14 5084.46,-93.62"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5084.25,-96.25 5091.71,-93.5 5084.16,-91 5084.25,-96.25"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2831.59,-541 2831.59,-563.8 3082.64,-563.8 3082.64,-541 2831.59,-541"/>
-<text xml:space="preserve" text-anchor="start" x="2834.59" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">文件边界使用统一相对路径校验与文件事实合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4945.44,-946.61C5060.75,-776.36 5338.5,-406.69 5676,-240 5836.1,-160.92 6322.73,-120.28 6613.63,-102.51"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6613.55,-105.15 6620.87,-102.07 6613.23,-99.91 6613.55,-105.15"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5276.08,-541 5276.08,-563.8 5527.13,-563.8 5527.13,-541 5276.08,-541"/>
+<text xml:space="preserve" text-anchor="start" x="5279.08" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">文件边界使用统一相对路径校验与文件事实合同</text>
 </g>
 <!-- lint_tests&#45;&gt;lint_test_support -->
 <g id="edge12" class="edge">
 <title>lint_tests&#45;&gt;lint_test_support</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9939.65,-2883.71C10015.33,-2828.28 10090,-2748.92 10090,-2651.6 10090,-2651.6 10090,-2651.6 10090,-1681.2 10090,-1502.44 9890.25,-1423.29 9711.88,-1388.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9712.62,-1385.71 9704.76,-1386.87 9711.63,-1390.87 9712.62,-1385.71"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10090,-2155 10090,-2177.8 10201.02,-2177.8 10201.02,-2155 10090,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="10093" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">真实结构化测试输入</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11688.59,-2883.44C11621.55,-2604.9 11415.99,-1750.88 11345.79,-1459.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="11348.36,-1458.71 11344.06,-1452.03 11343.26,-1459.94 11348.36,-1458.71"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="11516,-2155 11516,-2177.8 11627.02,-2177.8 11627.02,-2155 11516,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="11519" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">真实结构化测试输入</text>
 </g>
 <!-- lint_tests&#45;&gt;lint -->
 <g id="edge13" class="edge">
 <title>lint_tests&#45;&gt;lint</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9732.8,-2883.69C9721.84,-2863.93 9710.41,-2843.02 9700,-2823.4 9468.78,-2387.52 9498.52,-2225.06 9200,-1832.2 8979.12,-1541.52 8642.93,-1270.63 8458.85,-1132.74"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8460.48,-1130.67 8452.9,-1128.28 8457.33,-1134.88 8460.48,-1130.67"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9372.57,-1993.6 9372.57,-2016.4 9518.6,-2016.4 9518.6,-1993.6 9372.57,-1993.6"/>
-<text xml:space="preserve" text-anchor="start" x="9375.57" y="-1999.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证方法规则和完整图规则</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11371.14,-2931.39C11061.65,-2874.08 10620.5,-2738.08 10405,-2417.8 10280.25,-2232.38 10351.96,-2133.26 10399.97,-1915 10415,-1846.71 10450.98,-1840.49 10466,-1772.2 10483.19,-1694.07 10508.44,-1660.02 10466,-1592.2 10366.85,-1433.76 9897.67,-1241.64 9592.67,-1130.14"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9593.58,-1127.68 9585.64,-1127.57 9591.78,-1132.61 9593.58,-1127.68"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10399.97,-1993.6 10399.97,-2016.4 10546,-2016.4 10546,-1993.6 10399.97,-1993.6"/>
+<text xml:space="preserve" text-anchor="start" x="10402.97" y="-1999.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证方法规则和完整图规则</text>
 </g>
 <!-- lint_tests&#45;&gt;script -->
 <g id="edge14" class="edge">
 <title>lint_tests&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9765.7,-2883.47C9749.25,-2799.95 9723.46,-2671.58 9699,-2560.6 9635.52,-2272.63 9684.11,-2175.54 9546,-1915 9414.49,-1666.92 9220.82,-1711.07 9119,-1449.4 9037.96,-1241.14 9256.91,-1124.76 9122,-946.6 8809.32,-533.67 7169.25,-426.6 6519.99,-400.19"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6520.18,-397.57 6512.58,-399.89 6519.97,-402.82 6520.18,-397.57"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9434.64,-1670.8 9434.64,-1693.6 9545.66,-1693.6 9545.66,-1670.8 9434.64,-1670.8"/>
-<text xml:space="preserve" text-anchor="start" x="9437.64" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">消费共享 AST 类型</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M12021.23,-2883.52C12121.39,-2834.52 12207,-2760.72 12207,-2651.6 12207,-2651.6 12207,-2651.6 12207,-1681.2 12207,-1600.32 12192.05,-1576.57 12147,-1509.4 12055.18,-1372.49 11177.84,-597.57 11023,-541 10805.73,-461.62 10734.3,-518.24 10506,-481 10454.89,-472.66 10400.59,-462.33 10348.55,-451.7"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10349.36,-449.18 10341.49,-450.25 10348.31,-454.33 10349.36,-449.18"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="12207,-1670.8 12207,-1693.6 12318.02,-1693.6 12318.02,-1670.8 12207,-1670.8"/>
+<text xml:space="preserve" text-anchor="start" x="12210" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">消费共享 AST 类型</text>
 </g>
 <!-- lint_test_support&#45;&gt;project_model -->
 <g id="edge37" class="edge">
 <title>lint_test_support&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9524.3,-1269.55C9573.72,-1209.19 9626,-1124.75 9626,-1037.6 9626,-1037.6 9626,-1037.6 9626,-390 9626,-183.07 6426.27,-110.81 5537.55,-94.73"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5537.77,-92.1 5530.22,-94.59 5537.68,-97.35 5537.77,-92.1"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9626,-702.4 9626,-725.2 9702.01,-725.2 9702.01,-702.4 9626,-702.4"/>
-<text xml:space="preserve" text-anchor="start" x="9629" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">真实逻辑实体</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11362.09,-1269.68C11429.15,-1106.35 11541.06,-755.23 11373,-541 11104.4,-198.61 7946.73,-112.33 7066.52,-94.87"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7066.85,-92.25 7059.29,-94.72 7066.74,-97.5 7066.85,-92.25"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="11460.5,-702.4 11460.5,-725.2 11536.51,-725.2 11536.51,-702.4 11460.5,-702.4"/>
+<text xml:space="preserve" text-anchor="start" x="11463.5" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">真实逻辑实体</text>
 </g>
 <!-- lint_test_support&#45;&gt;lint -->
 <g id="edge34" class="edge">
 <title>lint_test_support&#45;&gt;lint</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9174.36,-1282.27C9015.65,-1236.45 8812.54,-1177.8 8644.97,-1129.41"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8645.84,-1126.93 8637.91,-1127.37 8644.39,-1131.98 8645.84,-1126.93"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8915.81,-1186.6 8915.81,-1209.4 9003.49,-1209.4 9003.49,-1186.6 8915.81,-1186.6"/>
-<text xml:space="preserve" text-anchor="start" x="8918.81" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">构造纯检查输入</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11058.41,-1323.33C10748.4,-1281.11 10218.62,-1205.93 9766,-1126.6 9742.08,-1122.41 9717.47,-1117.92 9692.68,-1113.27"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9693.26,-1110.71 9685.4,-1111.9 9692.28,-1115.87 9693.26,-1110.71"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10235.33,-1186.6 10235.33,-1209.4 10323.02,-1209.4 10323.02,-1186.6 10235.33,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="10238.33" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">构造纯检查输入</text>
 </g>
 <!-- lint_test_support&#45;&gt;script -->
 <g id="edge36" class="edge">
 <title>lint_test_support&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9443.74,-1269.55C9449.42,-1097.4 9434.19,-719.69 9211,-541 9106.86,-457.62 7225.91,-411.46 6519.85,-397.01"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6520.12,-394.39 6512.57,-396.86 6520.01,-399.64 6520.12,-394.39"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9406.6,-863.8 9406.6,-886.6 9433.59,-886.6 9433.59,-863.8 9406.6,-863.8"/>
-<text xml:space="preserve" text-anchor="start" x="9409.6" y="-872" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11266.01,-1269.56C11254.33,-1249.99 11242.42,-1229.19 11232,-1209.4 11080.09,-920.77 11186.7,-740.94 10929,-541 10840.13,-472.04 10562.02,-432.59 10348.89,-411.83"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10349.2,-409.22 10341.49,-411.12 10348.7,-414.45 10349.2,-409.22"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="11128.78,-863.8 11128.78,-886.6 11155.77,-886.6 11155.77,-863.8 11128.78,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="11131.78" y="-872" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- lint_test_support&#45;&gt;analysis -->
 <g id="edge35" class="edge">
 <title>lint_test_support&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9322.17,-1269.5C9189.37,-1172.67 8961.37,-1021.6 8740,-946.6 8239.25,-776.94 8077.22,-908.59 7559,-803.8 7553.18,-802.62 7547.31,-801.39 7541.41,-800.11"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7542.29,-797.62 7534.4,-798.57 7541.16,-802.75 7542.29,-797.62"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9103.23,-1025.2 9103.23,-1048 9214.25,-1048 9214.25,-1025.2 9103.23,-1025.2"/>
-<text xml:space="preserve" text-anchor="start" x="9106.23" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">同次符号和调用分析</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M11058.28,-1279.73C10745.67,-1188.83 10207.79,-1039.84 9738,-946.6 9257.77,-851.29 8692.38,-781.78 8356.59,-744.91"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8356.98,-742.31 8349.24,-744.11 8356.41,-747.53 8356.98,-742.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="10489.17,-1025.2 10489.17,-1048 10600.19,-1048 10600.19,-1025.2 10489.17,-1025.2"/>
+<text xml:space="preserve" text-anchor="start" x="10492.17" y="-1031" font-family="Arial" font-size="14.00" fill="#c9c9c9">同次符号和调用分析</text>
 </g>
 <!-- lint&#45;&gt;script -->
-<g id="edge68" class="edge">
+<g id="edge72" class="edge">
 <title>lint&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8173.2,-946.68C8126.38,-919.83 8074.69,-890.43 8027,-863.8 7832.17,-755.01 7796.71,-697.25 7586,-623.8 7228.74,-499.27 6793.28,-439.64 6519.99,-412.57"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6520.26,-409.96 6512.54,-411.84 6519.75,-415.18 6520.26,-409.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7921.77,-702.4 7921.77,-725.2 7948.76,-725.2 7948.76,-702.4 7921.77,-702.4"/>
-<text xml:space="preserve" text-anchor="start" x="7924.77" y="-710.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9429.74,-946.79C9571.97,-826.18 9825.17,-611.47 9971.37,-487.5"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9972.79,-489.75 9976.81,-482.89 9969.39,-485.74 9972.79,-489.75"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9804.63,-702.4 9804.63,-725.2 9831.63,-725.2 9831.63,-702.4 9804.63,-702.4"/>
+<text xml:space="preserve" text-anchor="start" x="9807.63" y="-710.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- lint&#45;&gt;analysis -->
-<g id="edge67" class="edge">
+<g id="edge71" class="edge">
 <title>lint&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8116.63,-946.62C8044.31,-917.92 7962.33,-887.45 7886,-863.8 7774.85,-829.36 7650.64,-798.65 7541.57,-774.19"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7542.24,-771.65 7534.35,-772.58 7541.1,-776.78 7542.24,-771.65"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7947.17,-863.8 7947.17,-886.6 7999.85,-886.6 7999.85,-863.8 7947.17,-863.8"/>
-<text xml:space="preserve" text-anchor="start" x="7950.17" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">分析结果</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9120.83,-946.64C9047.23,-917.1 8962.87,-886.1 8884,-863.8 8711.79,-815.12 8514.6,-778.72 8356.64,-754.09"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="8357.09,-751.51 8349.28,-752.95 8356.29,-756.69 8357.09,-751.51"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="8957.96,-863.8 8957.96,-886.6 9010.63,-886.6 9010.63,-863.8 8957.96,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="8960.96" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">分析结果</text>
 </g>
 <!-- script&#45;&gt;conversion -->
-<g id="edge80" class="edge">
+<g id="edge84" class="edge">
 <title>script&#45;&gt;conversion</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6089.8,-480.92C6012.47,-523.23 5919.43,-575.11 5837,-623.8 5258.62,-965.41 4586.59,-1398.6 4297.41,-1586.8"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4296.36,-1584.35 4291.5,-1590.65 4299.22,-1588.75 4296.36,-1584.35"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M10338.48,-452.58C10391.37,-473.99 10443.55,-502.69 10485,-541 10568.2,-617.9 10864.57,-1320.45 10973.47,-1582.9"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10970.97,-1583.71 10976.26,-1589.63 10975.82,-1581.7 10970.97,-1583.71"/>
 </g>
 <!-- script&#45;&gt;project_model -->
-<g id="edge81" class="edge">
+<g id="edge85" class="edge">
 <title>script&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6000.47,-309.38C5855.95,-263.61 5676.63,-206.81 5537.08,-162.61"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5537.94,-160.13 5529.99,-160.36 5536.35,-165.13 5537.94,-160.13"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M9829.45,-366.54C9213.87,-309.8 7652.32,-165.87 7066.58,-111.88"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7067.04,-109.29 7059.33,-111.22 7066.56,-114.52 7067.04,-109.29"/>
 </g>
 <!-- assets&#45;&gt;asset_generation -->
 <g id="edge38" class="edge">
 <title>assets&#45;&gt;asset_generation</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1730.25,-2237.87C1614.9,-2194.53 1476.26,-2142.46 1359.63,-2098.64"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1360.62,-2096.21 1352.68,-2096.03 1358.77,-2101.13 1360.62,-2096.21"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1565.61,-2155 1565.61,-2177.8 1723.3,-2177.8 1723.3,-2155 1565.61,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="1568.61" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">将生成及评阅委托给能力入口</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3279.04,-2237.87C3062.75,-2183.83 2792,-2116.18 2598.88,-2067.93"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2599.72,-2065.44 2591.81,-2066.16 2598.45,-2070.53 2599.72,-2065.44"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3031.5,-2155 3031.5,-2177.8 3212.53,-2177.8 3212.53,-2155 3031.5,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="3034.5" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用生成和评阅的输入与结果合同</text>
 </g>
 <!-- assets&#45;&gt;asset_processing -->
 <g id="edge39" class="edge">
 <title>assets&#45;&gt;asset_processing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1968.39,-2237.87C1969.03,-2196.67 1969.79,-2147.56 1970.45,-2105.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1973.08,-2105.4 1970.57,-2097.86 1967.83,-2105.31 1973.08,-2105.4"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1969.65,-2155 1969.65,-2177.8 2244.04,-2177.8 2244.04,-2155 1969.65,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="1972.65" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付候选文件组与验收要求，或选定图片与切片参数</text>
-</g>
-<!-- assets&#45;&gt;asset_candidates -->
-<g id="edge40" class="edge">
-<title>assets&#45;&gt;asset_candidates</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2212.9,-2237.87C2332.83,-2194.49 2476.99,-2142.35 2598.21,-2098.51"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2599,-2101.02 2605.16,-2096 2597.21,-2096.08 2599,-2101.02"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2437.1,-2155 2437.1,-2177.8 2641.47,-2177.8 2641.47,-2155 2437.1,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="2440.1" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">持有暂存标识并按候选寿命读取与释放</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3636.66,-2237.87C3637.43,-2196.67 3638.35,-2147.56 3639.15,-2105.17"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3641.77,-2105.4 3639.28,-2097.86 3636.52,-2105.31 3641.77,-2105.4"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3638.18,-2155 3638.18,-2177.8 3772.54,-2177.8 3772.54,-2155 3638.18,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="3641.18" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用候选测量及预览合同</text>
 </g>
 <!-- editing&#45;&gt;view_service -->
-<g id="edge41" class="edge">
+<g id="edge40" class="edge">
 <title>editing&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5014.46,-2237.94C4986.04,-2220.85 4959.13,-2200.91 4936.5,-2177.8 4916.46,-2157.33 4901.18,-2130.72 4889.73,-2104.58"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4892.2,-2103.66 4886.87,-2097.77 4887.36,-2105.7 4892.2,-2103.66"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4936.5,-2155 4936.5,-2177.8 5193,-2177.8 5193,-2155 4936.5,-2155"/>
-<text xml:space="preserve" text-anchor="start" x="4939.5" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读取具名视图；提交后的派生刷新由Host驱动</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6530.36,-2312.02C7469.29,-2261.25 10505.63,-2096.97 10518,-2095 10541.89,-2091.2 10566.55,-2086.38 10591.12,-2080.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10591.57,-2083.55 10598.32,-2079.34 10590.43,-2078.42 10591.57,-2083.55"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9368.73,-2155 9368.73,-2177.8 9625.23,-2177.8 9625.23,-2155 9368.73,-2155"/>
+<text xml:space="preserve" text-anchor="start" x="9371.73" y="-2160.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读取具名视图；提交后的派生刷新由Host驱动</text>
 </g>
 <!-- editing&#45;&gt;conversion -->
-<g id="edge42" class="edge">
+<g id="edge41" class="edge">
 <title>editing&#45;&gt;conversion</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4979.63,-2246.84C4791.26,-2190.47 4567.93,-2120.64 4528.01,-2095 4398.87,-2012.08 4285.72,-1873.7 4218.37,-1780.5"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4220.67,-1779.2 4214.16,-1774.64 4216.4,-1782.26 4220.67,-1779.2"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4528.01,-1993.6 4528.01,-2016.4 4555,-2016.4 4555,-1993.6 4528.01,-1993.6"/>
-<text xml:space="preserve" text-anchor="start" x="4531.01" y="-2001.8" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6530.37,-2302.74C6864.21,-2273.35 7446.09,-2222.05 7945,-2177.8 8357.9,-2141.18 8464.15,-2157.09 8874,-2095 9423.26,-2011.78 9550.08,-1935.1 10096,-1832.2 10259.71,-1801.34 10301.56,-1798.89 10466,-1772.2 10550.91,-1758.42 10643.22,-1743.43 10727.45,-1729.75"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="10727.71,-1732.37 10734.69,-1728.58 10726.87,-1727.19 10727.71,-1732.37"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="9707.51,-1993.6 9707.51,-2016.4 9734.51,-2016.4 9734.51,-1993.6 9707.51,-1993.6"/>
+<text xml:space="preserve" text-anchor="start" x="9710.51" y="-2001.8" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- editing&#45;&gt;entities -->
-<g id="edge43" class="edge">
+<g id="edge42" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5286.06,-2238.05C5353.42,-2057.23 5506.1,-1647.37 5576.36,-1458.75"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5578.74,-1459.9 5578.89,-1451.95 5573.82,-1458.07 5578.74,-1459.9"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5437.15,-1832.2 5437.15,-1855 5594.85,-1855 5594.85,-1832.2 5437.15,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="5440.15" y="-1838" font-family="Arial" font-size="14.00" fill="#c9c9c9">编辑候选经唯一实体入口提交</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6504.92,-2237.92C6543.32,-2220.22 6581.61,-2200.11 6616,-2177.8 6758.65,-2085.28 6766.59,-2027.58 6894,-1915 7117.33,-1717.66 7175.96,-1668.46 7428,-1509.4 7457.96,-1490.49 7490.56,-1471.73 7522.61,-1454.22"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7523.64,-1456.65 7528.97,-1450.76 7521.13,-1452.03 7523.64,-1456.65"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6986.69,-1832.2 6986.69,-1855 7144.38,-1855 7144.38,-1832.2 6986.69,-1832.2"/>
+<text xml:space="preserve" text-anchor="start" x="6989.69" y="-1838" font-family="Arial" font-size="14.00" fill="#c9c9c9">编辑候选经唯一实体入口提交</text>
+</g>
+<!-- editing&#45;&gt;files -->
+<g id="edge43" class="edge">
+<title>editing&#45;&gt;files</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5983.62,-2251.51C5901.87,-2228.45 5812.14,-2202.62 5730,-2177.8 5589.14,-2135.24 4583.75,-1864.69 4469.3,-1772.2 4366.64,-1689.24 4291.84,-1635.44 4331,-1509.4 4382.66,-1343.12 4419.09,-1297.89 4553,-1186.6 4577.95,-1165.86 4606.25,-1147.47 4635.58,-1131.32"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4636.7,-1133.7 4642.05,-1127.82 4634.2,-1129.08 4636.7,-1133.7"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4469.3,-1670.8 4469.3,-1693.6 4662,-1693.6 4662,-1670.8 4469.3,-1670.8"/>
+<text xml:space="preserve" text-anchor="start" x="4472.3" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">保留编辑失败的错误对象和原始原因</text>
 </g>
 <!-- editing&#45;&gt;project_model -->
-<g id="edge46" class="edge">
+<g id="edge47" class="edge">
 <title>editing&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4979.9,-2251.99C4961,-2247.1 4942.23,-2242.33 4924,-2237.8 4253.96,-2071.4 3473,-2373.59 3473,-1683.2 3473,-1683.2 3473,-1683.2 3473,-390 3473,-228.5 4592.87,-136.94 5084.34,-104.54"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5084.42,-107.17 5091.73,-104.06 5084.08,-101.93 5084.42,-107.17"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3473,-1186.6 3473,-1209.4 3654.03,-1209.4 3654.03,-1186.6 3473,-1186.6"/>
-<text xml:space="preserve" text-anchor="start" x="3476" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">纯变更计划使用当前逻辑实体快照</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6127.6,-2237.91C6104.54,-2219.35 6081.64,-2198.96 6062,-2177.8 6032.11,-2145.6 6026.09,-2135.04 6008,-2095 5837.78,-1718.37 5759,-1612.31 5759,-1199 5759,-1199 5759,-1199 5759,-390 5759,-214.23 6296.64,-137.67 6613.6,-107.8"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6613.6,-110.44 6620.83,-107.13 6613.12,-105.21 6613.6,-110.44"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5759.01,-1186.6 5759.01,-1209.4 5940.04,-1209.4 5940.04,-1186.6 5759.01,-1186.6"/>
+<text xml:space="preserve" text-anchor="start" x="5762.01" y="-1192.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">纯变更计划使用当前逻辑实体快照</text>
+</g>
+<!-- editing&#45;&gt;script -->
+<g id="edge46" class="edge">
+<title>editing&#45;&gt;script</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6152.18,-2237.85C6094.7,-2178.84 6035,-2095.91 6035,-2006 6035,-2006 6035,-2006 6035,-1358.4 6035,-880.2 6659.65,-1220.48 7002,-886.6 7118.83,-772.66 6994.94,-638.23 7126,-541 7233.21,-461.46 9113.56,-412.91 9819.29,-397.42"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9819.13,-400.05 9826.57,-397.26 9819.01,-394.8 9819.13,-400.05"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6035,-1348 6035,-1370.8 6215.28,-1370.8 6215.28,-1348 6035,-1348"/>
+<text xml:space="preserve" text-anchor="start" x="6038" y="-1353.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取 BeScript 的 Canvas 引用</text>
 </g>
 <!-- editing&#45;&gt;semantic -->
 <g id="edge44" class="edge">
 <title>editing&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5353.85,-2238.07C5452.85,-2147.82 5604.52,-2000.85 5714,-1855 5838.27,-1689.44 5864.56,-1640.98 5943,-1449.4 5985.33,-1346.02 6016.32,-1221.47 6034.63,-1136.61"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6037.17,-1137.3 6036.17,-1129.42 6032.03,-1136.2 6037.17,-1137.3"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5881.36,-1670.8 5881.36,-1693.6 6027.39,-1693.6 6027.39,-1670.8 5881.36,-1670.8"/>
-<text xml:space="preserve" text-anchor="start" x="5884.36" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证候选零件的转换上下文</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6324.98,-2238.19C6525.42,-1977.25 7103.34,-1227.31 7156,-1186.6 7185.02,-1164.17 7217.94,-1144.34 7251.59,-1127.08"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7252.42,-1129.6 7257.93,-1123.88 7250.05,-1124.92 7252.42,-1129.6"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6819.45,-1670.8 6819.45,-1693.6 6965.48,-1693.6 6965.48,-1670.8 6819.45,-1670.8"/>
+<text xml:space="preserve" text-anchor="start" x="6822.45" y="-1676.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证候选零件的转换上下文</text>
 </g>
 <!-- editing&#45;&gt;analysis -->
 <g id="edge45" class="edge">
 <title>editing&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5424.11,-2237.9C5500.17,-2196.69 5589.97,-2145.69 5668,-2095 5850.06,-1976.74 6247.49,-1587.72 6449.97,-1509.4 6580.52,-1458.9 6971.65,-1541.57 7077,-1449.4 7260.11,-1289.21 7267.5,-974.6 7257.79,-814.09"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7260.41,-814.09 7257.32,-806.77 7255.18,-814.42 7260.41,-814.09"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6449.97,-1509.4 6449.97,-1532.2 6631,-1532.2 6631,-1509.4 6449.97,-1509.4"/>
-<text xml:space="preserve" text-anchor="start" x="6452.97" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对原始与候选的符号和调用诊断</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6284.57,-2237.81C6312.25,-2152.87 6358.41,-2022.29 6412,-1915 6611.44,-1515.72 6726.51,-1450.1 7034,-1126.6 7110.02,-1046.62 7109.97,-1002.69 7205,-946.6 7421.38,-818.89 7509.65,-870.1 7752,-803.8 7757.81,-802.21 7763.68,-800.6 7769.6,-798.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7770.15,-801.54 7776.68,-797.01 7768.75,-796.48 7770.15,-801.54"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6666.81,-1509.4 6666.81,-1532.2 6847.85,-1532.2 6847.85,-1509.4 6666.81,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="6669.81" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对原始与候选的符号和调用诊断</text>
 </g>
 <!-- preview&#45;&gt;entities -->
-<g id="edge53" class="edge">
+<g id="edge55" class="edge">
 <title>preview&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5826.89,-2237.95C5769.46,-2131.14 5677.99,-1944.7 5637,-1772.2 5612.13,-1667.53 5608.18,-1543.89 5609.17,-1459.59"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5611.79,-1459.82 5609.27,-1452.28 5606.54,-1459.74 5611.79,-1459.82"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5658.81,-1832.2 5658.81,-1855 5758.16,-1855 5758.16,-1832.2 5658.81,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="5661.81" y="-1838" font-family="Arial" font-size="14.00" fill="#c9c9c9">预览只读实体资源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5198.44,-1610.22C5226.45,-1603.42 5254.75,-1597.21 5282,-1592.2 6048.98,-1451.34 6968.94,-1393.19 7424.88,-1371.64"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7424.84,-1374.27 7432.21,-1371.3 7424.6,-1369.03 7424.84,-1374.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5809.68,-1509.4 5809.68,-1532.2 5909.04,-1532.2 5909.04,-1509.4 5809.68,-1509.4"/>
+<text xml:space="preserve" text-anchor="start" x="5812.68" y="-1515.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">预览只读实体资源</text>
+</g>
+<!-- preview&#45;&gt;project_model -->
+<g id="edge56" class="edge">
+<title>preview&#45;&gt;project_model</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4728.08,-1592.29C4579.61,-1527.48 4414,-1437.84 4414,-1360.4 4414,-1360.4 4414,-1360.4 4414,-390 4414,-169.61 6011.43,-110.01 6613.8,-95.38"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6613.45,-98.01 6620.88,-95.2 6613.32,-92.76 6613.45,-98.01"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4414,-863.8 4414,-886.6 4665.05,-886.6 4665.05,-863.8 4414,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="4417" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用文件、目录和固定输入组成的完整读取基准</text>
 </g>
 <!-- asset_generation&#45;&gt;config -->
-<g id="edge55" class="edge">
+<g id="edge59" class="edge">
 <title>asset_generation&#45;&gt;config</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1032.6,-1915.07C994.57,-1873 949.09,-1822.68 910.23,-1779.69"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="912.31,-1778.08 905.33,-1774.28 908.41,-1781.6 912.31,-1778.08"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="976.7,-1832.2 976.7,-1855 1003.69,-1855 1003.69,-1832.2 976.7,-1832.2"/>
-<text xml:space="preserve" text-anchor="start" x="979.7" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2113.31,-1966.18C1705.24,-1901.24 880.14,-1769.95 515.39,-1711.9"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="515.81,-1709.31 507.99,-1710.73 514.98,-1714.5 515.81,-1709.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1403.45,-1832.2 1403.45,-1855 1430.44,-1855 1430.44,-1832.2 1403.45,-1832.2"/>
+<text xml:space="preserve" text-anchor="start" x="1406.45" y="-1840.4" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- semantic&#45;&gt;project_model -->
-<g id="edge77" class="edge">
+<g id="edge81" class="edge">
 <title>semantic&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5855.92,-946.65C5827.64,-929.1 5800.29,-909.06 5777,-886.6 5562.2,-679.47 5413.14,-352.14 5347.96,-189.49"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5350.51,-188.77 5345.29,-182.78 5345.63,-190.72 5350.51,-188.77"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5530.89,-541 5530.89,-563.8 5630.24,-563.8 5630.24,-541 5530.89,-541"/>
-<text xml:space="preserve" text-anchor="start" x="5533.89" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">工程逻辑快照合同</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7434.29,-946.73C7311.13,-769.4 7035.74,-372.85 6907.77,-188.59"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6909.95,-187.12 6903.52,-182.46 6905.64,-190.12 6909.95,-187.12"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7168,-541 7168,-563.8 7267.35,-563.8 7267.35,-541 7168,-541"/>
+<text xml:space="preserve" text-anchor="start" x="7171" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">工程逻辑快照合同</text>
 </g>
 <!-- semantic&#45;&gt;script -->
-<g id="edge76" class="edge">
+<g id="edge80" class="edge">
 <title>semantic&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6081.74,-946.79C6119.07,-827.26 6185.26,-615.31 6224.13,-490.85"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6226.59,-491.77 6226.32,-483.82 6221.58,-490.2 6226.59,-491.77"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6181.02,-702.4 6181.02,-725.2 6208.01,-725.2 6208.01,-702.4 6181.02,-702.4"/>
-<text xml:space="preserve" text-anchor="start" x="6184.02" y="-710.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7513.35,-947.03C7537.23,-850.68 7590.15,-700.22 7698.01,-623.8 7868.13,-503.27 9233.78,-429.41 9819.16,-403"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9819.03,-405.64 9826.4,-402.68 9818.79,-400.39 9819.03,-405.64"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7698.01,-702.4 7698.01,-725.2 7725,-725.2 7725,-702.4 7698.01,-702.4"/>
+<text xml:space="preserve" text-anchor="start" x="7701.01" y="-710.6" font-family="Arial" font-weight="bold" font-size="14.00" fill="#c9c9c9">[...]</text>
 </g>
 <!-- semantic&#45;&gt;analysis -->
-<g id="edge75" class="edge">
+<g id="edge79" class="edge">
 <title>semantic&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6289.4,-953.99C6380.62,-923.74 6486.29,-890.36 6583.32,-863.8 6703.99,-830.77 6838.44,-799.59 6954.67,-774.38"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6955.05,-776.98 6961.82,-772.83 6953.94,-771.85 6955.05,-776.98"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6583.32,-863.8 6583.32,-886.6 6671,-886.6 6671,-863.8 6583.32,-863.8"/>
-<text xml:space="preserve" text-anchor="start" x="6586.32" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">符号表与调用图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7640.23,-946.63C7685.13,-919.51 7735,-889.97 7781.32,-863.8 7813.71,-845.5 7848.51,-826.54 7882.23,-808.52"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7883.19,-810.98 7888.58,-805.13 7880.72,-806.35 7883.19,-810.98"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="7781.32,-863.8 7781.32,-886.6 7869,-886.6 7869,-863.8 7781.32,-863.8"/>
+<text xml:space="preserve" text-anchor="start" x="7784.32" y="-869.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">符号表与调用图</text>
 </g>
 <!-- analysis&#45;&gt;project_model -->
-<g id="edge79" class="edge">
+<g id="edge83" class="edge">
 <title>analysis&#45;&gt;project_model</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7131.97,-623.95C7001.41,-528.64 6779.44,-380.31 6565,-301 6220.36,-173.54 5793.71,-123.05 5537.42,-103.32"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5537.93,-100.73 5530.25,-102.78 5537.53,-105.96 5537.93,-100.73"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M7947.64,-623.85C7807.99,-519.71 7562.54,-347.78 7330,-240 7246.68,-201.38 7150.83,-169.67 7066.12,-145.58"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="7066.96,-143.09 7059.03,-143.58 7065.53,-148.14 7066.96,-143.09"/>
 </g>
 <!-- analysis&#45;&gt;script -->
-<g id="edge78" class="edge">
+<g id="edge82" class="edge">
 <title>analysis&#45;&gt;script</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M6972.71,-623.87C6831.04,-578.1 6659.16,-522.57 6519.13,-477.33"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6520.35,-474.97 6512.41,-475.16 6518.74,-479.96 6520.35,-474.97"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M8252.91,-623.9C8327.21,-592.75 8414.12,-560.66 8496,-541 8952.48,-431.4 9500.8,-401.62 9819.12,-394"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="9818.95,-396.63 9826.38,-393.83 9818.83,-391.38 9818.95,-396.63"/>
 </g>
 </g>
 </svg>
@@ -12012,451 +13066,459 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="6886pt" height="1937pt"
- viewBox="0.00 0.00 6886.00 1937.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="6892pt" height="1937pt"
+ viewBox="0.00 0.00 6892.00 1937.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1921.85)">
 <g id="clust1" class="cluster">
 <title>cluster_host</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="3053.28,-1612.4 3053.28,-1898.8 3613.28,-1898.8 3613.28,-1612.4 3053.28,-1612.4"/>
-<text xml:space="preserve" text-anchor="start" x="3061.28" y="-1885.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="4030,-1612.4 4030,-1898.8 4490,-1898.8 4490,-1612.4 4030,-1612.4"/>
+<text xml:space="preserve" text-anchor="start" x="4038" y="-1885.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">工作区 HOST</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_conversion</title>
-<polygon fill="#194b9e" stroke="#1b3d88" points="64.28,-605.6 64.28,-1230.8 1300.28,-1230.8 1300.28,-605.6 64.28,-605.6"/>
-<text xml:space="preserve" text-anchor="start" x="72.28" y="-1217.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">仅缓存状态的转换服务</text>
+<polygon fill="#194b9e" stroke="#1b3d88" points="575,-605.6 575,-1230.8 1811,-1230.8 1811,-605.6 575,-605.6"/>
+<text xml:space="preserve" text-anchor="start" x="583" y="-1217.9" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">仅缓存状态的转换服务</text>
 </g>
 <!-- logic -->
 <g id="node1" class="node">
 <title>logic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3581.73,-1824.4 3084.83,-1824.4 3084.83,-1644.4 3581.73,-1644.4 3581.73,-1824.4"/>
-<text xml:space="preserve" text-anchor="start" x="3243.26" y="-1755.4" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
-<text xml:space="preserve" text-anchor="start" x="3154.88" y="-1732.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
-<text xml:space="preserve" text-anchor="start" x="3104.89" y="-1714.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">共享装配，请求和快照绑定 Host Scope；受控入口接收具名请求与取消信号，由</text>
-<text xml:space="preserve" text-anchor="start" x="3215.75" y="-1696.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 主动分派，工程状态经实体层读取。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4458.46,-1824.4 4061.54,-1824.4 4061.54,-1644.4 4458.46,-1644.4 4458.46,-1824.4"/>
+<text xml:space="preserve" text-anchor="start" x="4169.98" y="-1755.4" font-family="Arial" font-size="20.00" fill="#eff6ff">Host 组合根与受控入口</text>
+<text xml:space="preserve" text-anchor="start" x="4081.6" y="-1732.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一 Effect ManagedRuntime；工作区服务通过原生 Layer</text>
+<text xml:space="preserve" text-anchor="start" x="4162.88" y="-1714.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配，受控调用绑定 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="4103.72" y="-1696.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">并沿用原生取消信号；工程状态通过具名读取入口查询。</text>
 </g>
 <!-- ts -->
 <g id="node2" class="node">
 <title>ts</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1260.39,-1148.4 740.17,-1148.4 740.17,-968.4 1260.39,-968.4 1260.39,-1148.4"/>
-<text xml:space="preserve" text-anchor="start" x="906.93" y="-1088.4" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="846.07" y="-1065.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
-<text xml:space="preserve" text-anchor="start" x="760.22" y="-1047.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="814.4" y="-1029.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
-<text xml:space="preserve" text-anchor="start" x="869" y="-1011.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1135.11,-1148.4 614.89,-1148.4 614.89,-968.4 1135.11,-968.4 1135.11,-1148.4"/>
+<text xml:space="preserve" text-anchor="start" x="781.65" y="-1088.4" font-family="Arial" font-size="20.00" fill="#eff6ff">零件与 TS 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="720.8" y="-1065.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">内部零件实体与 TS 视图双向转换，消费完整 Context</text>
+<text xml:space="preserve" text-anchor="start" x="634.95" y="-1047.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式语义依据，以同次打印状态交付正文、位置映射与独立索引声明。共享 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="689.12" y="-1029.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">服务完成内联双向转换。工作区 Scope 按零件路径持有官方 AST</text>
+<text xml:space="preserve" text-anchor="start" x="743.72" y="-1011.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">与片段状态，视图层统一驱动更新、删除与释放</text>
 </g>
 <!-- html -->
 <g id="node3" class="node">
 <title>html</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="629.89,-1148.4 104.67,-1148.4 104.67,-968.4 629.89,-968.4 629.89,-1148.4"/>
-<text xml:space="preserve" text-anchor="start" x="220.02" y="-1097.4" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="185.13" y="-1074.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
-<text xml:space="preserve" text-anchor="start" x="124.73" y="-1056.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
-<text xml:space="preserve" text-anchor="start" x="172.24" y="-1038.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
-<text xml:space="preserve" text-anchor="start" x="148.47" y="-1020.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
-<text xml:space="preserve" text-anchor="start" x="273.91" y="-1002.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1770.61,-1148.4 1245.39,-1148.4 1245.39,-968.4 1770.61,-968.4 1770.61,-1148.4"/>
+<text xml:space="preserve" text-anchor="start" x="1360.74" y="-1097.4" font-family="Arial" font-size="20.00" fill="#eff6ff">独立 Canvas 与 HTML 视图双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="1325.85" y="-1074.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">工作区 Layer 取得共享 CanvasConversion，无状态组合独立</text>
+<text xml:space="preserve" text-anchor="start" x="1265.45" y="-1056.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体与视图相对路径，复用既有片段转换及固定文档壳交付完整 HTML/XML</text>
+<text xml:space="preserve" text-anchor="start" x="1312.96" y="-1038.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图；反向读取当前文本并保持原实体身份、来源及完整基准。Views</text>
+<text xml:space="preserve" text-anchor="start" x="1289.2" y="-1020.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">唯一调度交付与持久化；缓存、资源读取和 Scope 由共享服务拥有，PNG 由</text>
+<text xml:space="preserve" text-anchor="start" x="1414.63" y="-1002.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">Preview/Renderer 独立交付。</text>
 </g>
 <!-- canvas -->
 <g id="node4" class="node">
 <title>canvas</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1217.47,-825.6 783.09,-825.6 783.09,-645.6 1217.47,-645.6 1217.47,-825.6"/>
-<text xml:space="preserve" text-anchor="start" x="872.47" y="-756.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 与 HTML 片段双向转换</text>
-<text xml:space="preserve" text-anchor="start" x="868.15" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体、Base64 与 Hjson 和 HTML</text>
-<text xml:space="preserve" text-anchor="start" x="803.14" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">片段六向互转；资源读取经实体层，唯一原生 Effect Cache 归工作区</text>
-<text xml:space="preserve" text-anchor="start" x="878.99" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope，按方向、输入和实际资源指纹失效</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1725.19,-825.6 1290.81,-825.6 1290.81,-645.6 1725.19,-645.6 1725.19,-825.6"/>
+<text xml:space="preserve" text-anchor="start" x="1380.19" y="-756.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 与 HTML 片段双向转换</text>
+<text xml:space="preserve" text-anchor="start" x="1375.87" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Canvas 实体、Base64 与 Hjson 和 HTML</text>
+<text xml:space="preserve" text-anchor="start" x="1310.86" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">片段六向互转；资源读取经实体层，唯一原生 Effect Cache 归工作区</text>
+<text xml:space="preserve" text-anchor="start" x="1386.71" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope，按方向、输入和实际资源指纹失效</text>
 </g>
 <!-- diagnostics -->
 <g id="node5" class="node">
 <title>diagnostics</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2527.31,-1148.4 2101.25,-1148.4 2101.25,-968.4 2527.31,-968.4 2527.31,-1148.4"/>
-<text xml:space="preserve" text-anchor="start" x="2280.94" y="-1079.4" font-family="Arial" font-size="20.00" fill="#eff6ff">诊断业务</text>
-<text xml:space="preserve" text-anchor="start" x="2121.3" y="-1056.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint</text>
-<text xml:space="preserve" text-anchor="start" x="2126.73" y="-1038.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host</text>
-<text xml:space="preserve" text-anchor="start" x="2270.52" y="-1020.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有编译程序。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6137.03,-1148.4 5710.97,-1148.4 5710.97,-968.4 6137.03,-968.4 6137.03,-1148.4"/>
+<text xml:space="preserve" text-anchor="start" x="5890.66" y="-1079.4" font-family="Arial" font-size="20.00" fill="#eff6ff">诊断业务</text>
+<text xml:space="preserve" text-anchor="start" x="5731.03" y="-1056.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint</text>
+<text xml:space="preserve" text-anchor="start" x="5736.45" y="-1038.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host</text>
+<text xml:space="preserve" text-anchor="start" x="5880.24" y="-1020.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有编译程序。</text>
 </g>
 <!-- editing -->
 <g id="node6" class="node">
 <title>editing</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3606.73,-1501.6 3059.82,-1501.6 3059.82,-1321.6 3606.73,-1321.6 3606.73,-1501.6"/>
-<text xml:space="preserve" text-anchor="start" x="3299.94" y="-1441.6" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
-<text xml:space="preserve" text-anchor="start" x="3079.88" y="-1418.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
-<text xml:space="preserve" text-anchor="start" x="3203.22" y="-1400.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
-<text xml:space="preserve" text-anchor="start" x="3094.48" y="-1382.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
-<text xml:space="preserve" text-anchor="start" x="3151.99" y="-1364.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2872.46,-1501.6 2325.54,-1501.6 2325.54,-1321.6 2872.46,-1321.6 2872.46,-1501.6"/>
+<text xml:space="preserve" text-anchor="start" x="2565.66" y="-1441.6" font-family="Arial" font-size="20.00" fill="#eff6ff">编辑业务</text>
+<text xml:space="preserve" text-anchor="start" x="2345.6" y="-1418.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change</text>
+<text xml:space="preserve" text-anchor="start" x="2468.94" y="-1400.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Plan 形成统一 EntityChange/Schematics</text>
+<text xml:space="preserve" text-anchor="start" x="2360.2" y="-1382.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS</text>
+<text xml:space="preserve" text-anchor="start" x="2417.71" y="-1364.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。</text>
 </g>
 <!-- preview -->
 <g id="node7" class="node">
 <title>preview</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5707.79,-1501.6 5226.76,-1501.6 5226.76,-1321.6 5707.79,-1321.6 5707.79,-1501.6"/>
-<text xml:space="preserve" text-anchor="start" x="5397.25" y="-1432.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
-<text xml:space="preserve" text-anchor="start" x="5246.82" y="-1409.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
-<text xml:space="preserve" text-anchor="start" x="5264.31" y="-1391.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
-<text xml:space="preserve" text-anchor="start" x="5248.49" y="-1373.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4500.51,-1501.6 4019.49,-1501.6 4019.49,-1321.6 4500.51,-1321.6 4500.51,-1501.6"/>
+<text xml:space="preserve" text-anchor="start" x="4189.98" y="-1432.6" font-family="Arial" font-size="20.00" fill="#eff6ff">Canvas 预览业务</text>
+<text xml:space="preserve" text-anchor="start" x="4039.54" y="-1409.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="4057.03" y="-1391.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG</text>
+<text xml:space="preserve" text-anchor="start" x="4041.21" y="-1373.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。</text>
 </g>
 <!-- assets -->
 <g id="node8" class="node">
 <title>assets</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6855.65,-1501.6 6102.9,-1501.6 6102.9,-1321.6 6855.65,-1321.6 6855.65,-1501.6"/>
-<text xml:space="preserve" text-anchor="start" x="6404.26" y="-1432.6" font-family="Arial" font-size="20.00" fill="#eff6ff">生成任务与候选选择</text>
-<text xml:space="preserve" text-anchor="start" x="6425.92" y="-1409.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有 Host Scope</text>
-<text xml:space="preserve" text-anchor="start" x="6122.96" y="-1391.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由</text>
-<text xml:space="preserve" text-anchor="start" x="6405.51" y="-1373.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 的工程提交链执行。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="6862.38,-1501.6 6109.62,-1501.6 6109.62,-1321.6 6862.38,-1321.6 6862.38,-1501.6"/>
+<text xml:space="preserve" text-anchor="start" x="6410.99" y="-1432.6" font-family="Arial" font-size="20.00" fill="#eff6ff">生成任务与候选选择</text>
+<text xml:space="preserve" text-anchor="start" x="6432.64" y="-1409.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有 Host Scope</text>
+<text xml:space="preserve" text-anchor="start" x="6129.68" y="-1391.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由</text>
+<text xml:space="preserve" text-anchor="start" x="6412.23" y="-1373.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Host 的工程提交链执行。</text>
 </g>
 <!-- view_service -->
 <g id="node9" class="node">
 <title>view_service</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3968.39,-1148.4 3468.17,-1148.4 3468.17,-968.4 3968.39,-968.4 3968.39,-1148.4"/>
-<text xml:space="preserve" text-anchor="start" x="3626.59" y="-1088.4" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
-<text xml:space="preserve" text-anchor="start" x="3488.22" y="-1065.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
-<text xml:space="preserve" text-anchor="start" x="3553.66" y="-1047.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
-<text xml:space="preserve" text-anchor="start" x="3503.66" y="-1029.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
-<text xml:space="preserve" text-anchor="start" x="3568.25" y="-1011.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2849.11,-1148.4 2348.89,-1148.4 2348.89,-968.4 2849.11,-968.4 2849.11,-1148.4"/>
+<text xml:space="preserve" text-anchor="start" x="2507.32" y="-1088.4" font-family="Arial" font-size="20.00" fill="#eff6ff">第三层：视图关联与交付</text>
+<text xml:space="preserve" text-anchor="start" x="2368.95" y="-1065.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context</text>
+<text xml:space="preserve" text-anchor="start" x="2434.38" y="-1047.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">与基准，经共享转换交付视图。files 在启动时对照已有 TS</text>
+<text xml:space="preserve" text-anchor="start" x="2384.38" y="-1029.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory</text>
+<text xml:space="preserve" text-anchor="start" x="2448.97" y="-1011.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">按需读取。缓存归转换服务，源数据与派生数据隔离。</text>
 </g>
 <!-- change_plan -->
 <g id="node10" class="node">
 <title>change_plan</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5398.62,-1148.4 4299.94,-1148.4 4299.94,-968.4 5398.62,-968.4 5398.62,-1148.4"/>
-<text xml:space="preserve" text-anchor="start" x="4790.93" y="-1097.4" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
-<text xml:space="preserve" text-anchor="start" x="4746.75" y="-1074.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="4320" y="-1056.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
-<text xml:space="preserve" text-anchor="start" x="4739.66" y="-1038.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
-<text xml:space="preserve" text-anchor="start" x="4726.33" y="-1020.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
-<text xml:space="preserve" text-anchor="start" x="4599.64" y="-1002.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4435.34,-1148.4 3336.66,-1148.4 3336.66,-968.4 4435.34,-968.4 4435.34,-1148.4"/>
+<text xml:space="preserve" text-anchor="start" x="3827.66" y="-1097.4" font-family="Arial" font-size="20.00" fill="#eff6ff">变更计划纯计算</text>
+<text xml:space="preserve" text-anchor="start" x="3783.47" y="-1074.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">视图编辑、重命名、脚本与 Canvas</text>
+<text xml:space="preserve" text-anchor="start" x="3356.72" y="-1056.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing</text>
+<text xml:space="preserve" text-anchor="start" x="3776.38" y="-1038.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用 Entities 物化内存候选，Entities</text>
+<text xml:space="preserve" text-anchor="start" x="3763.05" y="-1020.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">从候选及未改变依赖准备语义输入，Editing</text>
+<text xml:space="preserve" text-anchor="start" x="3636.36" y="-1002.4" font-family="Arial" font-size="15.00" fill="#bfdbfe">调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities</text>
 </g>
 <!-- entities -->
 <g id="node11" class="node">
 <title>entities</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3100.41,-825.6 2550.15,-825.6 2550.15,-645.6 3100.41,-645.6 3100.41,-825.6"/>
-<text xml:space="preserve" text-anchor="start" x="2758.6" y="-774.6" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
-<text xml:space="preserve" text-anchor="start" x="2630.25" y="-751.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
-<text xml:space="preserve" text-anchor="start" x="2620.24" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2570.21" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
-<text xml:space="preserve" text-anchor="start" x="2689.84" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
-<text xml:space="preserve" text-anchor="start" x="2784.43" y="-679.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="4012.13,-825.6 3461.87,-825.6 3461.87,-645.6 4012.13,-645.6 4012.13,-825.6"/>
+<text xml:space="preserve" text-anchor="start" x="3670.32" y="-774.6" font-family="Arial" font-size="20.00" fill="#eff6ff">第二层：工程实体</text>
+<text xml:space="preserve" text-anchor="start" x="3541.97" y="-751.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID</text>
+<text xml:space="preserve" text-anchor="start" x="3531.96" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity</text>
+<text xml:space="preserve" text-anchor="start" x="3481.93" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity</text>
+<text xml:space="preserve" text-anchor="start" x="3601.56" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">与 ToolkitEntity 直接继承，TS/HTML 视图经</text>
+<text xml:space="preserve" text-anchor="start" x="3696.15" y="-679.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">ToolkitEntity</text>
 </g>
 <!-- files -->
 <g id="node12" class="node">
 <title>files</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2236.89,-502.8 1621.67,-502.8 1621.67,-322.8 2236.89,-322.8 2236.89,-502.8"/>
-<text xml:space="preserve" text-anchor="start" x="1837.59" y="-442.8" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
-<text xml:space="preserve" text-anchor="start" x="1641.72" y="-419.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
-<text xml:space="preserve" text-anchor="start" x="1721.3" y="-401.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
-<text xml:space="preserve" text-anchor="start" x="1727.97" y="-383.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
-<text xml:space="preserve" text-anchor="start" x="1737.15" y="-365.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="2268.61,-502.8 1653.39,-502.8 1653.39,-322.8 2268.61,-322.8 2268.61,-502.8"/>
+<text xml:space="preserve" text-anchor="start" x="1869.32" y="-442.8" font-family="Arial" font-size="20.00" fill="#eff6ff">第一层：文件管理与监听</text>
+<text xml:space="preserve" text-anchor="start" x="1673.44" y="-419.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务</text>
+<text xml:space="preserve" text-anchor="start" x="1753.03" y="-401.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision</text>
+<text xml:space="preserve" text-anchor="start" x="1759.69" y="-383.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区</text>
+<text xml:space="preserve" text-anchor="start" x="1768.87" y="-365.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。</text>
 </g>
 <!-- semantic -->
 <g id="node13" class="node">
 <title>semantic</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3573.8,-502.8 3102.75,-502.8 3102.75,-322.8 3573.8,-322.8 3573.8,-502.8"/>
-<text xml:space="preserve" text-anchor="start" x="3304.94" y="-451.8" font-family="Arial" font-size="20.00" fill="#eff6ff">语义装配</text>
-<text xml:space="preserve" text-anchor="start" x="3123.22" y="-428.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON</text>
-<text xml:space="preserve" text-anchor="start" x="3206.16" y="-410.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">校验原始签名、参数及枚举成员显示名、Notes</text>
-<text xml:space="preserve" text-anchor="start" x="3237" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和零件类型。SemanticAssembly</text>
-<text xml:space="preserve" text-anchor="start" x="3122.81" y="-374.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context</text>
-<text xml:space="preserve" text-anchor="start" x="3231.17" y="-356.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和转换依据。复用既有身份、Context</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5475.52,-502.8 5004.48,-502.8 5004.48,-322.8 5475.52,-322.8 5475.52,-502.8"/>
+<text xml:space="preserve" text-anchor="start" x="5206.66" y="-451.8" font-family="Arial" font-size="20.00" fill="#eff6ff">语义装配</text>
+<text xml:space="preserve" text-anchor="start" x="5024.95" y="-428.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON</text>
+<text xml:space="preserve" text-anchor="start" x="5107.89" y="-410.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">校验原始签名、参数及枚举成员显示名、Notes</text>
+<text xml:space="preserve" text-anchor="start" x="5138.72" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和零件类型。SemanticAssembly</text>
+<text xml:space="preserve" text-anchor="start" x="5024.53" y="-374.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context</text>
+<text xml:space="preserve" text-anchor="start" x="5132.89" y="-356.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">和转换依据。复用既有身份、Context</text>
 </g>
 <!-- analysis -->
 <g id="node14" class="node">
 <title>analysis</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="3621.72,-180 3054.84,-180 3054.84,0 3621.72,0 3621.72,-180"/>
-<text xml:space="preserve" text-anchor="start" x="3271.6" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">纯符号表与调用图</text>
-<text xml:space="preserve" text-anchor="start" x="3244.92" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">基于实体快照、第一层 LocalAst</text>
-<text xml:space="preserve" text-anchor="start" x="3074.89" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层</text>
-<text xml:space="preserve" text-anchor="start" x="3279.09" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context 或转换依据</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="5121.44,-180 4554.56,-180 4554.56,0 5121.44,0 5121.44,-180"/>
+<text xml:space="preserve" text-anchor="start" x="4771.32" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">纯符号表与调用图</text>
+<text xml:space="preserve" text-anchor="start" x="4744.64" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">基于实体快照、第一层 LocalAst</text>
+<text xml:space="preserve" text-anchor="start" x="4574.61" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">和显式平台语义生成零件方法符号表和调用图；平台输入由同一 SDK 文档提供，不消费第二层</text>
+<text xml:space="preserve" text-anchor="start" x="4778.81" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">Context 或转换依据</text>
 </g>
 <!-- logic&#45;&gt;ts -->
 <g id="edge7" class="edge">
 <title>logic&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3085.07,-1731.21C2714.58,-1724.14 1996.34,-1695.75 1397.28,-1584.4 1271.06,-1560.94 1210.18,-1593.51 1120.55,-1501.6 1030.96,-1409.73 1006.52,-1258.09 1000.7,-1158.46"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1003.32,-1158.46 1000.31,-1151.11 998.08,-1158.74 1003.32,-1158.46"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1120.55,-1400.2 1120.55,-1423 1397.28,-1423 1397.28,-1400.2 1120.55,-1400.2"/>
-<text xml:space="preserve" text-anchor="start" x="1123.55" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配；缓存由视图驱动</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4061.57,-1733.47C3382.7,-1731.82 1182.15,-1710.3 951.27,-1501.6 857.12,-1416.5 851.91,-1260.64 860.57,-1158.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="863.17,-1158.94 861.24,-1151.23 857.94,-1158.46 863.17,-1158.94"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="951.27,-1400.2 951.27,-1423 1228,-1423 1228,-1400.2 951.27,-1400.2"/>
+<text xml:space="preserve" text-anchor="start" x="954.27" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配；缓存由视图驱动</text>
 </g>
 <!-- logic&#45;&gt;html -->
 <g id="edge8" class="edge">
 <title>logic&#45;&gt;html</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3085.03,-1723C2476.64,-1695.83 946.24,-1616.8 746.67,-1501.6 602.81,-1418.56 487.4,-1260.1 423.14,-1157.15"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="425.43,-1155.86 419.25,-1150.86 420.96,-1158.62 425.43,-1155.86"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="746.67,-1400.2 746.67,-1423 999.28,-1423 999.28,-1400.2 746.67,-1400.2"/>
-<text xml:space="preserve" text-anchor="start" x="749.67" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配 HTML 转换</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4061.8,-1725.08C3668.75,-1705.92 2764.06,-1648.47 2018.39,-1501.6 1647.33,-1428.51 1428.6,-1564.4 1202,-1261.6 1180.78,-1233.24 1235.78,-1191.35 1304.77,-1153.04"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1305.73,-1155.51 1311.04,-1149.6 1303.2,-1150.91 1305.73,-1155.51"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2018.39,-1400.2 2018.39,-1423 2271,-1423 2271,-1400.2 2018.39,-1400.2"/>
+<text xml:space="preserve" text-anchor="start" x="2021.39" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配 HTML 转换</text>
 </g>
 <!-- logic&#45;&gt;canvas -->
 <g id="edge9" class="edge">
 <title>logic&#45;&gt;canvas</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3085.02,-1729.91C2487.6,-1718.8 984.69,-1674.05 516.28,-1501.6 291.12,-1418.71 169.05,-1438.7 49.28,-1230.8 -8.94,-1129.75 -22.76,-1060.11 49.28,-968.4 137.58,-855.99 520.51,-791.22 772.71,-760.02"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="772.99,-762.63 780.12,-759.11 772.35,-757.42 772.99,-762.63"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="65.89,-1238.8 65.89,-1261.6 295.94,-1261.6 295.94,-1238.8 65.89,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="68.89" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配共享转换</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4061.67,-1731.35C3459.45,-1723.99 1658.09,-1693.22 1083,-1584.4 970.48,-1563.11 936.7,-1561.34 839,-1501.6 610.82,-1362.07 394.86,-1178.79 560,-968.4 647.93,-856.38 1029.17,-791.52 1280.59,-760.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1280.84,-762.81 1287.96,-759.28 1280.2,-757.6 1280.84,-762.81"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="552,-1238.8 552,-1261.6 782.06,-1261.6 782.06,-1238.8 552,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="555" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 仅装配共享转换</text>
 </g>
 <!-- logic&#45;&gt;diagnostics -->
 <g id="edge1" class="edge">
 <title>logic&#45;&gt;diagnostics</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3084.99,-1703.46C2839.69,-1668.56 2488.37,-1602.46 2397.55,-1501.6 2313.48,-1408.25 2302.17,-1257.69 2305.39,-1158.63"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2308,-1158.93 2305.66,-1151.34 2302.76,-1158.73 2308,-1158.93"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2397.55,-1400.2 2397.55,-1423 2674.28,-1423 2674.28,-1400.2 2397.55,-1400.2"/>
-<text xml:space="preserve" text-anchor="start" x="2400.55" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配诊断与受控业务入口</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4458.43,-1728.98C4768.81,-1718.95 5352.11,-1686.7 5530,-1584.4 5618.93,-1533.26 5777.66,-1294.37 5864.02,-1157.11"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5866.23,-1158.53 5867.99,-1150.79 5861.78,-1155.74 5866.23,-1158.53"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5752.03,-1400.2 5752.03,-1423 6028.76,-1423 6028.76,-1400.2 5752.03,-1400.2"/>
+<text xml:space="preserve" text-anchor="start" x="5755.03" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配诊断与受控业务入口</text>
 </g>
 <!-- logic&#45;&gt;editing -->
 <g id="edge2" class="edge">
 <title>logic&#45;&gt;editing</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3333.28,-1644.47C3333.28,-1603.27 3333.28,-1554.16 3333.28,-1511.77"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3335.9,-1511.96 3333.28,-1504.46 3330.65,-1511.96 3335.9,-1511.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3333.28,-1561.6 3333.28,-1584.4 3657.46,-1584.4 3657.46,-1561.6 3333.28,-1561.6"/>
-<text xml:space="preserve" text-anchor="start" x="3336.28" y="-1567.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4061.61,-1725.99C3814,-1713.03 3379.22,-1677.95 3018.81,-1584.4 2943.68,-1564.9 2864.16,-1534.94 2794.77,-1505.47"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2796.2,-1503.23 2788.27,-1502.7 2794.14,-1508.06 2796.2,-1503.23"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3018.81,-1561.6 3018.81,-1584.4 3343,-1584.4 3343,-1561.6 3018.81,-1561.6"/>
+<text xml:space="preserve" text-anchor="start" x="3021.81" y="-1567.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令</text>
 </g>
 <!-- logic&#45;&gt;preview -->
 <g id="edge3" class="edge">
 <title>logic&#45;&gt;preview</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3581.59,-1721.67C3881.6,-1704.55 4400.72,-1665.49 4839.28,-1584.4 4965.24,-1561.11 5102.74,-1524.78 5216.88,-1491.51"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5217.43,-1494.08 5223.9,-1489.46 5215.96,-1489.04 5217.43,-1494.08"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4943.56,-1561.6 4943.56,-1584.4 5267.75,-1584.4 5267.75,-1561.6 4943.56,-1561.6"/>
-<text xml:space="preserve" text-anchor="start" x="4946.56" y="-1567.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4260,-1644.47C4260,-1603.27 4260,-1554.16 4260,-1511.77"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4262.63,-1511.96 4260,-1504.46 4257.38,-1511.96 4262.63,-1511.96"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4260,-1561.6 4260,-1584.4 4584.19,-1584.4 4584.19,-1561.6 4260,-1561.6"/>
+<text xml:space="preserve" text-anchor="start" x="4263" y="-1567.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令</text>
 </g>
 <!-- logic&#45;&gt;assets -->
 <g id="edge4" class="edge">
 <title>logic&#45;&gt;assets</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3581.46,-1729.21C4155.07,-1717.97 5558.88,-1681.19 6020.28,-1584.4 6104.9,-1566.65 6194.67,-1535.92 6272.16,-1505.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6272.73,-1507.91 6278.73,-1502.7 6270.79,-1503.03 6272.73,-1507.91"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="6097.95,-1561.6 6097.95,-1584.4 6220.64,-1584.4 6220.64,-1561.6 6097.95,-1561.6"/>
-<text xml:space="preserve" text-anchor="start" x="6100.95" y="-1567.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">工作区装配及命令分发</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4458.35,-1723.91C4753.78,-1707.6 5326.12,-1667.65 5806,-1584.4 5924.35,-1563.87 6052.46,-1533.65 6165.24,-1504.26"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="6165.89,-1506.8 6172.48,-1502.37 6164.56,-1501.72 6165.89,-1506.8"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5918.65,-1561.6 5918.65,-1584.4 6076.35,-1584.4 6076.35,-1561.6 5918.65,-1561.6"/>
+<text xml:space="preserve" text-anchor="start" x="5921.65" y="-1567.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">固定候选并交付工程提交回执</text>
 </g>
 <!-- logic&#45;&gt;view_service -->
 <g id="edge5" class="edge">
 <title>logic&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3581.54,-1662.65C3620.12,-1642.54 3656.37,-1616.93 3684.28,-1584.4 3787.07,-1464.58 3786.86,-1395.32 3766.28,-1238.8 3762.79,-1212.3 3756.53,-1184.14 3749.66,-1158.19"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3752.28,-1157.83 3747.79,-1151.28 3747.21,-1159.21 3752.28,-1157.83"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3777.08,-1391.8 3777.08,-1431.4 4020.36,-1431.4 4020.36,-1391.8 3777.08,-1391.8"/>
-<text xml:space="preserve" text-anchor="start" x="3780.08" y="-1414.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 提交同次重读与展示依赖，消费 Views</text>
-<text xml:space="preserve" text-anchor="start" x="3780.08" y="-1397.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">返回的派生视图、删除路径和展示影响</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4061.77,-1673.16C3791.21,-1588.14 3293.77,-1421.85 2890,-1230.8 2842.3,-1208.23 2792.17,-1180.35 2747.22,-1153.67"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2748.69,-1151.49 2740.9,-1149.91 2746,-1156 2748.69,-1151.49"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3546.13,-1391.8 3546.13,-1431.4 3789.41,-1431.4 3789.41,-1391.8 3546.13,-1391.8"/>
+<text xml:space="preserve" text-anchor="start" x="3549.13" y="-1414.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 提交同次重读与展示依赖，消费 Views</text>
+<text xml:space="preserve" text-anchor="start" x="3549.13" y="-1397.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">返回的派生视图、删除路径和展示影响</text>
 </g>
 <!-- logic&#45;&gt;change_plan -->
 <g id="edge6" class="edge">
 <title>logic&#45;&gt;change_plan</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3581.67,-1665.42C3720.94,-1624.18 3896.45,-1566.96 4047.28,-1501.6 4283.17,-1399.38 4541.03,-1249.88 4698.99,-1153.6"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4700.22,-1155.92 4705.26,-1149.77 4697.49,-1151.44 4700.22,-1155.92"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4397.28,-1400.2 4397.28,-1423 4601.65,-1423 4601.65,-1400.2 4397.28,-1400.2"/>
-<text xml:space="preserve" text-anchor="start" x="4400.28" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">构建具备实际读取基准的零件大纲意图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4458.38,-1693.82C4517.49,-1671.78 4575.83,-1637.53 4611,-1584.4 4654.96,-1517.98 4955.13,-1784.53 4556,-1321.6 4490.06,-1245.12 4398.94,-1190.79 4305.13,-1152.25"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4306.2,-1149.86 4298.26,-1149.48 4304.23,-1154.72 4306.2,-1149.86"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4701.72,-1400.2 4701.72,-1423 4906.09,-1423 4906.09,-1400.2 4701.72,-1400.2"/>
+<text xml:space="preserve" text-anchor="start" x="4704.72" y="-1406" font-family="Arial" font-size="14.00" fill="#c9c9c9">构建具备实际读取基准的零件大纲意图</text>
 </g>
 <!-- logic&#45;&gt;entities -->
 <g id="edge10" class="edge">
 <title>logic&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3206.93,-1644.62C3053.11,-1537.78 2801.04,-1367.07 2697.28,-1321.6 2599.09,-1278.57 2529.35,-1346.31 2463.65,-1261.6 2457.44,-1253.59 2456.73,-1246.2 2463.65,-1238.8 2481.69,-1219.5 2560.13,-1245.2 2582.28,-1230.8 2718.97,-1141.93 2781.38,-952.17 2807.82,-835.36"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2810.32,-836.18 2809.38,-828.29 2805.2,-835.05 2810.32,-836.18"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2463.65,-1238.8 2463.65,-1261.6 2758.28,-1261.6 2758.28,-1238.8 2463.65,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="2466.65" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 主动重读实体；WorkspaceServices 读取状态</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4458.25,-1693.93C4637.78,-1653.4 4881.78,-1584.62 4933,-1501.6 4975.01,-1433.52 4958.71,-1397.35 4933,-1321.6 4869.4,-1134.24 4818.44,-1089.55 4662,-968.4 4478.9,-826.61 4219.73,-770.56 4022.28,-748.89"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4022.78,-746.31 4015.05,-748.11 4022.22,-751.53 4022.78,-746.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4909.87,-1238.8 4909.87,-1261.6 5204.5,-1261.6 5204.5,-1238.8 4909.87,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="4912.87" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 主动重读实体；WorkspaceServices 读取状态</text>
 </g>
 <!-- logic&#45;&gt;files -->
 <g id="edge11" class="edge">
 <title>logic&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3085.07,-1701.7C2643.03,-1640.04 1746.4,-1489.65 1540.28,-1261.6 1425.46,-1134.57 1390.65,-1043.75 1456.28,-885.6 1522.42,-726.22 1671.43,-592.74 1784.66,-508.89"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1786.17,-511.04 1790.66,-504.48 1783.06,-506.81 1786.17,-511.04"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1511.77,-1047 1511.77,-1069.8 1794.71,-1069.8 1794.71,-1047 1511.77,-1047"/>
-<text xml:space="preserve" text-anchor="start" x="1514.77" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 装配并单一消费文件变化；工程业务 IO 归实体</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4061.66,-1728.99C3221.64,-1709.02 0,-1618.99 0,-1412.6 0,-1412.6 0,-1412.6 0,-734.6 0,-570.13 1088.22,-472.68 1643.35,-433.66"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1643.2,-436.31 1650.5,-433.16 1642.83,-431.07 1643.2,-436.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="0,-1047 0,-1069.8 282.94,-1069.8 282.94,-1047 0,-1047"/>
+<text xml:space="preserve" text-anchor="start" x="3" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">Host 装配并单一消费文件变化；工程业务 IO 归实体</text>
 </g>
 <!-- logic&#45;&gt;semantic -->
 <g id="edge12" class="edge">
 <title>logic&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3581.56,-1728.97C4172.71,-1715.76 5624.79,-1666.67 5763.28,-1501.6 5869.35,-1375.16 5677.36,-1000.64 5643.28,-968.4 5345.33,-686.56 4114.39,-507.43 3583.64,-441.9"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3584.33,-439.34 3576.56,-441.03 3583.68,-444.55 3584.33,-439.34"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5765.08,-1047 5765.08,-1069.8 5947.68,-1069.8 5947.68,-1047 5765.08,-1047"/>
-<text xml:space="preserve" text-anchor="start" x="5768.08" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">将显式 SDK 输入交给同一工作区</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4458.17,-1711.8C4593.71,-1691.6 4774.78,-1653.71 4922,-1584.4 5101.69,-1499.81 5158.81,-1446.62 5231,-1261.6 5330.37,-1006.9 5290.29,-675.51 5260.8,-512.78"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5263.44,-512.66 5259.51,-505.76 5258.28,-513.61 5263.44,-512.66"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5290.92,-1047 5290.92,-1069.8 5473.51,-1069.8 5473.51,-1047 5290.92,-1047"/>
+<text xml:space="preserve" text-anchor="start" x="5293.92" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">将显式 SDK 输入交给同一工作区</text>
 </g>
 <!-- ts&#45;&gt;canvas -->
-<g id="edge29" class="edge">
+<g id="edge30" class="edge">
 <title>ts&#45;&gt;canvas</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1000.28,-968.47C1000.28,-927.27 1000.28,-878.16 1000.28,-835.77"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1002.9,-835.96 1000.28,-828.46 997.65,-835.96 1002.9,-835.96"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1000.28,-885.6 1000.28,-908.4 1131.54,-908.4 1131.54,-885.6 1000.28,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="1003.28" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">内部 Canvas 双向转换</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1050.49,-968.47C1135.3,-925.48 1237.09,-873.89 1323.11,-830.3"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1324.24,-832.67 1329.75,-826.94 1321.87,-827.99 1324.24,-832.67"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1210.48,-885.6 1210.48,-908.4 1341.74,-908.4 1341.74,-885.6 1210.48,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="1213.48" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">内部 Canvas 双向转换</text>
 </g>
 <!-- ts&#45;&gt;entities -->
-<g id="edge30" class="edge">
+<g id="edge31" class="edge">
 <title>ts&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1260.11,-985.38C1288.05,-979.01 1316.17,-973.18 1343.28,-968.4 1618.96,-919.76 1693.35,-949.36 1970.28,-908.4 2161.55,-880.11 2374.76,-837.29 2540.42,-801.48"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2540.53,-804.14 2547.3,-799.99 2539.42,-799.01 2540.53,-804.14"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2111.15,-885.6 2111.15,-908.4 2502.23,-908.4 2502.23,-885.6 2111.15,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="2114.15" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">转换读取原版零件及基准，具名视图保留源身份，反向结果由原版实体交付</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1134.86,-979.33C1153.42,-975.19 1171.93,-971.48 1190,-968.4 1613.61,-896.24 1730.28,-973.72 2155,-908.4 2196.6,-902 2205.3,-891.89 2246.92,-885.6 2712.21,-815.32 2837.39,-886.47 3304,-825.6 3352.06,-819.33 3402.75,-810.74 3451.86,-801.35"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3452.15,-803.97 3459.01,-799.97 3451.15,-798.82 3452.15,-803.97"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2246.92,-885.6 2246.92,-908.4 2638,-908.4 2638,-885.6 2246.92,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="2249.92" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">转换读取原版零件及基准，具名视图保留源身份，反向结果由原版实体交付</text>
 </g>
 <!-- html&#45;&gt;canvas -->
-<g id="edge31" class="edge">
+<g id="edge32" class="edge">
 <title>html&#45;&gt;canvas</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M542.76,-968.47C627.58,-925.48 729.37,-873.89 815.39,-830.3"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="816.52,-832.67 822.03,-826.94 814.15,-827.99 816.52,-832.67"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="702.76,-885.6 702.76,-908.4 848.79,-908.4 848.79,-885.6 702.76,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="705.76" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享片段服务的工作区装配</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1508,-968.47C1508,-927.27 1508,-878.16 1508,-835.77"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1510.63,-835.96 1508,-828.46 1505.38,-835.96 1510.63,-835.96"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1508,-885.6 1508,-908.4 1654.03,-908.4 1654.03,-885.6 1508,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="1511" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">共享片段服务的工作区装配</text>
 </g>
 <!-- html&#45;&gt;entities -->
-<g id="edge32" class="edge">
+<g id="edge33" class="edge">
 <title>html&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M629.74,-979.94C648.44,-975.65 667.09,-971.74 685.28,-968.4 1031.15,-904.88 1912.3,-868.9 2261.28,-825.6 2352.21,-814.32 2451.01,-799.58 2540.14,-785.35"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2540.42,-787.97 2547.41,-784.19 2539.59,-782.78 2540.42,-787.97"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1508.96,-885.6 1508.96,-908.4 1651.89,-908.4 1651.89,-885.6 1508.96,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="1511.96" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">独立 Canvas 与视图实体</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1770.46,-1027.84C2083.9,-992.32 2589.47,-934.29 2778,-908.4 3012.46,-876.21 3071.14,-867.83 3304,-825.6 3351.86,-816.92 3402.57,-807.08 3451.77,-797.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3452.12,-799.8 3458.95,-795.74 3451.08,-794.65 3452.12,-799.8"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2941.28,-885.6 2941.28,-908.4 3084.21,-908.4 3084.21,-885.6 2941.28,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="2944.28" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">独立 Canvas 与视图实体</text>
 </g>
 <!-- canvas&#45;&gt;entities -->
-<g id="edge33" class="edge">
+<g id="edge34" class="edge">
 <title>canvas&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1217.18,-786.56C1384.1,-823.06 1621.11,-869 1831.77,-888.17 2071.89,-910.01 2342.22,-863.84 2540.2,-816.7"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2540.54,-819.32 2547.22,-815.02 2539.32,-814.21 2540.54,-819.32"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1831.77,-885.6 1831.77,-908.4 1942.79,-908.4 1942.79,-885.6 1831.77,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="1834.77" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体输入与资源依赖</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1725.01,-785.55C1977.02,-838.01 2405.62,-910.09 2776.51,-888.17 3012.18,-874.24 3070.99,-863.56 3304,-825.6 3351.94,-817.79 3402.64,-808.34 3451.79,-798.54"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3452.12,-801.16 3458.96,-797.11 3451.09,-796.01 3452.12,-801.16"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2665.49,-885.6 2665.49,-908.4 2776.51,-908.4 2776.51,-885.6 2665.49,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="2668.49" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体输入与资源依赖</text>
 </g>
 <!-- diagnostics&#45;&gt;entities -->
 <g id="edge13" class="edge">
 <title>diagnostics&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2468.29,-968.53C2501.16,-949.05 2535.53,-928.3 2567.28,-908.4 2606.28,-883.96 2648.02,-856.67 2686.31,-831.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2687.64,-833.44 2692.42,-827.09 2684.73,-829.07 2687.64,-833.44"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2602.87,-885.6 2602.87,-908.4 2725.56,-908.4 2725.56,-885.6 2602.87,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="2605.87" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">诊断主动读取实体快照</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5711.19,-991.04C5683.31,-983.05 5655.04,-975.29 5628,-968.4 5069.9,-826.28 4396.19,-770.25 4022.32,-748.95"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4022.56,-746.34 4014.92,-748.54 4022.26,-751.58 4022.56,-746.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5324.09,-885.6 5324.09,-908.4 5446.78,-908.4 5446.78,-885.6 5324.09,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="5327.09" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">诊断主动读取实体快照</text>
 </g>
 <!-- diagnostics&#45;&gt;semantic -->
 <g id="edge14" class="edge">
 <title>diagnostics&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2101.41,-982.37C2066.8,-957.33 2047.13,-925.38 2064.28,-885.6 2136.07,-719.12 2197.66,-684.43 2360.92,-605.6 2649.38,-466.32 2762.7,-577.12 3074.28,-502.8 3080.45,-501.33 3086.69,-499.77 3092.96,-498.15"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3093.34,-500.76 3099.92,-496.31 3092,-495.68 3093.34,-500.76"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2360.92,-724.2 2360.92,-747 2495.28,-747 2495.28,-724.2 2360.92,-724.2"/>
-<text xml:space="preserve" text-anchor="start" x="2363.92" y="-730" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已装配的零件上下文</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5862.64,-968.43C5786.58,-862.63 5648.8,-685.03 5501,-562.8 5477.42,-543.3 5450.94,-524.91 5424.13,-508.15"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5425.76,-506.07 5418,-504.36 5423,-510.53 5425.76,-506.07"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5752.03,-724.2 5752.03,-747 5886.39,-747 5886.39,-724.2 5752.03,-724.2"/>
+<text xml:space="preserve" text-anchor="start" x="5755.03" y="-730" font-family="Arial" font-size="14.00" fill="#c9c9c9">读取已装配的零件上下文</text>
 </g>
 <!-- diagnostics&#45;&gt;analysis -->
 <g id="edge15" class="edge">
 <title>diagnostics&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2101.66,-1021.34C1888.85,-984.23 1590.47,-929.03 1573.28,-908.4 1406.63,-708.46 1394.58,-518.42 1566.28,-322.8 1662.14,-213.58 2566.76,-140.07 3045.03,-108.5"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3044.86,-111.15 3052.18,-108.03 3044.52,-105.91 3044.86,-111.15"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5943.73,-968.53C5960.13,-873.1 5972.3,-719.8 5913,-605.6 5763.79,-318.24 5395.31,-189.91 5131.38,-133.56"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5132.1,-131.02 5124.22,-132.04 5131.01,-136.16 5132.1,-131.02"/>
 </g>
 <!-- editing&#45;&gt;ts -->
 <g id="edge18" class="edge">
 <title>editing&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3059.99,-1376.32C2926.76,-1359.67 2764.17,-1339.46 2618.28,-1321.6 2541.85,-1312.24 2007.1,-1243.93 1930.28,-1238.8 1897.74,-1236.63 1374.97,-1238.51 1343.28,-1230.8 1277.12,-1214.71 1209.08,-1184.12 1151.21,-1153.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1152.53,-1150.91 1144.68,-1149.66 1150.03,-1155.53 1152.53,-1150.91"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2131.44,-1238.8 2131.44,-1261.6 2340.46,-1261.6 2340.46,-1238.8 2131.44,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="2134.44" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对当前视图并复用 fromTs 反向转换</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2325.61,-1390.13C1976.32,-1361.49 1392.69,-1304.59 1190,-1230.8 1134.4,-1210.56 1076.66,-1181.72 1026.04,-1153.46"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1027.47,-1151.25 1019.64,-1149.86 1024.89,-1155.83 1027.47,-1151.25"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1275.86,-1238.8 1275.86,-1261.6 1484.89,-1261.6 1484.89,-1238.8 1275.86,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="1278.86" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对当前视图并复用 fromTs 反向转换</text>
 </g>
 <!-- editing&#45;&gt;html -->
 <g id="edge19" class="edge">
 <title>editing&#45;&gt;html</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3060.06,-1371.59C2927.02,-1353.87 2764.57,-1334.12 2618.28,-1321.6 2189.82,-1284.92 1099.65,-1345.77 685.28,-1230.8 624.44,-1213.92 562.27,-1183.81 509.22,-1153.48"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="510.54,-1151.21 502.73,-1149.73 507.92,-1155.76 510.54,-1151.21"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="828.53,-1238.8 828.53,-1261.6 1106.81,-1261.6 1106.81,-1238.8 828.53,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="831.53" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">复核独立 Canvas 视图并反向转换编辑后的 HTML</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2325.56,-1398.83C2069.83,-1382.76 1711.07,-1345.63 1599.72,-1261.6 1566.18,-1236.29 1544.57,-1195.87 1530.82,-1157.8"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1533.41,-1157.27 1528.48,-1151.04 1528.45,-1158.99 1533.41,-1157.27"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1599.72,-1238.8 1599.72,-1261.6 1878,-1261.6 1878,-1238.8 1599.72,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="1602.72" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">复核独立 Canvas 视图并反向转换编辑后的 HTML</text>
 </g>
 <!-- editing&#45;&gt;view_service -->
 <g id="edge16" class="edge">
 <title>editing&#45;&gt;view_service</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3407.25,-1321.64C3431.58,-1294.1 3459.43,-1264.3 3486.78,-1238.8 3517.85,-1209.83 3553.3,-1180.66 3586.96,-1154.51"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3588.3,-1156.79 3592.62,-1150.13 3585.09,-1152.64 3588.3,-1156.79"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3486.78,-1238.8 3486.78,-1261.6 3743.28,-1261.6 3743.28,-1238.8 3486.78,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="3489.78" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读取具名视图；提交后的派生刷新由Host驱动</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2599,-1321.98C2599,-1272.26 2599,-1210.11 2599,-1158.75"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2601.63,-1158.83 2599,-1151.33 2596.38,-1158.83 2601.63,-1158.83"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2599,-1238.8 2599,-1261.6 2855.5,-1261.6 2855.5,-1238.8 2599,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="2602" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读取具名视图；提交后的派生刷新由Host驱动</text>
 </g>
 <!-- editing&#45;&gt;change_plan -->
 <g id="edge17" class="edge">
 <title>editing&#45;&gt;change_plan</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3606.54,-1338.42C3634.38,-1332.23 3662.32,-1326.48 3689.28,-1321.6 3921.68,-1279.53 3986.36,-1311.16 4217.28,-1261.6 4345.6,-1234.06 4484.87,-1190.99 4599.93,-1151.67"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4600.47,-1154.26 4606.71,-1149.34 4598.77,-1149.29 4600.47,-1154.26"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4305.04,-1238.8 4305.04,-1261.6 4416.06,-1261.6 4416.06,-1238.8 4305.04,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="4308.04" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">统一变更计划与候选</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2872.27,-1337.3C2961.47,-1313.28 3060.98,-1286.4 3152,-1261.6 3283.75,-1225.7 3428.7,-1185.85 3554.73,-1151.08"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3555.1,-1153.7 3561.63,-1149.18 3553.7,-1148.64 3555.1,-1153.7"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3231.66,-1238.8 3231.66,-1261.6 3506.05,-1261.6 3506.05,-1238.8 3231.66,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="3234.66" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">交付同次快照、分析及读取基准，取得统一实体操作</text>
 </g>
 <!-- editing&#45;&gt;entities -->
 <g id="edge20" class="edge">
 <title>editing&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3266.75,-1321.63C3238.02,-1289.92 3201.71,-1257.46 3161.28,-1238.8 3141.1,-1229.49 3079.49,-1243.96 3061.58,-1230.8 2928.26,-1132.84 2998.72,-1032.32 2922.28,-885.6 2913.41,-868.58 2903.13,-851.04 2892.65,-834.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2894.99,-833.03 2888.77,-828.09 2890.55,-835.83 2894.99,-833.03"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3061.58,-1047 3061.58,-1069.8 3219.28,-1069.8 3219.28,-1047 3061.58,-1047"/>
-<text xml:space="preserve" text-anchor="start" x="3064.58" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">编辑候选经唯一实体入口提交</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2793.1,-1321.63C2824.17,-1303.73 2854.96,-1283.57 2882,-1261.6 3013.19,-1154.99 2977.55,-1052.32 3124.3,-968.4 3270.71,-884.68 3343.14,-972.83 3499,-908.4 3544.51,-889.59 3589.57,-860.5 3628.04,-831.58"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3629.35,-833.87 3633.73,-827.24 3626.17,-829.69 3629.35,-833.87"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3124.3,-1047 3124.3,-1069.8 3282,-1069.8 3282,-1047 3124.3,-1047"/>
+<text xml:space="preserve" text-anchor="start" x="3127.3" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">编辑候选经唯一实体入口提交</text>
+</g>
+<!-- editing&#45;&gt;files -->
+<g id="edge21" class="edge">
+<title>editing&#45;&gt;files</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2325.68,-1328.84C2316.35,-1326.35 2307.11,-1323.93 2298,-1321.6 2175.96,-1290.39 2111.17,-1349.56 2021,-1261.6 1819.61,-1065.13 1884.93,-691.01 1931.39,-512.86"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1933.92,-513.56 1933.29,-505.64 1928.84,-512.22 1933.92,-513.56"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1883.94,-885.6 1883.94,-908.4 2076.64,-908.4 2076.64,-885.6 1883.94,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="1886.94" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">保留编辑失败的错误对象和原始原因</text>
 </g>
 <!-- editing&#45;&gt;semantic -->
-<g id="edge21" class="edge">
+<g id="edge22" class="edge">
 <title>editing&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3322.78,-1321.94C3311.64,-1217.61 3296.4,-1039.11 3302.25,-885.6 3307.17,-756.5 3319.64,-607.96 3328.53,-512.59"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3331.12,-513.11 3329.21,-505.39 3325.89,-512.62 3331.12,-513.11"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3302.25,-885.6 3302.25,-908.4 3448.28,-908.4 3448.28,-885.6 3302.25,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="3305.25" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证候选零件的转换上下文</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2872.16,-1354.46C2941.34,-1341.93 3015.69,-1329.91 3085,-1321.6 3259.26,-1300.71 4508.51,-1315.91 4662,-1230.8 4953.14,-1069.36 5132.25,-691.93 5203.94,-512.25"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="5206.35,-513.29 5206.68,-505.35 5201.47,-511.35 5206.35,-513.29"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5006.01,-885.6 5006.01,-908.4 5152.03,-908.4 5152.03,-885.6 5006.01,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="5009.01" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">验证候选零件的转换上下文</text>
 </g>
 <!-- editing&#45;&gt;analysis -->
-<g id="edge22" class="edge">
+<g id="edge23" class="edge">
 <title>editing&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3606.46,-1344.24C3791.4,-1298.53 4005.31,-1243.78 4023.28,-1230.8 4096.85,-1177.66 4134.28,-1150.16 4134.28,-1059.4 4134.28,-1059.4 4134.28,-1059.4 4134.28,-411.8 4134.28,-299.58 3858.67,-208.35 3631.81,-152.27"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3632.57,-149.75 3624.66,-150.51 3631.32,-154.85 3632.57,-149.75"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4134.28,-724.2 4134.28,-747 4315.31,-747 4315.31,-724.2 4134.28,-724.2"/>
-<text xml:space="preserve" text-anchor="start" x="4137.28" y="-730" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对原始与候选的符号和调用诊断</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2381.82,-1321.63C2346.66,-1297.44 2314.96,-1267.49 2294,-1230.8 2236.15,-1129.54 2214.93,-1054.12 2294,-968.4 2406.16,-846.8 2905.18,-1009.65 3036,-908.4 3164.58,-808.88 3037.59,-674.23 3156,-562.8 3356.46,-374.15 4118.35,-215.82 4544.67,-139.66"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4545.09,-142.25 4552.01,-138.35 4544.17,-137.08 4545.09,-142.25"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3121.27,-724.2 3121.27,-747 3302.31,-747 3302.31,-724.2 3121.27,-724.2"/>
+<text xml:space="preserve" text-anchor="start" x="3124.27" y="-730" font-family="Arial" font-size="14.00" fill="#c9c9c9">核对原始与候选的符号和调用诊断</text>
 </g>
 <!-- preview&#45;&gt;entities -->
-<g id="edge23" class="edge">
+<g id="edge24" class="edge">
 <title>preview&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5495.21,-1321.67C5520.44,-1221.87 5541.52,-1061.76 5453.28,-968.4 5433.29,-947.25 3787.24,-813.47 3110.72,-759.32"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3111.04,-756.71 3103.36,-758.73 3110.62,-761.94 3111.04,-756.71"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5517.16,-1047 5517.16,-1069.8 5616.52,-1069.8 5616.52,-1047 5517.16,-1047"/>
-<text xml:space="preserve" text-anchor="start" x="5520.16" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">预览只读实体资源</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4414.42,-1321.75C4444.92,-1296.52 4472.79,-1266.11 4490,-1230.8 4541.11,-1125.97 4559.28,-1062.21 4490,-968.4 4432.72,-890.84 4210.17,-828.41 4021.75,-787.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4022.51,-785.44 4014.63,-786.44 4021.42,-790.57 4022.51,-785.44"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4535.4,-1047 4535.4,-1069.8 4634.75,-1069.8 4634.75,-1047 4535.4,-1047"/>
+<text xml:space="preserve" text-anchor="start" x="4538.4" y="-1052.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">预览只读实体资源</text>
 </g>
 <!-- view_service&#45;&gt;ts -->
-<g id="edge24" class="edge">
+<g id="edge25" class="edge">
 <title>view_service&#45;&gt;ts</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3468.28,-1145.22C3373.93,-1173.75 3264.84,-1201.77 3163.28,-1215.9 2962.99,-1243.77 1540.83,-1259.09 1343.28,-1215.9 1283.67,-1202.87 1222.05,-1178.48 1167.76,-1152.72"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1169.04,-1150.42 1161.15,-1149.55 1166.77,-1155.16 1169.04,-1150.42"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3002.43,-1238.8 3002.43,-1261.6 3160.13,-1261.6 3160.13,-1238.8 3002.43,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="3005.43" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图唯一驱动转换与缓存释放</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2349,-1145.22C2254.65,-1173.75 2145.56,-1201.77 2044,-1215.9 1856.03,-1242.05 1374.7,-1259.5 1190,-1215.9 1134.96,-1202.91 1078.57,-1178.74 1029,-1153.18"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1030.37,-1150.93 1022.5,-1149.79 1027.94,-1155.59 1030.37,-1150.93"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2022.15,-1238.8 2022.15,-1261.6 2179.85,-1261.6 2179.85,-1238.8 2022.15,-1238.8"/>
+<text xml:space="preserve" text-anchor="start" x="2025.15" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图唯一驱动转换与缓存释放</text>
 </g>
 <!-- view_service&#45;&gt;html -->
-<g id="edge25" class="edge">
+<g id="edge26" class="edge">
 <title>view_service&#45;&gt;html</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3468.28,-1145.22C3373.93,-1173.75 3264.84,-1201.77 3163.28,-1215.9 2890.57,-1253.85 953.37,-1278.65 685.28,-1215.9 629.79,-1202.91 572.89,-1178.75 522.84,-1153.18"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="524.13,-1150.9 516.26,-1149.78 521.72,-1155.56 524.13,-1150.9"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2785.2,-1238.8 2785.2,-1261.6 2997.36,-1261.6 2997.36,-1238.8 2785.2,-1238.8"/>
-<text xml:space="preserve" text-anchor="start" x="2788.2" y="-1244.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">从具名 Canvas 实体提供 HTML 视图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2349.19,-1058.4C2179.49,-1058.4 1955.07,-1058.4 1780.72,-1058.4"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1780.89,-1055.78 1773.39,-1058.4 1780.89,-1061.03 1780.89,-1055.78"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="1953.67,-1061.4 1953.67,-1084.2 2165.83,-1084.2 2165.83,-1061.4 1953.67,-1061.4"/>
+<text xml:space="preserve" text-anchor="start" x="1956.67" y="-1067.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">从具名 Canvas 实体提供 HTML 视图</text>
 </g>
 <!-- view_service&#45;&gt;entities -->
-<g id="edge26" class="edge">
+<g id="edge27" class="edge">
 <title>view_service&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3611.9,-968.59C3571.27,-938.44 3523.15,-907 3475.28,-885.6 3360.77,-834.41 3226.76,-799.86 3110.27,-777.04"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3110.96,-774.5 3103.1,-775.65 3109.96,-779.65 3110.96,-774.5"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3518.6,-885.6 3518.6,-908.4 3757.98,-908.4 3757.98,-885.6 3518.6,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="3521.6" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图主动读取实体；派生结果经实体入口交付</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2848.78,-990.51C2980.83,-955.09 3121.99,-917.13 3153,-908.4 3250.64,-880.91 3357.15,-849.89 3452.16,-821.84"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3452.85,-824.37 3459.3,-819.73 3451.37,-819.34 3452.85,-824.37"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3232.64,-885.6 3232.64,-908.4 3472.02,-908.4 3472.02,-885.6 3232.64,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="3235.64" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">视图主动读取实体；派生结果经实体入口交付</text>
 </g>
 <!-- change_plan&#45;&gt;entities -->
-<g id="edge27" class="edge">
+<g id="edge28" class="edge">
 <title>change_plan&#45;&gt;entities</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4302.28,-968.42C4136.27,-941.59 3953.34,-912.21 3785.28,-885.6 3558.51,-849.69 3301.46,-809.84 3110.46,-780.4"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3111.08,-777.84 3103.26,-779.29 3110.28,-783.02 3111.08,-777.84"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3900.73,-885.6 3900.73,-908.4 4207.79,-908.4 4207.79,-885.6 3900.73,-885.6"/>
-<text xml:space="preserve" text-anchor="start" x="3903.73" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">只引用格式实体和读取基准；不调用实体服务或建立 Tree</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3844.69,-968.47C3825.44,-927.01 3802.46,-877.54 3782.69,-834.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3785.07,-833.87 3779.53,-828.17 3780.31,-836.08 3785.07,-833.87"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3815.97,-885.6 3815.97,-908.4 4123.03,-908.4 4123.03,-885.6 3815.97,-885.6"/>
+<text xml:space="preserve" text-anchor="start" x="3818.97" y="-891.4" font-family="Arial" font-size="14.00" fill="#c9c9c9">只引用格式实体和读取基准；不调用实体服务或建立 Tree</text>
 </g>
 <!-- change_plan&#45;&gt;analysis -->
-<g id="edge28" class="edge">
+<g id="edge29" class="edge">
 <title>change_plan&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4808.7,-968.62C4725.05,-796.6 4515.9,-419.11 4217.28,-240 4120.34,-181.86 3847.9,-141.56 3631.76,-117.67"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3632.26,-115.08 3624.52,-116.87 3631.69,-120.3 3632.26,-115.08"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4573.21,-562.8 4573.21,-585.6 4684.23,-585.6 4684.23,-562.8 4573.21,-562.8"/>
-<text xml:space="preserve" text-anchor="start" x="4576.21" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读符号表与调用图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4163.51,-968.48C4349.45,-894.77 4584.86,-771.6 4724,-585.6 4810.97,-469.34 4833.21,-297.86 4838.02,-190.39"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4840.64,-190.49 4838.32,-182.89 4835.4,-190.28 4840.64,-190.49"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4738.91,-562.8 4738.91,-585.6 4849.93,-585.6 4849.93,-562.8 4738.91,-562.8"/>
+<text xml:space="preserve" text-anchor="start" x="4741.91" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">只读符号表与调用图</text>
 </g>
 <!-- entities&#45;&gt;files -->
-<g id="edge34" class="edge">
+<g id="edge35" class="edge">
 <title>entities&#45;&gt;files</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2576.88,-645.67C2455.74,-602.29 2310.11,-550.15 2187.67,-506.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2188.57,-503.85 2180.62,-503.79 2186.8,-508.79 2188.57,-503.85"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2404.14,-562.8 2404.14,-585.6 2662.19,-585.6 2662.19,-562.8 2404.14,-562.8"/>
-<text xml:space="preserve" text-anchor="start" x="2407.14" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体层唯一业务 IO；读取与提交分别授权到文件</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3461.98,-646.04C3409.86,-631.15 3355.53,-616.89 3304,-605.6 2956.72,-529.51 2552.05,-476.47 2278.42,-445.75"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="2279.09,-443.18 2271.34,-444.95 2278.5,-448.4 2279.09,-443.18"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3196.4,-562.8 3196.4,-585.6 3454.45,-585.6 3454.45,-562.8 3196.4,-562.8"/>
+<text xml:space="preserve" text-anchor="start" x="3199.4" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">实体层唯一业务 IO；读取与提交分别授权到文件</text>
 </g>
 <!-- entities&#45;&gt;semantic -->
-<g id="edge35" class="edge">
+<g id="edge36" class="edge">
 <title>entities&#45;&gt;semantic</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2967.5,-645.67C3035.89,-602.9 3117.9,-551.61 3187.38,-508.16"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3188.7,-510.44 3193.66,-504.23 3185.91,-505.99 3188.7,-510.44"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3097.16,-562.8 3097.16,-585.6 3173.17,-585.6 3173.17,-562.8 3097.16,-562.8"/>
-<text xml:space="preserve" text-anchor="start" x="3100.16" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">快照语义装配</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M4011.94,-656.58C4127.66,-625.18 4264.08,-590.04 4388.49,-562.8 4591.25,-518.41 4823.44,-478.5 4994.1,-451.18"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4994.5,-453.77 5001.49,-450 4993.67,-448.59 4994.5,-453.77"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4388.49,-562.8 4388.49,-585.6 4701,-585.6 4701,-562.8 4388.49,-562.8"/>
+<text xml:space="preserve" text-anchor="start" x="4391.49" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档</text>
 </g>
 <!-- entities&#45;&gt;analysis -->
-<g id="edge36" class="edge">
+<g id="edge37" class="edge">
 <title>entities&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M2793.7,-645.97C2767.89,-556.8 2744.92,-419.05 2807.9,-322.8 2862.23,-239.76 2953.57,-186.29 3045.29,-151.94"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3046.04,-154.45 3052.18,-149.4 3044.23,-149.53 3046.04,-154.45"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="2807.9,-401.4 2807.9,-424.2 3047.28,-424.2 3047.28,-401.4 2807.9,-401.4"/>
-<text xml:space="preserve" text-anchor="start" x="2810.9" y="-407.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">从同次快照与脚本 AST 构造符号表及调用图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3889.22,-645.62C4096.34,-524.54 4465.31,-308.86 4676.93,-185.16"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4678.18,-187.46 4683.33,-181.41 4675.53,-182.93 4678.18,-187.46"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="4432.75,-401.4 4432.75,-424.2 4672.13,-424.2 4672.13,-401.4 4432.75,-401.4"/>
+<text xml:space="preserve" text-anchor="start" x="4435.75" y="-407.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">从同次快照与脚本 AST 构造符号表及调用图</text>
 </g>
 <!-- semantic&#45;&gt;analysis -->
-<g id="edge37" class="edge">
+<g id="edge38" class="edge">
 <title>semantic&#45;&gt;analysis</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M3338.28,-322.87C3338.28,-281.67 3338.28,-232.56 3338.28,-190.17"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="3340.9,-190.36 3338.28,-182.86 3335.65,-190.36 3340.9,-190.36"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="3338.28,-240 3338.28,-262.8 3425.96,-262.8 3425.96,-240 3338.28,-240"/>
-<text xml:space="preserve" text-anchor="start" x="3341.28" y="-245.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">符号表与调用图</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M5128.55,-322.87C5075.29,-280.36 5011.48,-229.44 4957.24,-186.16"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="4959.18,-184.34 4951.68,-181.72 4955.9,-188.45 4959.18,-184.34"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="5051.05,-240 5051.05,-262.8 5138.74,-262.8 5138.74,-240 5051.05,-240"/>
+<text xml:space="preserve" text-anchor="start" x="5054.05" y="-245.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">符号表与调用图</text>
 </g>
 </g>
 </svg>
@@ -12466,112 +13528,120 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- Generated by graphviz version 15.0.0 (0)
  -->
 <!-- Pages: 1 -->
-<svg width="1330pt" height="1135pt"
- viewBox="0.00 0.00 1330.00 1135.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1119.85)">
+<svg width="1307pt" height="1157pt"
+ viewBox="0.00 0.00 1307.00 1157.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1141.65)">
 <!-- packaging -->
 <g id="node1" class="node">
 <title>packaging</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="659.2,-1104.8 83.99,-1104.8 83.99,-924.8 659.2,-924.8 659.2,-1104.8"/>
-<text xml:space="preserve" text-anchor="start" x="296.58" y="-1035.8" font-family="Arial" font-size="20.00" fill="#eff6ff">扩展清单与构建入口</text>
-<text xml:space="preserve" text-anchor="start" x="164.46" y="-1012.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">声明 VS Code ESM 扩展入口、原生配置默认值与 Webview UI；正式</text>
-<text xml:space="preserve" text-anchor="start" x="104.05" y="-994.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">VSIX 在顶层构建区装配包内入口、共享运行依赖、WASM、固定字体、语言资源及同树版本的</text>
-<text xml:space="preserve" text-anchor="start" x="176.56" y="-976.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">Skill，运行时只按扩展位置读取，不依赖开发仓库；不承载领域业务。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="600.2,-1126.6 24.99,-1126.6 24.99,-946.6 600.2,-946.6 600.2,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="237.58" y="-1057.6" font-family="Arial" font-size="20.00" fill="#eff6ff">扩展清单与构建入口</text>
+<text xml:space="preserve" text-anchor="start" x="105.46" y="-1034.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">声明 VS Code ESM 扩展入口、原生配置默认值与 Webview UI；正式</text>
+<text xml:space="preserve" text-anchor="start" x="45.05" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">VSIX 在顶层构建区装配包内入口、共享运行依赖、WASM、固定字体、语言资源及同树版本的</text>
+<text xml:space="preserve" text-anchor="start" x="117.56" y="-998.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">Skill，运行时只按扩展位置读取，不依赖开发仓库；不承载领域业务。</text>
 </g>
 <!-- tests -->
 <g id="node2" class="node">
 <title>tests</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1121.94,-1104.8 769.26,-1104.8 769.26,-924.8 1121.94,-924.8 1121.94,-1104.8"/>
-<text xml:space="preserve" text-anchor="start" x="853.91" y="-1017.8" font-family="Arial" font-size="20.00" fill="#eff6ff">前端行为与生命周期测试</text>
-<text xml:space="preserve" text-anchor="start" x="789.32" y="-994.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">验证前端交互、配置与宿主释放；不建立生产配置副本。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1062.94,-1126.6 710.26,-1126.6 710.26,-946.6 1062.94,-946.6 1062.94,-1126.6"/>
+<text xml:space="preserve" text-anchor="start" x="794.91" y="-1039.6" font-family="Arial" font-size="20.00" fill="#eff6ff">前端行为与生命周期测试</text>
+<text xml:space="preserve" text-anchor="start" x="730.32" y="-1016.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">验证前端交互、配置与宿主释放；不建立生产配置副本。</text>
 </g>
 <!-- plugin -->
 <g id="node3" class="node">
 <title>plugin</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="986.47,-803.8 488.72,-803.8 488.72,-623.8 986.47,-623.8 986.47,-803.8"/>
-<text xml:space="preserve" text-anchor="start" x="616.44" y="-752.8" font-family="Arial" font-size="20.00" fill="#eff6ff">VSCode 宿主与 Effect 组合根</text>
-<text xml:space="preserve" text-anchor="start" x="626.74" y="-729.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">绑定原生配置、webview 与同一 Host</text>
-<text xml:space="preserve" text-anchor="start" x="568.4" y="-711.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">生命周期；组件经具名入口获取和关闭，调用方以 try/finally</text>
-<text xml:space="preserve" text-anchor="start" x="508.78" y="-693.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有资源；请求接受具名输入与 AbortSignal，不接收跨模块业务回调。Canvas</text>
-<text xml:space="preserve" text-anchor="start" x="541.3" y="-675.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示</text>
-<text xml:space="preserve" text-anchor="start" x="551.73" y="-657.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="922.21,-825.6 446.99,-825.6 446.99,-645.6 922.21,-645.6 922.21,-825.6"/>
+<text xml:space="preserve" text-anchor="start" x="563.44" y="-774.6" font-family="Arial" font-size="20.00" fill="#eff6ff">VSCode 宿主与 Effect 组合根</text>
+<text xml:space="preserve" text-anchor="start" x="573.74" y="-751.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">绑定原生配置、webview 与同一 Host</text>
+<text xml:space="preserve" text-anchor="start" x="515.4" y="-733.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">生命周期；组件经具名入口获取和关闭，调用方以 try/finally</text>
+<text xml:space="preserve" text-anchor="start" x="474.54" y="-715.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber</text>
+<text xml:space="preserve" text-anchor="start" x="497.47" y="-697.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU</text>
+<text xml:space="preserve" text-anchor="start" x="467.05" y="-679.6" font-family="Arial" font-size="15.00" fill="#bfdbfe">renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给</text>
 </g>
 <!-- language -->
 <g id="node4" class="node">
 <title>language</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="395.2,-481 0,-481 0,-301 395.2,-301 395.2,-481"/>
-<text xml:space="preserve" text-anchor="start" x="130.92" y="-412" font-family="Arial" font-size="20.00" fill="#eff6ff">标准语言服务接入</text>
-<text xml:space="preserve" text-anchor="start" x="32.54" y="-389" font-family="Arial" font-size="15.00" fill="#bfdbfe">VS Code 通过进程内标准 LSP 使用同一 Host。Toolkit</text>
-<text xml:space="preserve" text-anchor="start" x="20.06" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">在编辑器提供的语法呈现和只读语言查询均由 LSP 交付。Host</text>
-<text xml:space="preserve" text-anchor="start" x="35.07" y="-353" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供语义及范围，接入层拥有消息连接和客户端生命周期。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="395.2,-502.8 0,-502.8 0,-322.8 395.2,-322.8 395.2,-502.8"/>
+<text xml:space="preserve" text-anchor="start" x="130.92" y="-433.8" font-family="Arial" font-size="20.00" fill="#eff6ff">标准语言服务接入</text>
+<text xml:space="preserve" text-anchor="start" x="32.54" y="-410.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">VS Code 通过进程内标准 LSP 使用同一 Host。Toolkit</text>
+<text xml:space="preserve" text-anchor="start" x="20.06" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">在编辑器提供的语法呈现和只读语言查询均由 LSP 交付。Host</text>
+<text xml:space="preserve" text-anchor="start" x="35.07" y="-374.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供语义及范围，接入层拥有消息连接和客户端生命周期。</text>
 </g>
 <!-- ui -->
 <g id="node5" class="node">
 <title>ui</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1224.37,-481 770.82,-481 770.82,-301 1224.37,-301 1224.37,-481"/>
-<text xml:space="preserve" text-anchor="start" x="889.24" y="-394" font-family="Arial" font-size="20.00" fill="#eff6ff">单页侧栏、配置区与展开日志</text>
-<text xml:space="preserve" text-anchor="start" x="790.88" y="-371" font-family="Arial" font-size="15.00" fill="#bfdbfe">显示侧栏与配置交互，消费宿主合同；不直接使用 VS Code 或文件 IO。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1181.37,-502.8 727.82,-502.8 727.82,-322.8 1181.37,-322.8 1181.37,-502.8"/>
+<text xml:space="preserve" text-anchor="start" x="846.24" y="-415.8" font-family="Arial" font-size="20.00" fill="#eff6ff">单页侧栏、配置区与展开日志</text>
+<text xml:space="preserve" text-anchor="start" x="747.88" y="-392.8" font-family="Arial" font-size="15.00" fill="#bfdbfe">显示侧栏与配置交互，消费宿主合同；不直接使用 VS Code 或文件 IO。</text>
 </g>
 <!-- host_client -->
 <g id="node6" class="node">
 <title>host_client</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1217.29,-180 777.91,-180 777.91,0 1217.29,0 1217.29,-180"/>
-<text xml:space="preserve" text-anchor="start" x="922.58" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">只读合同与配置计划</text>
-<text xml:space="preserve" text-anchor="start" x="802.95" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供前端通信合同。简易一键配置只支持 Claude Code、Codex 和</text>
-<text xml:space="preserve" text-anchor="start" x="797.97" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">Cursor，仅管理各目标的 HTTP MCP 配置和 Skill。Claude Code</text>
-<text xml:space="preserve" text-anchor="start" x="802.13" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Codex 借助官方 CLI，Cursor 由结构化文件编辑和原子写交付。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="977.29,-180 537.91,-180 537.91,0 977.29,0 977.29,-180"/>
+<text xml:space="preserve" text-anchor="start" x="682.58" y="-111" font-family="Arial" font-size="20.00" fill="#eff6ff">只读合同与配置计划</text>
+<text xml:space="preserve" text-anchor="start" x="562.95" y="-88" font-family="Arial" font-size="15.00" fill="#bfdbfe">提供前端通信合同。简易一键配置只支持 Claude Code、Codex 和</text>
+<text xml:space="preserve" text-anchor="start" x="557.97" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">Cursor，仅管理各目标的 HTTP MCP 配置和 Skill。Claude Code</text>
+<text xml:space="preserve" text-anchor="start" x="562.13" y="-52" font-family="Arial" font-size="15.00" fill="#bfdbfe">和 Codex 借助官方 CLI，Cursor 由结构化文件编辑和原子写交付。</text>
 </g>
 <!-- tests&#45;&gt;plugin -->
 <g id="edge1" class="edge">
 <title>tests&#45;&gt;plugin</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M883.76,-924.9C859.09,-889.44 830.61,-848.51 805.38,-812.24"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="807.55,-810.76 801.11,-806.1 803.24,-813.76 807.55,-810.76"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M826.54,-946.7C802.58,-911.24 774.93,-870.31 750.43,-834.04"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="752.67,-832.67 746.3,-827.92 748.32,-835.61 752.67,-832.67"/>
 </g>
 <!-- tests&#45;&gt;language -->
 <g id="edge2" class="edge">
 <title>tests&#45;&gt;language</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M769.29,-942.97C750.94,-936.48 732.47,-930.29 714.6,-924.8 486.95,-854.93 340.81,-990.23 192.66,-803.8 123.1,-716.26 140.37,-582 164.34,-490.77"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="166.85,-491.54 166.27,-483.61 161.78,-490.17 166.85,-491.54"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="192.66,-702.4 192.66,-725.2 433.6,-725.2 433.6,-702.4 192.66,-702.4"/>
-<text xml:space="preserve" text-anchor="start" x="195.66" y="-708.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">通过标准协议验证真实 Host 导航及文档关闭</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M710.56,-965.02C692.12,-958.46 673.55,-952.18 655.6,-946.6 435.24,-878.08 293.57,-1006.8 150.66,-825.6 80.94,-737.2 113.98,-603.03 150.21,-512.06"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="152.53,-513.31 152.92,-505.37 147.67,-511.34 152.53,-513.31"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="150.66,-724.2 150.66,-747 391.6,-747 391.6,-724.2 150.66,-724.2"/>
+<text xml:space="preserve" text-anchor="start" x="153.66" y="-730" font-family="Arial" font-size="14.00" fill="#c9c9c9">通过标准协议验证真实 Host 导航及文档关闭</text>
 </g>
 <!-- tests&#45;&gt;ui -->
 <g id="edge3" class="edge">
 <title>tests&#45;&gt;ui</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M996.41,-925.02C1014.46,-888.66 1032.54,-845.42 1041.6,-803.8 1064.57,-698.32 1045.46,-574.91 1025.73,-490.89"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1028.33,-490.47 1024.03,-483.79 1023.22,-491.69 1028.33,-490.47"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M934.66,-946.79C951.81,-910.34 969.01,-867.04 977.6,-825.6 999.4,-720.43 987.76,-597.14 974.38,-513.06"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="976.98,-512.71 973.19,-505.73 971.8,-513.56 976.98,-512.71"/>
 </g>
 <!-- tests&#45;&gt;host_client -->
 <g id="edge4" class="edge">
 <title>tests&#45;&gt;host_client</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M1053.66,-925.17C1072.75,-906.49 1091.36,-885.97 1106.6,-864.8 1215.89,-712.93 1240.28,-663.93 1279.6,-481 1296.41,-402.79 1315.5,-372.49 1279.6,-301 1256.62,-255.23 1218.4,-216.9 1177.42,-186.06"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1179.22,-184.12 1171.62,-181.78 1176.1,-188.35 1179.22,-184.12"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M988.74,-946.63C1134.51,-808.57 1370.53,-536.4 1236.6,-322.8 1181.08,-234.26 1081.11,-178.71 986.8,-144.28"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="987.91,-141.89 979.96,-141.83 986.14,-146.83 987.91,-141.89"/>
 </g>
 <!-- plugin&#45;&gt;language -->
 <g id="edge5" class="edge">
 <title>plugin&#45;&gt;language</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M488.76,-642.47C410.81,-617.16 336.94,-588.71 305.56,-563.8 280.54,-543.94 259.7,-516.59 243.21,-489.55"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="245.64,-488.51 239.56,-483.4 241.13,-491.19 245.64,-488.51"/>
-<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="305.56,-541 305.56,-563.8 521.6,-563.8 521.6,-541 305.56,-541"/>
-<text xml:space="preserve" text-anchor="start" x="308.56" y="-546.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">启动标准客户端，关闭时先释放消息连接</text>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M447.18,-669.83C367.6,-644.17 291.65,-614.06 262.56,-585.6 242.26,-565.74 228.22,-538.91 218.54,-512.35"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="221.09,-511.69 216.16,-505.46 216.13,-513.4 221.09,-511.69"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="262.56,-562.8 262.56,-585.6 478.6,-585.6 478.6,-562.8 262.56,-562.8"/>
+<text xml:space="preserve" text-anchor="start" x="265.56" y="-568.6" font-family="Arial" font-size="14.00" fill="#c9c9c9">启动标准客户端，关闭时先释放消息连接</text>
 </g>
 <!-- plugin&#45;&gt;ui -->
 <g id="edge6" class="edge">
 <title>plugin&#45;&gt;ui</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M809.68,-623.87C843.7,-581.88 884.38,-531.69 919.18,-488.76"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="921.02,-490.66 923.7,-483.18 916.94,-487.36 921.02,-490.66"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M759.45,-645.67C794.78,-603.68 837.03,-553.49 873.16,-510.56"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="875.07,-512.37 877.89,-504.95 871.05,-508.99 875.07,-512.37"/>
 </g>
 <!-- plugin&#45;&gt;host_client -->
 <g id="edge7" class="edge">
 <title>plugin&#45;&gt;host_client</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M708.51,-624.05C685.37,-536.95 664.52,-402.73 715.6,-301 738.58,-255.23 776.79,-216.9 817.78,-186.06"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="819.1,-188.35 823.58,-181.78 815.98,-184.12 819.1,-188.35"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M671.65,-645.88C661.84,-561.96 653.06,-432.83 672.6,-322.8 680.61,-277.67 696.76,-229.8 712.85,-189.36"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="715.21,-190.52 715.58,-182.58 710.34,-188.56 715.21,-190.52"/>
+</g>
+<!-- language&#45;&gt;host_client -->
+<g id="edge8" class="edge">
+<title>language&#45;&gt;host_client</title>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M258.67,-323.01C282.56,-293.4 311.99,-262.31 344.24,-240 399.44,-201.82 465.52,-172.29 528.49,-149.96"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="529.09,-152.53 535.3,-147.58 527.35,-147.58 529.09,-152.53"/>
+<polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="344.24,-240 344.24,-262.8 478.6,-262.8 478.6,-240 344.24,-240"/>
+<text xml:space="preserve" text-anchor="start" x="347.24" y="-245.8" font-family="Arial" font-size="14.00" fill="#c9c9c9">复用工作区相对路径校验</text>
 </g>
 <!-- ui&#45;&gt;host_client -->
-<g id="edge8" class="edge">
+<g id="edge9" class="edge">
 <title>ui&#45;&gt;host_client</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M997.6,-301.1C997.6,-266.24 997.6,-226.09 997.6,-190.28"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1000.22,-190.34 997.6,-182.84 994.97,-190.34 1000.22,-190.34"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M899.98,-322.87C874.36,-281.14 843.76,-231.31 817.51,-188.56"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="819.89,-187.43 813.73,-182.41 815.42,-190.17 819.89,-187.43"/>
 </g>
 </g>
 </svg>
@@ -12975,26 +14045,27 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- cli -->
 <g id="node3" class="node">
 <title>cli</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="785.53,-780 279.47,-780 279.47,-600 785.53,-600 785.53,-780"/>
-<text xml:space="preserve" text-anchor="start" x="472.48" y="-720" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
-<text xml:space="preserve" text-anchor="start" x="312.02" y="-697" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配项目检查、格式修复、需求图检视和 Node 产物打包。内部 CLI 在 Node</text>
-<text xml:space="preserve" text-anchor="start" x="384.52" y="-679" font-family="Arial" font-size="15.00" fill="#bfdbfe">进程内装载 TypeScript，通过 esbuild Node API</text>
-<text xml:space="preserve" text-anchor="start" x="299.53" y="-661" font-family="Arial" font-size="15.00" fill="#bfdbfe">打包，后台进程隐藏窗口并交还输出和退出状态。格式算法由 Prettier、LikeC4 和</text>
-<text xml:space="preserve" text-anchor="start" x="451.65" y="-643" font-family="Arial" font-size="15.00" fill="#bfdbfe">pre&#45;commit&#45;hooks 执行。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="763.53,-780 257.47,-780 257.47,-600 763.53,-600 763.53,-780"/>
+<text xml:space="preserve" text-anchor="start" x="450.48" y="-720" font-family="Arial" font-size="20.00" fill="#eff6ff">CLI 与进程边界</text>
+<text xml:space="preserve" text-anchor="start" x="290.02" y="-697" font-family="Arial" font-size="15.00" fill="#bfdbfe">装配项目检查、格式修复、需求图检视和 Node 产物打包。内部 CLI 在 Node</text>
+<text xml:space="preserve" text-anchor="start" x="362.52" y="-679" font-family="Arial" font-size="15.00" fill="#bfdbfe">进程内装载 TypeScript，通过 esbuild Node API</text>
+<text xml:space="preserve" text-anchor="start" x="277.53" y="-661" font-family="Arial" font-size="15.00" fill="#bfdbfe">打包，后台进程隐藏窗口并交还输出和退出状态。格式算法由 Prettier、LikeC4 和</text>
+<text xml:space="preserve" text-anchor="start" x="429.65" y="-643" font-family="Arial" font-size="15.00" fill="#bfdbfe">pre&#45;commit&#45;hooks 执行。</text>
 </g>
 <!-- coding -->
 <g id="node4" class="node">
 <title>coding</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1090.01,-480 698.99,-480 698.99,-300 1090.01,-300 1090.01,-480"/>
-<text xml:space="preserve" text-anchor="start" x="837.26" y="-393" font-family="Arial" font-size="20.00" fill="#eff6ff">Java 风格规则</text>
-<text xml:space="preserve" text-anchor="start" x="719.04" y="-370" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过 TypeScript AST 校验项目编码纪律；不修改受检源码。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1090.27,-480 676.73,-480 676.73,-300 1090.27,-300 1090.27,-480"/>
+<text xml:space="preserve" text-anchor="start" x="826.26" y="-402" font-family="Arial" font-size="20.00" fill="#eff6ff">Java 风格规则</text>
+<text xml:space="preserve" text-anchor="start" x="696.79" y="-379" font-family="Arial" font-size="15.00" fill="#bfdbfe">通过 TypeScript AST 校验项目编码纪律并扫描重复词表；jscpd</text>
+<text xml:space="preserve" text-anchor="start" x="839.74" y="-361" font-family="Arial" font-size="15.00" fill="#bfdbfe">检查源码复制。</text>
 </g>
 <!-- architecture -->
 <g id="node5" class="node">
 <title>architecture</title>
-<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1145.02,-180 643.98,-180 643.98,0 1145.02,0 1145.02,-180"/>
-<text xml:space="preserve" text-anchor="start" x="844.49" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">架构模型解析</text>
-<text xml:space="preserve" text-anchor="start" x="664.03" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析聚合 C4，分析文件归属、依赖、源码声明与环境变量边界；不另建架构清单。</text>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="1134.02,-180 632.98,-180 632.98,0 1134.02,0 1134.02,-180"/>
+<text xml:space="preserve" text-anchor="start" x="833.49" y="-93" font-family="Arial" font-size="20.00" fill="#eff6ff">架构模型解析</text>
+<text xml:space="preserve" text-anchor="start" x="653.03" y="-70" font-family="Arial" font-size="15.00" fill="#bfdbfe">解析聚合 C4，分析文件归属、依赖、源码声明与环境变量边界；不另建架构清单。</text>
 </g>
 <!-- hooks -->
 <g id="node6" class="node">
@@ -13026,50 +14097,50 @@ var e=e=>{switch(e){case`assets_context`:return`digraph {
 <!-- tests&#45;&gt;cli -->
 <g id="edge2" class="edge">
 <title>tests&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M685.76,-1232.81C612.46,-1200.51 535.78,-1151.7 493.5,-1080 441.56,-991.94 464.24,-872.83 491.72,-789.7"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="494.2,-790.56 494.12,-782.62 489.22,-788.88 494.2,-790.56"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M685.76,-1232.81C612.46,-1200.51 535.78,-1151.7 493.5,-1080 441.77,-992.29 456.8,-873.13 477.94,-789.88"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="480.42,-790.76 479.78,-782.84 475.34,-789.44 480.42,-790.76"/>
 </g>
 <!-- tests&#45;&gt;coding -->
 <g id="edge3" class="edge">
 <title>tests&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M898.69,-1200.14C908.61,-1163.34 918.6,-1119.99 923.5,-1080 949.1,-871.09 925.86,-624.2 908.79,-490"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="911.42,-489.85 907.86,-482.74 906.21,-490.52 911.42,-489.85"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M898.69,-1200.14C908.61,-1163.34 918.6,-1119.99 923.5,-1080 949.1,-871.07 920.73,-624.43 900.4,-490.23"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="903.02,-489.98 899.29,-482.96 897.83,-490.77 903.02,-489.98"/>
 </g>
 <!-- tests&#45;&gt;architecture -->
 <g id="edge4" class="edge">
 <title>tests&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M942.22,-1200.2C967.63,-1164.57 994.44,-1122.02 1012.5,-1080 1120.33,-829.05 1115.77,-751.52 1145.5,-480 1154.21,-400.48 1179.44,-372.44 1145.5,-300 1124.72,-255.66 1089.4,-217.45 1051.71,-186.28"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1053.46,-184.33 1045.98,-181.64 1050.16,-188.41 1053.46,-184.33"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M941.67,-1200.12C966.89,-1164.47 993.52,-1121.95 1011.5,-1080 1119.15,-828.86 1115.54,-751.59 1145.5,-480 1154.27,-400.48 1180.2,-372.08 1145.5,-300 1123.9,-255.15 1087.49,-216.94 1048.56,-185.93"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="1050.66,-184.24 1043.13,-181.69 1047.43,-188.38 1050.66,-184.24"/>
 </g>
 <!-- testing&#45;&gt;cli -->
 <g id="edge6" class="edge">
 <title>testing&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M656.17,-900.4C635.43,-865.28 611.51,-824.79 590.27,-788.82"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="592.54,-787.51 586.47,-782.38 588.02,-790.18 592.54,-787.51"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M649.63,-900.4C626.2,-865.14 599.16,-824.44 575.19,-788.36"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="577.5,-787.09 571.16,-782.3 573.12,-790 577.5,-787.09"/>
 </g>
 <!-- cli&#45;&gt;coding -->
 <g id="edge7" class="edge">
 <title>cli&#45;&gt;coding</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M640.13,-600.4C683.78,-564.47 734.28,-522.9 778.72,-486.31"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="780.2,-488.49 784.32,-481.7 776.86,-484.44 780.2,-488.49"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M621.65,-600.2C666.52,-564.35 718.37,-522.92 764.04,-486.44"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="765.61,-488.54 769.83,-481.81 762.34,-484.44 765.61,-488.54"/>
 </g>
 <!-- cli&#45;&gt;architecture -->
 <g id="edge8" class="edge">
 <title>cli&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M542.59,-600.13C555.39,-516.97 583.52,-392.1 643.5,-300 671.49,-257.01 711.05,-218.3 750.5,-186.22"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="751.81,-188.53 756.02,-181.79 748.53,-184.44 751.81,-188.53"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M520.09,-600.24C532.55,-516.88 560.46,-391.62 621.5,-300 650.38,-256.65 691.11,-218.05 731.86,-186.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="733.27,-188.42 737.61,-181.76 730.07,-184.26 733.27,-188.42"/>
 </g>
 <!-- coding&#45;&gt;architecture -->
 <g id="edge9" class="edge">
 <title>coding&#45;&gt;architecture</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M894.5,-300.4C894.5,-265.73 894.5,-225.81 894.5,-190.19"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="897.12,-190.3 894.5,-182.8 891.87,-190.3 897.12,-190.3"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M883.5,-300.4C883.5,-265.73 883.5,-225.81 883.5,-190.19"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="886.12,-190.3 883.5,-182.8 880.87,-190.3 886.12,-190.3"/>
 </g>
 <!-- hooks&#45;&gt;cli -->
 <g id="edge5" class="edge">
 <title>hooks&#45;&gt;cli</title>
-<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M215.79,-1200.12C284.34,-1089.93 400.78,-902.75 471.75,-788.65"/>
-<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="473.88,-790.21 475.61,-782.45 469.42,-787.43 473.88,-790.21"/>
+<path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M180.16,-1200.11C201.08,-1117.8 239.53,-994.24 299.5,-900 325.6,-858.98 361.1,-819.83 395.53,-786.72"/>
+<polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="397.04,-788.91 400.66,-781.84 393.42,-785.11 397.04,-788.91"/>
 </g>
 <!-- requirement_documents&#45;&gt;test_metrics -->
 </g>

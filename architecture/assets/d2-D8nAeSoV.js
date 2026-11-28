@@ -44,6 +44,9 @@ ToolkitHost: {
 ToolkitAssets: {
   label: "生成任务与候选选择"
 }
+ToolkitAsset_candidates: {
+  label: "工程外字节暂存"
+}
 ToolkitEditing: {
   label: "编辑业务"
 }
@@ -51,10 +54,7 @@ ToolkitAsset_generation: {
   label: "生成能力与远端执行"
 }
 ToolkitAsset_processing: {
-  label: "产物校验与切片预览"
-}
-ToolkitAsset_candidates: {
-  label: "工程外字节暂存"
+  label: "贴图合成、产物校验与切片预览"
 }
 ToolkitEntities: {
   label: "第二层：工程实体"
@@ -71,13 +71,10 @@ Renderer: {
 }
 
 ToolkitMcp.Logic -> ToolkitHost.Logic
-ToolkitHost.Logic -> ToolkitAssets: "工作区装配及命令分发"
-ToolkitAssets -> ToolkitAsset_generation: "将生成及评阅委托给能力入口"
+ToolkitHost.Logic -> ToolkitAssets: "固定候选并交付工程提交回执"
+ToolkitAssets -> ToolkitAsset_generation: "复用生成和评阅的输入与结果合同"
 ToolkitAsset_generation -> ToolkitConfig.Logic: "注入的公开配置与独立凭据端口"
-ToolkitHost.Logic -> ToolkitAsset_processing: "共享工作区处理服务"
-ToolkitAssets -> ToolkitAsset_processing: "交付候选文件组与验收要求，或选定图片与切片参数"
-ToolkitHost.Logic -> ToolkitAsset_candidates: "共享工作区暂存服务"
-ToolkitAssets -> ToolkitAsset_candidates: "持有暂存标识并按候选寿命读取与释放"
+ToolkitAssets -> ToolkitAsset_processing: "复用候选测量及预览合同"
 ToolkitHost.Logic -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
 ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServices 读取状态"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
@@ -99,12 +96,6 @@ ToolkitAsset_generation: {
   Capabilities: {
     label: "能力输入与候选分组"
   }
-}
-ToolkitAsset_processingInspection: {
-  label: "确定性内容校验"
-}
-ToolkitAsset_processingSlice: {
-  label: "Canvas 九宫格预览"
 }
 ToolkitAsset_candidatesStorage: {
   label: "暂存标识与独立字节流"
@@ -145,6 +136,22 @@ Runninghub: {
 Comfy_cloud: {
   label: "官方 Comfy Cloud"
 }
+ResourcesAsset_workflows: {
+  label: "资产工作流与模板资源"
+}
+ToolkitAsset_processing: {
+  label: "贴图合成、产物校验与切片预览"
+
+  Inspection: {
+    label: "确定性合成与内容校验"
+  }
+  Slice: {
+    label: "Canvas 九宫格预览"
+  }
+}
+PureChange_plan: {
+  label: "变更计划纯计算"
+}
 ToolkitEntities: {
   label: "第二层：工程实体"
 
@@ -160,11 +167,16 @@ ToolkitAsset_generation.Workflows -> ToolkitAsset_generation.Capabilities: "核�
 ToolkitAsset_generation.Entry -> ToolkitAsset_generation.Capabilities: "组装并验证候选成员"
 ToolkitAsset_generation.Entry -> ToolkitAsset_generation.Workflows: "选择并绑定已验证的具体工作流"
 ToolkitAsset_generation.Entry -> ToolkitAsset_generation.Transport: "交付原生执行输入并接收远端输出"
+ToolkitAssets.Scheduler -> ToolkitAsset_processing.Inspection: "交付选定模板与纹理，核对单张成品 PNG"
 ToolkitHost.LogicAsset_commands -> ToolkitAssets.Confirmation: "固定候选并交付工程提交回执"
 ToolkitHost.LogicAsset_commands -> ToolkitEditing.Asset_import: "由 Host 准备导入并走共享提交"
 ToolkitEditing.Asset_import -> ToolkitEntities.Transaction: "复用实体提交、重读及工程恢复"
+ToolkitAsset_processing.Slice -> PureChange_plan: "按目标主体宽高使用同一底图放置计算"
+ToolkitEditing.Asset_import -> PureChange_plan: "由工程主体基准和候选几何计算独立底图"
+ToolkitAsset_generation.Capabilities -> ResourcesAsset_workflows: "读取选定模板的底图、遮罩与几何"
 ToolkitAsset_generation.Transport -> Runninghub: "原生代理上传、prompt、history、view 与公开模型事实"
 ToolkitAsset_generation.Transport -> Comfy_cloud: "Comfy API v2 的 assets、jobs 与任务级取消"
+PureChange_plan -> ToolkitEntities: "只引用格式实体和读取基准；不调用实体服务或建立 Tree"
 `;case`asset_generation_flow`:return`direction: right
 
 ToolkitMcpLogic: {
@@ -192,7 +204,7 @@ ToolkitAsset_generationCapabilities: {
   label: "能力输入与候选分组"
 }
 ToolkitAsset_processingInspection: {
-  label: "确定性内容校验"
+  label: "确定性合成与内容校验"
 }
 ToolkitAssetsContracts: {
   label: "任务与候选合同"
@@ -207,9 +219,9 @@ ToolkitAsset_generationEntry -> ToolkitAsset_generationWorkflows: "匹配能力�
 ToolkitAsset_generationWorkflows -> ToolkitAsset_generationEntry: "原生 graph、上传描述、输出映射"
 ToolkitAsset_generationEntry -> ToolkitAsset_generationTransport: "执行具体 graph"
 ToolkitAsset_generationTransport -> ToolkitAsset_generationEntry: "由选定提供者返回远端任务标识、执行事实与具名输出字节流"
-ToolkitAsset_generationEntry -> ToolkitAsset_generationCapabilities: "按输出角色组装完整候选文件组"
-ToolkitAsset_generationEntry -> ToolkitAssetsScheduler: "有明确角色的候选组、验收要求和远端执行事实"
-ToolkitAssetsScheduler -> ToolkitAsset_candidatesStorage: "暂存各成员字节"
+ToolkitAsset_generationEntry -> ToolkitAsset_generationCapabilities: "按能力核对输出角色完整性"
+ToolkitAsset_generationEntry -> ToolkitAssetsScheduler: "具名待处理产物、能力参数和远端执行事实"
+ToolkitAssetsScheduler -> ToolkitAsset_candidatesStorage: "暂存具名输出与所需的本地处理成品"
 ToolkitAssetsScheduler -> ToolkitAsset_processingInspection: "暂存提供的独立读取流、角色与要求"
 ToolkitAsset_processingInspection -> ToolkitAssetsScheduler: "实测校验结果"
 ToolkitAssetsScheduler -> ToolkitAssetsContracts: "全批通过后登记候选标识及成员"
@@ -291,10 +303,10 @@ ToolkitAsset_generationEntry: {
   label: "生成与评阅调用入口"
 }
 
-ToolkitMcpLogic -> ToolkitHostLogic: "候选标识、切片尺寸或评阅指令"
+ToolkitMcpLogic -> ToolkitHostLogic: "候选标识、预览主体尺寸或评阅指令"
 ToolkitHostLogic -> ToolkitAssetsReview: "读取已校验的选定候选"
 ToolkitAssetsReview -> ToolkitAsset_candidatesStorage: "打开本次操作独立字节流"
-ToolkitAssetsReview -> ToolkitAsset_processingSlice: "按原生向量及目标尺寸请求 PNG"
+ToolkitAssetsReview -> ToolkitAsset_processingSlice: "用候选内原生向量、源主体及目标主体尺寸得到 PNG"
 ToolkitAsset_processingSlice -> RendererEntry: "渲染绑定候选图片的 CanvasDocument"
 ToolkitAssetsReview -> ToolkitAsset_generationEntry: "按明确工作流请求独立的视觉评阅"
 ToolkitHostLogic -> ToolkitMcpLogic: "返回预览 PNG 或评阅意见，供后续明确选择"
@@ -336,7 +348,7 @@ ToolkitAssetsScheduler: {
   label: "生成调度"
 }
 ToolkitAsset_processingInspection: {
-  label: "确定性内容校验"
+  label: "确定性合成与内容校验"
 }
 ToolkitAssetsReview: {
   label: "选定候选的只读操作"
@@ -360,11 +372,11 @@ ToolkitAsset_generationCapabilities: {
   label: "能力输入与候选分组"
 }
 
-ToolkitAssetsScheduler -> ToolkitAsset_processingInspection: "1a · 用已知 PNG 定下候选文件合同，验证流式暂存、解码、尺寸及 alpha"
-ToolkitAssetsReview -> ToolkitAsset_processingSlice: "1b · 用同一候选验证多尺寸九宫格像素"
-ToolkitHostLogicAsset_commands -> ToolkitEntitiesTransaction: "1c · 验证显式确认、实际 GUID、Canvas 引用和重读失败后只写一次"
-ToolkitAsset_generationEntry -> ToolkitAsset_generationTransport: "2a · 任一提供者可先交付真实 UI 贴图。新增提供者独立验证工作流、节点、模型和产物"
-ToolkitHostLogicAsset_commands -> ToolkitAssetsScheduler: "2b · 验证显式选择、四并发、按提供者报告取消事实、释放和生成到引用。验收后按已验证能力注册 MCP。Toolkit 交付复用现有 Node.js 运行时"
+ToolkitAssetsScheduler -> ToolkitAsset_processingInspection: "1a · 用固定纹理和含不对称角饰及留白的模板验证合成、alpha、外扩及保护区"
+ToolkitAssetsReview -> ToolkitAsset_processingSlice: "1b · 用同一候选验证多尺寸下的四角、边带、中心、接缝以及越出主体的像素"
+ToolkitHostLogicAsset_commands -> ToolkitEntitiesTransaction: "1c · 在实际 Canvas 验证主体几何、底图偏移、GUID、切片向量、按钮交互和重复写入拒绝"
+ToolkitAsset_generationEntry -> ToolkitAsset_generationTransport: "2a · 任一提供者可先交付真实中心纹理。按工作流版本验收实际节点、模型和多次生成样例"
+ToolkitHostLogicAsset_commands -> ToolkitAssetsScheduler: "2b · 用远端纹理复跑生成到 Canvas 引用，验收四并发、取消事实和释放。按已验证能力注册 MCP，复用现有 Node.js 交付"
 ToolkitAssetsScheduler -> ToolkitAsset_generationCapabilities: "3 · 按各自真实工作流、校验与 CreatAI 发布合同逐项接入图像编辑、视频或帧组、音乐、音效、图生 3D 和视觉评阅"
 `;case`asset_runninghub_execution`:return`direction: right
 
@@ -396,6 +408,112 @@ Comfy_cloud: {
 ToolkitAsset_generationEntry -> ToolkitAsset_generationTransport: "显式选择 Comfy Cloud 和对应已验证的 API graph"
 ToolkitAsset_generationTransport -> Comfy_cloud: "上传 assets、提交 jobs、按 job ID 查询并下载输出"
 Comfy_cloud -> ToolkitAsset_generationTransport: "job ID、实际状态、具名输出与内容链接"
+`;case`asset_nine_slice_flow`:return`direction: right
+
+ToolkitHostLogic: {
+  label: "Host 组合根与受控入口"
+
+  Asset_commands: {
+    label: "Host 资产命令与工程提交协调"
+  }
+}
+ToolkitAssetsScheduler: {
+  label: "生成调度"
+}
+ToolkitAsset_generationEntry: {
+  label: "生成与评阅调用入口"
+}
+ToolkitAsset_generationCapabilities: {
+  label: "能力输入与候选分组"
+}
+ResourcesAsset_workflows: {
+  label: "资产工作流与模板资源"
+}
+ToolkitAsset_generationTransport: {
+  label: "Comfy 提供者执行边界"
+}
+ToolkitAsset_processingInspection: {
+  label: "确定性合成与内容校验"
+}
+ToolkitAsset_candidatesStorage: {
+  label: "暂存标识与独立字节流"
+}
+ToolkitAssetsContracts: {
+  label: "任务与候选合同"
+}
+ToolkitAssetsReview: {
+  label: "选定候选的只读操作"
+}
+ToolkitAsset_processingSlice: {
+  label: "Canvas 九宫格预览"
+}
+PureChange_plan: {
+  label: "变更计划纯计算"
+}
+RendererEntry: {
+  label: "唯一渲染入口"
+}
+ToolkitAssetsConfirmation: {
+  label: "候选确认与保留"
+}
+ToolkitEditingAsset_import: {
+  label: "工程资产导入准备"
+}
+ToolkitEntitiesTransaction: {
+  label: "提交与实际重读"
+}
+
+ToolkitHostLogic -> ToolkitAssetsScheduler: "UI 贴图请求：模板版本和纹理描述"
+ToolkitAssetsScheduler -> ToolkitAsset_generationEntry: "按显式提供者生成"
+ToolkitAsset_generationEntry -> ToolkitAsset_generationCapabilities: "取得模板、纹理规格与切片定义"
+ToolkitAsset_generationCapabilities -> ResourcesAsset_workflows: "读取底图、遮罩、源主体和源矩形"
+ToolkitAsset_generationEntry -> ToolkitAsset_generationTransport: "执行选定提供者上验证过的纹理工作流"
+ToolkitAsset_generationEntry -> ToolkitAssetsScheduler: "模板、切片定义和具名纹理"
+ToolkitAssetsScheduler -> ToolkitAsset_processingInspection: "用 CanvasKit 将纹理合成进中心区域"
+ToolkitAsset_processingInspection -> ToolkitAssetsScheduler: "单张成品 PNG"
+ToolkitAssetsScheduler -> ToolkitAsset_candidatesStorage: "暂存成品 PNG"
+ToolkitAssetsScheduler -> ToolkitAsset_processingInspection: "验证成品像素、alpha 与切片几何"
+ToolkitAssetsScheduler -> ToolkitAssetsContracts: "按候选身份固定成品、切片定义及源主体"
+ToolkitHostLogic -> ToolkitAssetsReview: "预览同一候选在给定主体尺寸的效果"
+ToolkitAssetsReview -> ToolkitAsset_processingSlice: "交付候选 PNG、切片定义及目标主体"
+ToolkitAsset_processingSlice -> PureChange_plan: "按主体与四侧外扩量得到独立底图矩形"
+ToolkitAsset_processingSlice -> RendererEntry: "按主体与扩展底图装配 CanvasDocument，输出 PNG"
+ToolkitHostLogic.Asset_commands -> ToolkitAssetsConfirmation: "明确确认并取得成品、切片定义及源主体"
+ToolkitHostLogic.Asset_commands -> ToolkitEditingAsset_import: "交付资产和明确 Canvas 写入意图"
+ToolkitEditingAsset_import -> PureChange_plan: "以实际草图主体为基准求同一底图矩形"
+ToolkitEditingAsset_import -> ToolkitEntitiesTransaction: "持久化扩展底图与资源引用，保留原主体几何"
+ToolkitEntitiesTransaction -> ToolkitHostLogic.Asset_commands: "重读并交付实际 GUID 与提交回执"
+`;case`ui_asset_reuse_flow`:return`direction: right
+
+ToolkitHostLogic: {
+  label: "Host 组合根与受控入口"
+
+  Asset_commands: {
+    label: "Host 资产命令与工程提交协调"
+  }
+}
+ToolkitAssetsScheduler: {
+  label: "生成调度"
+}
+ToolkitAssetsContracts: {
+  label: "任务与候选合同"
+}
+ToolkitAsset_generationEntry: {
+  label: "生成与评阅调用入口"
+}
+ToolkitEditingAsset_import: {
+  label: "工程资产导入准备"
+}
+ToolkitEntitiesTransaction: {
+  label: "提交与实际重读"
+}
+
+ToolkitHostLogic -> ToolkitAssetsScheduler: "传入 Canvas 组件需求及风格版本"
+ToolkitAssetsScheduler -> ToolkitAssetsContracts: "按风格、类型、语义角色及尺寸匹配实际工程资源"
+ToolkitAssetsScheduler -> ToolkitAsset_generationEntry: "同批次归并相容角色，只生成缺项"
+ToolkitAsset_generationEntry -> ToolkitAssetsScheduler: "返回同一风格约束下的九宫格或静态图标"
+ToolkitHostLogic.Asset_commands -> ToolkitEditingAsset_import: "按目标布局复用现有 GUID 或确认新候选"
+ToolkitEditingAsset_import -> ToolkitEntitiesTransaction: "将同一资源引用应用到各组件，保留主体布局"
 `;case`canvas_render`:return`direction: down
 
 RendererEntry: {
@@ -598,13 +716,6 @@ PureChange_plan: {
 ToolkitScriptContextDevice_context: {
   label: "全局变量、零件元数据与零件上下文"
 }
-PureCanvas: {
-  label: "Canvas 四向转换"
-
-  Logic: {
-    label: "四向格式转换"
-  }
-}
 ToolkitAnalysis: {
   label: "纯符号表与调用图"
 }
@@ -614,6 +725,13 @@ ToolkitScriptAstLocal_ast: {
 ToolkitProject_modelLogic: {
   label: "工程设置、路径、GUID 与权威逻辑实体"
 }
+PureCanvas: {
+  label: "Canvas 四向转换"
+
+  Logic: {
+    label: "四向格式转换"
+  }
+}
 
 PureChange_plan -> ToolkitProject_modelLogic: "复用实体快照与统一操作合同"
 PureChange_plan -> ToolkitScriptAstLocal_ast: "按语义修改变量、脚本及 Canvas 调用"
@@ -622,6 +740,7 @@ PureChange_plan -> ToolkitScriptContextDevice_context: "复用有序脚本清单
 ToolkitScriptContextDevice_context -> ToolkitProject_modelLogic
 ToolkitScriptContextDevice_context -> ToolkitScriptAstLocal_ast
 PureChange_plan -> PureCanvas.Logic: "复用 Canvas 二进制与内联转换"
+ToolkitScriptAstLocal_ast -> PureCanvas.Logic: "共享内联文本标记"
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
 ToolkitAnalysis -> ToolkitProject_modelLogic
 ToolkitAnalysis -> ToolkitScriptAstLocal_ast
@@ -947,7 +1066,7 @@ ToolkitAnalysis: {
 }
 
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
-ToolkitEntities -> ToolkitSemantic: "快照语义装配"
+ToolkitEntities -> ToolkitSemantic: "使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档"
 ToolkitEntities -> ToolkitAnalysis.Logic: "从同次快照与脚本 AST 构造符号表及调用图"
 ToolkitSemantic -> ToolkitAnalysis.Logic: "符号表与调用图"
 ToolkitConversion.Canvas -> ToolkitEntities: "实体输入与资源依赖"
@@ -1021,13 +1140,14 @@ ToolkitView_serviceRefresh: {
 
 ToolkitEditing -> ToolkitConversion.Ts: "核对当前视图并复用 fromTs 反向转换"
 ToolkitEditing -> ToolkitConversion.Html: "复核独立 Canvas 视图并反向转换编辑后的 HTML"
-ToolkitEditing -> PureChange_plan: "统一变更计划与候选"
+ToolkitEditing -> PureChange_plan: "交付同次快照、分析及读取基准，取得统一实体操作"
 ToolkitEditing -> ToolkitAnalysis.Logic: "核对原始与候选的符号和调用诊断"
 PureChange_plan -> ToolkitAnalysis.Logic: "只读符号表与调用图"
 ToolkitEditing -> ToolkitEntities.Transaction: "复用实体提交、重读及工程恢复"
 ToolkitEntities.Refresh -> ToolkitEntities.State: "比较实际重读前后的逻辑实体事实"
 ToolkitEntities.Refresh -> ToolkitEntities.Transaction: "重建后核对待恢复提交的预期效果"
 ToolkitEntities.Transaction -> ToolkitEntities.State: "提交收尾重读实际文件并更新快照或错误结果"
+ToolkitEditing -> ToolkitFiles: "保留编辑失败的错误对象和原始原因"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
 `;case`preview_flow`:return`direction: down
 
@@ -1116,15 +1236,15 @@ ToolkitScriptContext: {
     label: "全局变量、零件元数据与零件上下文"
   }
 }
-PureCanvasLogic: {
-  label: "四向格式转换"
-}
 ToolkitScriptAst: {
   label: "局部 AST 层"
 
   Local_ast: {
     label: "局部 AST"
   }
+}
+PureCanvasLogic: {
+  label: "四向格式转换"
 }
 ToolkitProject_modelLogic: {
   label: "工程设置、路径、GUID 与权威逻辑实体"
@@ -1137,6 +1257,7 @@ ToolkitScriptConversion.Second -> ToolkitScriptAst.Local_ast
 ToolkitScriptConversion.Second -> ToolkitScriptContext.Device_context
 ToolkitScriptContext.Device_context -> ToolkitScriptAst.Local_ast
 ToolkitScriptConversion.Second -> PureCanvasLogic
+ToolkitScriptAst.Local_ast -> PureCanvasLogic: "共享内联文本标记"
 ToolkitScriptConversion.Second -> ToolkitProject_modelLogic
 ToolkitScriptAst.Local_ast -> ToolkitProject_modelLogic
 ToolkitScriptContext.Device_context -> ToolkitProject_modelLogic
@@ -1227,6 +1348,9 @@ ToolkitLint_test_support: {
 ToolkitAssets: {
   label: "生成任务与候选选择"
 }
+ToolkitAsset_candidates: {
+  label: "工程外字节暂存"
+}
 ToolkitEditing: {
   label: "编辑业务"
 }
@@ -1249,10 +1373,7 @@ ToolkitAsset_generation: {
   label: "生成能力与远端执行"
 }
 ToolkitAsset_processing: {
-  label: "产物校验与切片预览"
-}
-ToolkitAsset_candidates: {
-  label: "工程外字节暂存"
+  label: "贴图合成、产物校验与切片预览"
 }
 ToolkitView_service: {
   label: "第三层：视图关联与交付"
@@ -1288,19 +1409,20 @@ ToolkitProject_model: {
   label: "工程格式纯计算包"
 }
 
-ToolkitAssets -> ToolkitAsset_generation: "将生成及评阅委托给能力入口"
-ToolkitAssets -> ToolkitAsset_processing: "交付候选文件组与验收要求，或选定图片与切片参数"
-ToolkitAssets -> ToolkitAsset_candidates: "持有暂存标识并按候选寿命读取与释放"
-ToolkitHost -> ToolkitAssets: "[...]"
+ToolkitAssets -> ToolkitAsset_generation: "复用生成和评阅的输入与结果合同"
+ToolkitAssets -> ToolkitAsset_processing: "复用候选测量及预览合同"
+ToolkitHost -> ToolkitAssets: "固定候选并交付工程提交回执"
 ToolkitAsset_generation -> ToolkitConfig: "[...]"
 ToolkitHost -> ToolkitAsset_generation: "验证请求和实际工作流产物"
-ToolkitHost -> ToolkitAsset_processing: "[...]"
-ToolkitHost -> ToolkitAsset_candidates: "[...]"
+ToolkitHost -> ToolkitAsset_processing: "验证真实内容与切片结果"
+ToolkitHost -> ToolkitAsset_candidates: "验证流式暂存和释放"
 ToolkitHost -> ToolkitConfig: "验证公开参数和独立凭据"
 ToolkitPi_plugin -> ToolkitConfig: "官方显式参数进入统一只读配置"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
 ToolkitEditing -> ToolkitView_service: "只读取具名视图；提交后的派生刷新由Host驱动"
 ToolkitEditing -> ToolkitProject_model: "纯变更计划使用当前逻辑实体快照"
+ToolkitEditing -> ToolkitScript: "读取 BeScript 的 Canvas 引用"
+ToolkitEditing -> ToolkitFiles: "保留编辑失败的错误对象和原始原因"
 ToolkitEditing -> ToolkitSemantic: "验证候选零件的转换上下文"
 ToolkitEditing -> ToolkitConversion: "[...]"
 ToolkitEditing -> ToolkitAnalysis: "核对原始与候选的符号和调用诊断"
@@ -1336,6 +1458,7 @@ ToolkitLint_test_support -> ToolkitAnalysis: "同次符号和调用分析"
 ToolkitLanguage -> ToolkitEntities: "共享实体服务与完整读取基准"
 ToolkitLanguage -> ToolkitView_service: "读取 TS 派生坐标"
 ToolkitLanguage -> ToolkitProject_model: "定位工程文档的来源实体"
+ToolkitLanguage -> ToolkitScript: "共享调用位置的源码字段键"
 ToolkitLanguage -> ToolkitAnalysis: "读取同次分析的绑定与调用关系"
 ToolkitLanguage -> ToolkitDiagnostics: "共享诊断服务和唯一结果类型"
 ToolkitLanguage_tests -> ToolkitLanguage: "真实装配与四类请求执行"
@@ -1348,7 +1471,7 @@ ToolkitLanguage_tests -> ToolkitDiagnostics: "注入真实诊断 Layer"
 ToolkitEntities -> ToolkitProject_model
 ToolkitEntities -> ToolkitScript: "[...]"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
-ToolkitEntities -> ToolkitSemantic: "快照语义装配"
+ToolkitEntities -> ToolkitSemantic: "使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档"
 ToolkitEntities -> ToolkitAnalysis: "从同次快照与脚本 AST 构造符号表及调用图"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
 ToolkitConversion -> ToolkitEntities: "[...]"
@@ -1362,6 +1485,8 @@ ToolkitSemantic -> ToolkitProject_model: "工程逻辑快照合同"
 ToolkitConversion -> ToolkitProject_model: "[...]"
 ToolkitAnalysis -> ToolkitProject_model
 ToolkitDiagnostics -> ToolkitProject_model: "关联诊断所属零件"
+ToolkitPreview -> ToolkitProject_model: "使用文件、目录和固定输入组成的完整读取基准"
+ToolkitMcp -> ToolkitProject_model: "复用实体种类声明作为 MCP schema 输入"
 ToolkitScript -> ToolkitConversion
 ToolkitSemantic -> ToolkitScript: "[...]"
 ToolkitConversion -> ToolkitScript: "[...]"
@@ -1426,7 +1551,7 @@ ToolkitHost.Logic -> ToolkitFiles: "Host 装配并单一消费文件变化；工
 ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServices 读取状态"
 ToolkitEntities -> ToolkitFiles: "实体层唯一业务 IO；读取与提交分别授权到文件"
 ToolkitHost.Logic -> ToolkitSemantic: "将显式 SDK 输入交给同一工作区"
-ToolkitEntities -> ToolkitSemantic: "快照语义装配"
+ToolkitEntities -> ToolkitSemantic: "使用包内 SDK 投影装配语义，并提供同一 SDK 参考文档"
 ToolkitHost.Logic -> ToolkitView_service: "Host 提交同次重读与展示依赖，消费 Views 返回的派生视图、删除路径和展示影响"
 ToolkitView_service -> ToolkitEntities: "视图主动读取实体；派生结果经实体入口交付"
 ToolkitHost.Logic -> ToolkitConversion.Canvas: "WorkspaceServices.ts 仅装配共享转换"
@@ -1446,6 +1571,7 @@ ToolkitDiagnostics -> ToolkitEntities: "诊断主动读取实体快照"
 ToolkitDiagnostics -> ToolkitSemantic: "读取已装配的零件上下文"
 ToolkitDiagnostics -> ToolkitAnalysis
 ToolkitHost.Logic -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
+ToolkitEditing -> ToolkitFiles: "保留编辑失败的错误对象和原始原因"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
 ToolkitEditing -> ToolkitSemantic: "验证候选零件的转换上下文"
 ToolkitEditing -> ToolkitView_service: "只读取具名视图；提交后的派生刷新由Host驱动"
@@ -1453,12 +1579,12 @@ ToolkitEditing -> ToolkitConversion.Ts: "核对当前视图并复用 fromTs 反�
 ToolkitEditing -> ToolkitConversion.Html: "复核独立 Canvas 视图并反向转换编辑后的 HTML"
 ToolkitEditing -> ToolkitAnalysis: "核对原始与候选的符号和调用诊断"
 ToolkitHost.Logic -> PureChange_plan: "构建具备实际读取基准的零件大纲意图"
-ToolkitEditing -> PureChange_plan: "统一变更计划与候选"
+ToolkitEditing -> PureChange_plan: "交付同次快照、分析及读取基准，取得统一实体操作"
 PureChange_plan -> ToolkitEntities: "只引用格式实体和读取基准；不调用实体服务或建立 Tree"
 PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
 ToolkitHost.Logic -> ToolkitPreview: "WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令"
 ToolkitPreview -> ToolkitEntities: "预览只读实体资源"
-ToolkitHost.Logic -> ToolkitAssets: "工作区装配及命令分发"
+ToolkitHost.Logic -> ToolkitAssets: "固定候选并交付工程提交回执"
 `;case`frontend`:return`direction: down
 
 FrontendPackaging: {
@@ -1480,6 +1606,7 @@ FrontendHost_client: {
   label: "只读合同与配置计划"
 }
 
+FrontendLanguage -> FrontendHost_client: "复用工作区相对路径校验"
 FrontendUi -> FrontendHost_client
 FrontendPlugin -> FrontendHost_client
 FrontendTests -> FrontendHost_client
