@@ -82,12 +82,17 @@ skinparam rectangle<<ToolkitHostLogic>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<ToolkitEditing>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<ToolkitAssets>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitEditing>>{
+skinparam rectangle<<ToolkitEntities>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -103,11 +108,6 @@ skinparam rectangle<<ToolkitAsset_processing>>{
   BorderColor #2563eb
 }
 skinparam rectangle<<ToolkitAsset_candidates>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
-skinparam rectangle<<ToolkitEntities>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -136,12 +136,12 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 
   rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 }
-rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
+rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
+rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==生成能力与远端执行\\n\\n能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生 graph。Toolkit 侧复用 Node.js、Effect 和 CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地 ComfyUI。" <<ToolkitAsset_generation>> as ToolkitAsset_generation
 rectangle "==贴图合成、产物校验与切片预览\\n\\n按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有 CanvasDocument 并复用 CPU renderer。" <<ToolkitAsset_processing>> as ToolkitAsset_processing
 rectangle "==工程外字节暂存\\n\\n工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
-rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "配置来源抽象与实现" <<ToolkitConfig>> as ToolkitConfig {
   skinparam RectangleBorderColor<<ToolkitConfig>> #3b82f6
   skinparam RectangleFontColor<<ToolkitConfig>> #3b82f6
@@ -162,6 +162,7 @@ ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>持有并释放工作区暂存
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>暂存并释放工作区候选
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEditing : <color:#8D8D8D>WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>读取已确认候选的切片与素材身份合同
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>Host 主动重读实体；WorkspaceServices 读取状态
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>编辑候选经唯一实体入口提交
 ToolkitAsset_processing .[#8D8D8D,thickness=2].> Renderer : <color:#8D8D8D>复用 Canvas CPU 预览
@@ -2730,11 +2731,6 @@ skinparam rectangle<<ToolkitLint_test_support>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitAssets>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<ToolkitEditing>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -2765,6 +2761,21 @@ skinparam rectangle<<ToolkitMcp>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
+skinparam rectangle<<ToolkitAssets>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolkitView_service>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolkitDiagnostics>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<ToolkitAsset_generation>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -2780,27 +2791,17 @@ skinparam rectangle<<ToolkitAsset_candidates>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitView_service>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
-skinparam rectangle<<ToolkitDiagnostics>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
-skinparam rectangle<<ToolkitConfig>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<ToolkitConversion>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
 }
 skinparam rectangle<<ToolkitLint>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolkitConfig>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -2840,21 +2841,21 @@ rectangle "==语言查询合同测试\\n\\n真实实体与诊断 Layer 装配，
 rectangle "==脚本静态检查合同测试\\n\\n以真实解析、完整零件 Context 和调用分析验证规则结果、来源定位、多绑定作用域、直接及潜在递归，以独立预期与属性输入验证错误发现能力。" <<ToolkitLint_tests>> as ToolkitLint_tests
 rectangle "==工作区 Host\\n\\n拥有单工作区服务生命周期、共享装配与受控入口；领域事实由实体服务提供。共享文件和 Canvas 测试资源由 test_support 单独承载，供各现役测试主动持有和释放。" <<ToolkitHost>> as ToolkitHost
 rectangle "==纯检查结构化测试输入\\n\\n复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。" <<ToolkitLint_test_support>> as ToolkitLint_test_support
-rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==语言查询业务\\n\\n输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义 token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP 接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。" <<ToolkitLanguage>> as ToolkitLanguage
 rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
 rectangle "==产品类型检查配置\\n\\n声明产品 TypeScript 检查范围并继承根选项；不提供运行时配置。" <<ToolkitConfiguration>> as ToolkitConfiguration
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==MCP 协议接入\\n\\n提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的 PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。" <<ToolkitMcp>> as ToolkitMcp
+rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
+rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
+rectangle "==诊断业务\\n\\n按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint 同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host 持有编译程序。" <<ToolkitDiagnostics>> as ToolkitDiagnostics
 rectangle "==生成能力与远端执行\\n\\n能力定义输入角色、输出分组和验收语义。工作流绑定选择对应提供者的原生 graph。Toolkit 侧复用 Node.js、Effect 和 CanvasKit。生成、处理和打包避免新增 Python 运行时、包、子进程或本地 ComfyUI。" <<ToolkitAsset_generation>> as ToolkitAsset_generation
 rectangle "==贴图合成、产物校验与切片预览\\n\\n按明确业务约束合成贴图或校验具名候选，交付实际解码和测量结果。九宫格预览按候选内固定参数装配现有 CanvasDocument 并复用 CPU renderer。" <<ToolkitAsset_processing>> as ToolkitAsset_processing
 rectangle "==工程外字节暂存\\n\\n工作区内唯一暂存职责。保存请求输入及生成输出字节，交付可重读标识。输入与输出分别按各自寿命释放。候选的业务身份、成员关系和有效性由资产任务记录管理。" <<ToolkitAsset_candidates>> as ToolkitAsset_candidates
-rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
-rectangle "==诊断业务\\n\\n按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint 同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host 持有编译程序。" <<ToolkitDiagnostics>> as ToolkitDiagnostics
-rectangle "==配置来源抽象与实现\\n\\n定义只读配置来源合同；默认值由前端原生配置声明。" <<ToolkitConfig>> as ToolkitConfig
 rectangle "==仅缓存状态的转换服务\\n\\n组织共享转换缓存与完整语义输入；工程文件是唯一权威，实体层负责文件派生快照和写入。" <<ToolkitConversion>> as ToolkitConversion
 rectangle "==脚本静态检查纯计算\\n\\n消费同次结构化输入；ScriptLint 按方法绑定检查 LocalAst 与完整 Context，CallGraphLint 每次对完整分析执行一次跨方法检查，共用具名诊断合同。规则不读取工程、不重新解析或构建调用图、不持有诊断状态。" <<ToolkitLint>> as ToolkitLint
+rectangle "==配置来源抽象与实现\\n\\n定义只读配置来源合同；默认值由前端原生配置声明。" <<ToolkitConfig>> as ToolkitConfig
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
 rectangle "==语义装配\\n\\n由实体层单侧调用的无状态纯装配：SdkDocument 按导出的版本化 JSON 校验原始签名、参数及枚举成员显示名、Notes 和零件类型。SemanticAssembly 消费同次工程逻辑快照、符号及调用分析和平台数据，输出完整零件 Context 和转换依据。复用既有身份、Context 及转换类型；部署资源读取归宿主组合根，工程读取和依赖基准归实体层。" <<ToolkitSemantic>> as ToolkitSemantic
@@ -2866,6 +2867,7 @@ ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_processing : <color:#8D8D8D>复用候选测量及预览合同
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitAsset_candidates : <color:#8D8D8D>暂存并释放工作区候选
 ToolkitAssets .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>复用资产能力定义
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>读取已确认候选的切片与素材身份合同
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>[...]
 ToolkitAsset_generation .[#8D8D8D,thickness=2].> ToolkitConfig : <color:#8D8D8D>[...]
 ToolkitHost .[#8D8D8D,thickness=2].> ToolkitAsset_generation : <color:#8D8D8D>[...]
@@ -2988,17 +2990,17 @@ skinparam rectangle<<ToolkitPreview>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-skinparam rectangle<<ToolkitAssets>>{
-  BackgroundColor #3b82f6
-  FontColor #eff6ff
-  BorderColor #2563eb
-}
 skinparam rectangle<<ToolkitView_service>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
 }
 skinparam rectangle<<PureChange_plan>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<ToolkitAssets>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -3048,9 +3050,9 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 rectangle "==诊断业务\\n\\n按受控入口读取实体与同次分析，执行脚本和调用图 Lint。read_lint 同时交付工具链 tsconfig 的原生 TypeScript 编译诊断，由 Host 持有编译程序。" <<ToolkitDiagnostics>> as ToolkitDiagnostics
 rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
-rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==变更计划纯计算\\n\\n视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。" <<PureChange_plan>> as PureChange_plan
+rectangle "==生成任务与候选选择\\n\\n持有 Host Scope 内的生成任务记录及候选身份，分派生成与校验。生成状态由执行事实决定，候选的可用性由校验与消费事实决定。明确确认交由 Host 的工程提交链执行。" <<ToolkitAssets>> as ToolkitAssets
 rectangle "仅缓存状态的转换服务" <<ToolkitConversion>> as ToolkitConversion {
   skinparam RectangleBorderColor<<ToolkitConversion>> #3b82f6
   skinparam RectangleFontColor<<ToolkitConversion>> #3b82f6
@@ -3103,6 +3105,7 @@ PureChange_plan .[#8D8D8D,thickness=2].> ToolkitAnalysis : <color:#8D8D8D>只读
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令
 ToolkitPreview .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>预览只读实体资源
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>持有资产任务并接入工程提交
+ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>读取已确认候选的切片与素材身份合同
 @enduml
 `;case`frontend`:return`@startuml
 title "03 · VS Code 前端"

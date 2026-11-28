@@ -41,11 +41,14 @@ ToolkitHost: {
     label: "Host 组合根与受控入口"
   }
 }
+ToolkitEditing: {
+  label: "编辑业务"
+}
 ToolkitAssets: {
   label: "生成任务与候选选择"
 }
-ToolkitEditing: {
-  label: "编辑业务"
+ToolkitEntities: {
+  label: "第二层：工程实体"
 }
 ToolkitAsset_generation: {
   label: "生成能力与远端执行"
@@ -55,9 +58,6 @@ ToolkitAsset_processing: {
 }
 ToolkitAsset_candidates: {
   label: "工程外字节暂存"
-}
-ToolkitEntities: {
-  label: "第二层：工程实体"
 }
 ToolkitConfig: {
   label: "配置来源抽象与实现"
@@ -81,6 +81,7 @@ ToolkitAssets -> ToolkitAsset_processing: "复用候选测量及预览合同"
 ToolkitHost.Logic -> ToolkitAsset_candidates: "持有并释放工作区暂存"
 ToolkitAssets -> ToolkitAsset_candidates: "暂存并释放工作区候选"
 ToolkitHost.Logic -> ToolkitEditing: "WorkspaceServices.ts 装配编辑；Host.ts 提交业务命令"
+ToolkitEditing -> ToolkitAssets: "读取已确认候选的切片与素材身份合同"
 ToolkitHost.Logic -> ToolkitEntities: "Host 主动重读实体；WorkspaceServices 读取状态"
 ToolkitEditing -> ToolkitEntities: "编辑候选经唯一实体入口提交"
 ToolkitAsset_processing -> Renderer: "复用 Canvas CPU 预览"
@@ -1358,9 +1359,6 @@ ToolkitHost: {
 ToolkitLint_test_support: {
   label: "纯检查结构化测试输入"
 }
-ToolkitAssets: {
-  label: "生成任务与候选选择"
-}
 ToolkitEditing: {
   label: "编辑业务"
 }
@@ -1379,6 +1377,15 @@ ToolkitPreview: {
 ToolkitMcp: {
   label: "MCP 协议接入"
 }
+ToolkitAssets: {
+  label: "生成任务与候选选择"
+}
+ToolkitView_service: {
+  label: "第三层：视图关联与交付"
+}
+ToolkitDiagnostics: {
+  label: "诊断业务"
+}
 ToolkitAsset_generation: {
   label: "生成能力与远端执行"
 }
@@ -1388,20 +1395,14 @@ ToolkitAsset_processing: {
 ToolkitAsset_candidates: {
   label: "工程外字节暂存"
 }
-ToolkitView_service: {
-  label: "第三层：视图关联与交付"
-}
-ToolkitDiagnostics: {
-  label: "诊断业务"
-}
-ToolkitConfig: {
-  label: "配置来源抽象与实现"
-}
 ToolkitConversion: {
   label: "仅缓存状态的转换服务"
 }
 ToolkitLint: {
   label: "脚本静态检查纯计算"
+}
+ToolkitConfig: {
+  label: "配置来源抽象与实现"
 }
 ToolkitEntities: {
   label: "第二层：工程实体"
@@ -1426,6 +1427,7 @@ ToolkitAssets -> ToolkitAsset_generation: "复用生成和评阅的输入与结�
 ToolkitAssets -> ToolkitAsset_processing: "复用候选测量及预览合同"
 ToolkitAssets -> ToolkitAsset_candidates: "暂存并释放工作区候选"
 ToolkitAssets -> ToolkitConfig: "复用资产能力定义"
+ToolkitEditing -> ToolkitAssets: "读取已确认候选的切片与素材身份合同"
 ToolkitHost -> ToolkitAssets: "[...]"
 ToolkitAsset_generation -> ToolkitConfig: "[...]"
 ToolkitHost -> ToolkitAsset_generation: "[...]"
@@ -1530,14 +1532,14 @@ ToolkitEditing: {
 ToolkitPreview: {
   label: "Canvas 预览业务"
 }
-ToolkitAssets: {
-  label: "生成任务与候选选择"
-}
 ToolkitView_service: {
   label: "第三层：视图关联与交付"
 }
 PureChange_plan: {
   label: "变更计划纯计算"
+}
+ToolkitAssets: {
+  label: "生成任务与候选选择"
 }
 ToolkitConversion: {
   label: "仅缓存状态的转换服务"
@@ -1603,6 +1605,7 @@ PureChange_plan -> ToolkitAnalysis: "只读符号表与调用图"
 ToolkitHost.Logic -> ToolkitPreview: "WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令"
 ToolkitPreview -> ToolkitEntities: "预览只读实体资源"
 ToolkitHost.Logic -> ToolkitAssets: "持有资产任务并接入工程提交"
+ToolkitEditing -> ToolkitAssets: "读取已确认候选的切片与素材身份合同"
 `;case`frontend`:return`direction: down
 
 FrontendPackaging: {
