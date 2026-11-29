@@ -522,6 +522,9 @@ ToolkitHostLogic.Asset_commands -> ToolkitEditingAsset_import: "按目标布局�
 ToolkitEditingAsset_import -> ToolkitEntitiesTransaction: "将同一资源引用应用到各组件，保留主体布局"
 `;case`canvas_render`:return`direction: down
 
+RendererPlayer: {
+  label: "本地 HTML Spine 播放器"
+}
 RendererEntry: {
   label: "唯一渲染入口"
 }
@@ -583,6 +586,7 @@ RendererLayout -> RendererState: "读取同次会话的固定字体"
 RendererEntry -> RendererLayout: "布局阶段"
 RendererState -> RendererRaster: "会话拥有独占软件 surface"
 RendererEntry -> RendererState: "独占会话与资源结算"
+RendererPlayer -> RendererEntry: "按实际经过时间取 RGBA 帧"
 `;case`pi_session_start`:return`direction: right
 
 Pi_agent: {
@@ -821,7 +825,7 @@ ToolkitView_service -> ToolkitConversionHtml: "Canvas 到 HTML/XML 视图"
 ToolkitHostLogic -> ToolkitEntities: "files：枚举现存派生路径；memory 跳过"
 ToolkitHostLogic -> ToolkitView_service: "files：按完整源声明计算发布和删除；解析失败保留未确定范围，路径冲突交付诊断"
 ToolkitHostLogic -> ToolkitPreview: "files Canvas：以固定视口、字体和时间渲染同次视图"
-ToolkitHostLogic -> ToolkitView_service: "files Canvas：交回同次 PNG 与实际依赖，装配展示壳"
+ToolkitHostLogic -> ToolkitView_service: "files Canvas：交回同次 PNG、播放输入与实际依赖"
 ToolkitView_service -> ToolkitEntities: "files：执行派生发布和删除；期间监听变化仍由 Host 批次处理"
 `;case`diagnostics_read`:return`direction: right
 
@@ -898,7 +902,7 @@ ToolkitView_service -> ToolkitEntities: "读取格式实体与实际资源"
 ToolkitView_service -> ToolkitConversionTs: "更新或删除 TS 派生结果"
 ToolkitView_service -> ToolkitConversionHtml: "更新或删除 HTML 派生结果"
 ToolkitHostLogic -> ToolkitPreview: "files Canvas：以固定视口、字体和时间渲染同次视图，取得 PNG 与实际依赖"
-ToolkitHostLogic -> ToolkitView_service: "files Canvas：交回 PNG 与依赖，装配 HTML 展示壳"
+ToolkitHostLogic -> ToolkitView_service: "files Canvas：交回 PNG、播放输入与依赖"
 ToolkitView_service -> ToolkitEntities: "files：发布或删除派生内容；TS 正文与索引同批交付"
 ToolkitHostLogic -> ToolkitPreview: "按实际影响刷新已打开的展示；memory 仅按展示请求生成视图"
 `;case`commit_refresh`:return`direction: right
@@ -1621,7 +1625,7 @@ FrontendLanguage: {
   label: "标准语言服务接入"
 }
 FrontendUi: {
-  label: "单页侧栏、配置区与展开日志"
+  label: "侧栏主页与调用记录页面"
 }
 FrontendHost_client: {
   label: "只读合同与配置计划"
@@ -1650,6 +1654,9 @@ PureChange_plan -> PureCanvas: "复用 Canvas 二进制与内联转换"
 
 CanvasRenderer_tests: {
   label: "Canvas 渲染测试"
+}
+RendererPlayer: {
+  label: "本地 HTML Spine 播放器"
 }
 CanvasRenderer_support: {
   label: "CPU 后端测试支持"
@@ -1718,6 +1725,7 @@ RendererLayout -> RendererState: "读取同次会话的固定字体"
 RendererEntry -> RendererLayout: "布局阶段"
 RendererState -> RendererRaster: "会话拥有独占软件 surface"
 RendererEntry -> RendererState: "独占会话与资源结算"
+RendererPlayer -> RendererEntry: "按实际经过时间取 RGBA 帧"
 `;case`tooling`:return`direction: down
 
 ToolsTests: {

@@ -149,7 +149,7 @@ rectangle "配置来源抽象与实现" <<ToolkitConfig>> as ToolkitConfig {
 
   rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
 }
-rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
+rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 交付 Host PNG 与诊断，或向 HTML 播放器交付 RGBA 像素。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
 
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitAssets : <color:#8D8D8D>持有资产任务并接入工程提交
@@ -607,7 +607,7 @@ rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；�
 rectangle "==选定候选的只读操作\\n\\n按候选身份读取已校验图片。切片预览交付 PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。" <<ToolkitAssetsReview>> as ToolkitAssetsReview
 rectangle "==暂存标识与独立字节流\\n\\n单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope 结束时回收所属暂存。绝对路径限文件 IO。" <<ToolkitAsset_candidatesStorage>> as ToolkitAsset_candidatesStorage
 rectangle "==Canvas 九宫格预览\\n\\n输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG 及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer 交付多尺寸 PNG。" <<ToolkitAsset_processingSlice>> as ToolkitAsset_processingSlice
-rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG 编码，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
+rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动统一校验、布局和绘制，交付 PNG 或 RGBA，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
 rectangle "==生成与评阅调用入口\\n\\n以明确能力和工作流准备原生执行。生成按输出角色交付待处理结果。评阅在明确的评阅工作流中取得观察意见，保持所选候选内容不变。" <<ToolkitAsset_generationEntry>> as ToolkitAsset_generationEntry
 
 ToolkitMcpLogic .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>候选标识、预览主体尺寸或评阅指令
@@ -951,7 +951,7 @@ rectangle "==任务与候选合同\\n\\ntaskId 查询一次生成执行。candid
 rectangle "==选定候选的只读操作\\n\\n按候选身份读取已校验图片。切片预览交付 PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。" <<ToolkitAssetsReview>> as ToolkitAssetsReview
 rectangle "==Canvas 九宫格预览\\n\\n输入目标主体尺寸，按共享放置计算得到扩展后的底图矩形。用候选 PNG 及同一原生切片向量装配 CanvasDocument，唯一 CPU renderer 交付多尺寸 PNG。" <<ToolkitAsset_processingSlice>> as ToolkitAsset_processingSlice
 rectangle "==变更计划纯计算\\n\\n视图编辑、重命名、脚本与 Canvas 导入导出的无状态纯计算计划。单次同步调用消费同次逻辑快照、完整读取基准、原分析及具名格式编辑、重构意图或实体操作请求，输出既有强类型操作集合、诊断和实际依赖基准。Editing 调用 Entities 物化内存候选，Entities 从候选及未改变依赖准备语义输入，Editing 调用既有纯分析校验候选的受影响绑定后交付；候选不替换工作区快照或写工程。Entities 拥有实际基准复核与持久化。计划不读取工程或持有 Scope、缓存、候选状态；资产生成后置。" <<PureChange_plan>> as PureChange_plan
-rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG 编码，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
+rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动统一校验、布局和绘制，交付 PNG 或 RGBA，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
 rectangle "==候选确认与保留\\n\\n持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。" <<ToolkitAssetsConfirmation>> as ToolkitAssetsConfirmation
 rectangle "==工程资产导入准备\\n\\n消费已校验产物和明确写入意图，按 CreatAI 格式准备统一 EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片 GUID 与同一原生切片向量，以实体重读交付实际结果。" <<ToolkitEditingAsset_import>> as ToolkitEditingAsset_import
 rectangle "==提交与实际重读\\n\\n接受 Editing 的唯一 EntityChange 候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向 Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。" <<ToolkitEntitiesTransaction>> as ToolkitEntitiesTransaction
@@ -1057,6 +1057,11 @@ skinparam {
   shadowing false
 }
 
+skinparam rectangle<<RendererPlayer>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
 skinparam rectangle<<RendererEntry>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
@@ -1117,7 +1122,8 @@ skinparam rectangle<<RendererContracts>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG 编码，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
+rectangle "==本地 HTML Spine 播放器\\n\\n以页面时钟逐帧驱动唯一 CPU 管线。读取视图布局和本地资源，向页面展示 RGBA。" <<RendererPlayer>> as RendererPlayer
+rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动统一校验、布局和绘制，交付 PNG 或 RGBA，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
 rectangle "==节点能力调度\\n\\n按节点类型固定顺序调用能力；不持有 DOM。" <<RendererNodes>> as RendererNodes
 rectangle "==节点绘制特性\\n\\n按节点类型与固定能力顺序编排矩形、文本、滚动内容和 Spine 网格绘制；图片、九宫格与渐变合成委托 images，共用同次布局和 CPU 会话。" <<RendererFeatures>> as RendererFeatures
 rectangle "==图片合成\\n\\n资源字节解码、九宫格、渐变与颜色乘法；使用 CPU 图形后端。" <<RendererImages>> as RendererImages
@@ -1154,6 +1160,7 @@ RendererLayout .[#8D8D8D,thickness=2].> RendererState : <color:#8D8D8D>读取同
 RendererEntry .[#8D8D8D,thickness=2].> RendererLayout : <color:#8D8D8D>布局阶段
 RendererState .[#8D8D8D,thickness=2].> RendererRaster : <color:#8D8D8D>会话拥有独占软件 surface
 RendererEntry .[#8D8D8D,thickness=2].> RendererState : <color:#8D8D8D>独占会话与资源结算
+RendererPlayer .[#8D8D8D,thickness=2].> RendererEntry : <color:#8D8D8D>按实际经过时间取 RGBA 帧
 @enduml
 `;case`pi_session_start`:return`@startuml
 title "06c · Pi 会话启动与读取交付"
@@ -1571,7 +1578,7 @@ rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；�
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
+rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 交付 Host PNG 与诊断，或向 HTML 播放器交付 RGBA 像素。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
 
 FrontendPlugin .[#8D8D8D,thickness=2].> ToolkitHostLogic : <color:#8D8D8D>文档定位源身份；同一 Host.openPreview，面板持有 take/close 资源
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>读取具名 HTML/XML 与完整来源基准
@@ -1653,7 +1660,7 @@ ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>files：枚举现存派生路径；memory 跳过
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>files：按完整源声明计算发布和删除；解析失败保留未确定范围，路径冲突交付诊断
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>files Canvas：以固定视口、字体和时间渲染同次视图
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>files Canvas：交回同次 PNG 与实际依赖，装配展示壳
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>files Canvas：交回同次 PNG、播放输入与实际依赖
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>files：执行派生发布和删除；期间监听变化仍由 Host 批次处理
 @enduml
 `;case`diagnostics_read`:return`@startuml
@@ -1751,7 +1758,7 @@ rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；�
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
+rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 交付 Host PNG 与诊断，或向 HTML 播放器交付 RGBA 像素。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
 
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>读取具名 HTML/XML 视图
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>交付结构化 Canvas 与明确渲染输入
@@ -1823,7 +1830,7 @@ ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>�
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>更新或删除 TS 派生结果
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>更新或删除 HTML 派生结果
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>files Canvas：以固定视口、字体和时间渲染同次视图，取得 PNG 与实际依赖
-ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>files Canvas：交回 PNG 与依赖，装配 HTML 展示壳
+ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitView_service : <color:#8D8D8D>files Canvas：交回 PNG、播放输入与依赖
 ToolkitView_service .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>files：发布或删除派生内容；TS 正文与索引同批交付
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>按实际影响刷新已打开的展示；memory 仅按展示请求生成视图
 @enduml
@@ -2092,7 +2099,7 @@ rectangle "第三层：视图关联与交付" <<ToolkitView_service>> as Toolkit
   skinparam RectangleFontColor<<ToolkitView_service>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitView_service>> dashed
 
-  rectangle "==唯一派生刷新\\n\\nHost 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views 调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，再将同次 PNG 交回 Views 嵌入展示壳并经实体发布或纠偏。Views 维护成功发布的 Canvas 基准和产物指纹，源或资源变化重新交付，自身写入事件在内容一致时收敛。memory 按需交付视图，Host 使用展示独有的参数刷新。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
+  rectangle "==唯一派生刷新\\n\\nHost 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views 调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，再将同次 PNG 和可用的 Spine 播放输入交回 Views，经实体层分别发布 HTML 和关联资源。Views 维护成功发布的 Canvas 基准和产物指纹，源或资源变化重新交付，自身写入事件在内容一致时收敛。memory 按需交付视图，Host 使用展示独有的参数刷新。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
 }
 
 ToolkitHostLogicLifecycle .[#8D8D8D,thickness=2].> ToolkitHostLogicComposition : <color:#8D8D8D>建立与释放同一工作区服务
@@ -2327,7 +2334,7 @@ rectangle "纯符号表与调用图" <<ToolkitAnalysis>> as ToolkitAnalysis {
   rectangle "==纯分析计算\\n\\n消费实体快照、第一层 LocalAst 及显式平台核心类型、方法签名和回调规则，生成零件级符号表、调用边与未解析诊断；平台数据由实体读取时从宿主提供的 SDK 文档准备，不读取文件、不持有状态" <<ToolkitAnalysisLogic>> as ToolkitAnalysisLogic
 }
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
-rectangle "==唯一派生刷新\\n\\nHost 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views 调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，再将同次 PNG 交回 Views 嵌入展示壳并经实体发布或纠偏。Views 维护成功发布的 Canvas 基准和产物指纹，源或资源变化重新交付，自身写入事件在内容一致时收敛。memory 按需交付视图，Host 使用展示独有的参数刷新。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
+rectangle "==唯一派生刷新\\n\\nHost 提供同次实体基准、源更新删除、派生路径及各展示登记的实际依赖。Views 调用共享转换并返回派生视图、删除路径和受影响的展示登记。files 的 Canvas HTML 发布前交付具名视图给 Host，Host 以固定 1080×2160、时间 0 和组合根字体及后端调用 Preview，再将同次 PNG 和可用的 Spine 播放输入交回 Views，经实体层分别发布 HTML 和关联资源。Views 维护成功发布的 Canvas 基准和产物指纹，源或资源变化重新交付，自身写入事件在内容一致时收敛。memory 按需交付视图，Host 使用展示独有的参数刷新。" <<ToolkitView_serviceRefresh>> as ToolkitView_serviceRefresh
 
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionTs : <color:#8D8D8D>核对当前视图并复用 fromTs 反向转换
 ToolkitEditing .[#8D8D8D,thickness=2].> ToolkitConversionHtml : <color:#8D8D8D>复核独立 Canvas 视图并反向转换编辑后的 HTML
@@ -2391,7 +2398,7 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 }
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
-rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 输出 PNG、尺寸、资源指纹与诊断。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
+rectangle "==Canvas CPU 渲染引擎\\n\\n结构化 CanvasDocument、viewport、资源字节与调色板、固定字体、显式时间输入，经 CanvasKit/Skia CPU surface 交付 Host PNG 与诊断，或向 HTML 播放器交付 RGBA 像素。渲染会话拥有临时布局与图形资源；调用方提供完整输入。" <<Renderer>> as Renderer
 
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitPreview : <color:#8D8D8D>WorkspaceServices.ts 装配预览；Host.ts 提交渲染命令
 ToolkitHostLogic .[#8D8D8D,thickness=2].> ToolkitEntities : <color:#8D8D8D>Host 主动重读实体；WorkspaceServices 读取状态
@@ -3156,7 +3163,7 @@ rectangle "==扩展清单与构建入口\\n\\n声明 VS Code ESM 扩展入口、
 rectangle "==前端行为与生命周期测试\\n\\n验证前端交互、配置与宿主释放；不建立生产配置副本。" <<FrontendTests>> as FrontendTests
 rectangle "==VSCode 宿主与 Effect 组合根\\n\\n绑定原生配置、webview 与同一 Host 生命周期；组件经具名入口获取和关闭，调用方以 try/finally 持有资源；组件按具名业务入口接受 AbortSignal，取消由所属请求 Fiber 承接。Canvas 预览沿用 Host 的 Views、实体资源与唯一 CPU renderer，只展示 PNG 和文本，不独立读取或监听工程文件；领域能力交给 Host。" <<FrontendPlugin>> as FrontendPlugin
 rectangle "==标准语言服务接入\\n\\nVS Code 通过进程内标准 LSP 使用同一 Host。Toolkit 在编辑器提供的语法呈现和只读语言查询均由 LSP 交付。Host 提供语义及范围，接入层拥有消息连接和客户端生命周期。" <<FrontendLanguage>> as FrontendLanguage
-rectangle "==单页侧栏、配置区与展开日志\\n\\n显示侧栏与配置交互，消费宿主合同；不直接使用 VS Code 或文件 IO。" <<FrontendUi>> as FrontendUi
+rectangle "==侧栏主页与调用记录页面\\n\\n侧栏展示配置卡、版本卡、实际启动状态、会话和分类工具。调用记录在独立页面展示，并提供展开、复制和清空。" <<FrontendUi>> as FrontendUi
 rectangle "==只读合同与配置计划\\n\\n提供前端通信合同。简易一键配置只支持 Claude Code、Codex 和 Cursor，仅管理各目标的 HTTP MCP 配置和 Skill。Claude Code 和 Codex 借助官方 CLI，Cursor 由结构化文件编辑和原子写交付。" <<FrontendHost_client>> as FrontendHost_client
 
 FrontendLanguage .[#8D8D8D,thickness=2].> FrontendHost_client : <color:#8D8D8D>复用工作区相对路径校验
@@ -3215,6 +3222,11 @@ skinparam {
 }
 
 skinparam rectangle<<CanvasRenderer_tests>>{
+  BackgroundColor #3b82f6
+  FontColor #eff6ff
+  BorderColor #2563eb
+}
+skinparam rectangle<<RendererPlayer>>{
   BackgroundColor #3b82f6
   FontColor #eff6ff
   BorderColor #2563eb
@@ -3285,8 +3297,9 @@ skinparam rectangle<<RendererContracts>>{
   BorderColor #2563eb
 }
 rectangle "==Canvas 渲染测试\\n\\n在 Node 中验证 PNG 像素、重复编码、Spine 姿态、缺失资源报告与文档保真。" <<CanvasRenderer_tests>> as CanvasRenderer_tests
+rectangle "==本地 HTML Spine 播放器\\n\\n以页面时钟逐帧驱动唯一 CPU 管线。读取视图布局和本地资源，向页面展示 RGBA。" <<RendererPlayer>> as RendererPlayer
 rectangle "==CPU 后端测试支持\\n\\n供两类渲染测试复用唯一官方 CanvasKit 初始化边界；每次返回独立后端，不保存跨测试状态或实现业务渲染。" <<CanvasRenderer_support>> as CanvasRenderer_support
-rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动校验、布局、绘制与 PNG 编码，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
+rectangle "==唯一渲染入口\\n\\nCanvasRenderer 接收完整输入，驱动统一校验、布局和绘制，交付 PNG 或 RGBA，同一请求独占并释放会话。" <<RendererEntry>> as RendererEntry
 rectangle "==节点能力调度\\n\\n按节点类型固定顺序调用能力；不持有 DOM。" <<RendererNodes>> as RendererNodes
 rectangle "==节点绘制特性\\n\\n按节点类型与固定能力顺序编排矩形、文本、滚动内容和 Spine 网格绘制；图片、九宫格与渐变合成委托 images，共用同次布局和 CPU 会话。" <<RendererFeatures>> as RendererFeatures
 rectangle "==图片合成\\n\\n资源字节解码、九宫格、渐变与颜色乘法；使用 CPU 图形后端。" <<RendererImages>> as RendererImages
@@ -3326,6 +3339,7 @@ RendererLayout .[#8D8D8D,thickness=2].> RendererState : <color:#8D8D8D>读取同
 RendererEntry .[#8D8D8D,thickness=2].> RendererLayout : <color:#8D8D8D>布局阶段
 RendererState .[#8D8D8D,thickness=2].> RendererRaster : <color:#8D8D8D>会话拥有独占软件 surface
 RendererEntry .[#8D8D8D,thickness=2].> RendererState : <color:#8D8D8D>独占会话与资源结算
+RendererPlayer .[#8D8D8D,thickness=2].> RendererEntry : <color:#8D8D8D>按实际经过时间取 RGBA 帧
 @enduml
 `;case`tooling`:return`@startuml
 title "10 · 开发治理"
