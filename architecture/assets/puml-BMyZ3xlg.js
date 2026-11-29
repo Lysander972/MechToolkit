@@ -127,7 +127,7 @@ rectangle "MCP 协议接入" <<ToolkitMcp>> as ToolkitMcp {
   skinparam RectangleFontColor<<ToolkitMcp>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitMcp>> dashed
 
-  rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+  rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 }
 rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
   skinparam RectangleBorderColor<<ToolkitHost>> #3b82f6
@@ -410,7 +410,7 @@ skinparam rectangle<<ToolkitAssetsContracts>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==生成调度\\n\\n接受前接管请求输入字节，接受后由 Host Scope 持有 Fiber。以 Effect Semaphore 限制同时运行的生成任务为四个。调用方中断只结束等待，显式取消停止本地任务并交付已知的远端停止事实。执行结果通过能力合同组装并校验，整批成功后登记候选；失败释放本次未交付产物。状态查询读取任务事实。" <<ToolkitAssetsScheduler>> as ToolkitAssetsScheduler
 rectangle "==暂存标识与独立字节流\\n\\n单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope 结束时回收所属暂存。绝对路径限文件 IO。" <<ToolkitAsset_candidatesStorage>> as ToolkitAsset_candidatesStorage
@@ -484,7 +484,7 @@ skinparam rectangle<<ToolkitView_service>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==Host 资产命令与工程提交协调\\n\\n接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享 Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。" <<ToolkitHostLogicAsset_commands>> as ToolkitHostLogicAsset_commands
 rectangle "==候选确认与保留\\n\\n持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。" <<ToolkitAssetsConfirmation>> as ToolkitAssetsConfirmation
 rectangle "==工程资产导入准备\\n\\n消费已校验产物和明确写入意图，按 CreatAI 格式准备统一 EntityChange。以既有主体几何和四侧外扩量放置独立九宫格底图，保留主体位置和尺寸。底图引用导入图片 GUID 与同一原生切片向量，以实体重读交付实际结果。" <<ToolkitEditingAsset_import>> as ToolkitEditingAsset_import
@@ -602,7 +602,7 @@ skinparam rectangle<<ToolkitAsset_generationEntry>>{
   FontColor #eff6ff
   BorderColor #2563eb
 }
-rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 rectangle "==选定候选的只读操作\\n\\n按候选身份读取已校验图片。切片预览交付 PNG，远端视觉评阅交付观察意见。可重做预览或评阅，结果独立于生成任务终态及工程提交。" <<ToolkitAssetsReview>> as ToolkitAssetsReview
 rectangle "==暂存标识与独立字节流\\n\\n单次消费原始字节流，按暂存标识打开独立读取流。释放指定内容，Host Scope 结束时回收所属暂存。绝对路径限文件 IO。" <<ToolkitAsset_candidatesStorage>> as ToolkitAsset_candidatesStorage
@@ -669,7 +669,7 @@ skinparam rectangle<<ToolkitView_service>>{
   BorderColor #2563eb
 }
 rectangle "==提交与实际重读\\n\\n接受 Editing 的唯一 EntityChange 候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向 Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。" <<ToolkitEntitiesTransaction>> as ToolkitEntitiesTransaction
-rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==Host 资产命令与工程提交协调\\n\\n接受确认后在工作区执行，先进入工程编排边界再取得候选消费许可，固定候选内容并走共享 Editing 提交。统一交付实际提交及视图刷新结果，通过提交标识向候选交付回执。" <<ToolkitHostLogicAsset_commands>> as ToolkitHostLogicAsset_commands
 rectangle "==候选确认与保留\\n\\n持有候选消费许可并按其身份固定已校验的整组字节。确认受理时记录工程提交标识，按工程回执归还可用性或消费候选。预览、确认和丢弃协调同一候选寿命，工程给出可重试结果后才可重新接受确认。" <<ToolkitAssetsConfirmation>> as ToolkitAssetsConfirmation
 rectangle "==唯一文件变化主动调度\\n\\n在唯一工作区 Scope 消费监听批次，主动调用实体分类与源重读，再把实际结果交给 Views；按 Views 返回的影响调用具名 Preview 请求刷新已打开展示。源与派生分类归 Entities，影响计算、files 发布及 memory 按需交付归 Views，绘制归 Preview/Renderer。Host 在同一工作区串行编排监听批次、编辑提交、资产确认及业务读取触发的实体重建与派生交付，防止较旧结果覆盖较新结果；展示登记与首次内容读取也在此边界衔接，避免漏掉源变化。已处于该边界的调用不重复获取，实体许可释放后 Host 消费同次重建变化并调用 Views。提交由实体实际重读并交付变化结果，Host 使用该结果刷新，不再次重读消耗变化。请求中断后的收尾仍在同一编排边界交付可用的实际变化，保留中断与收尾错误；Host 关闭时释放资源，后续打开重新读取工程。生命周期节点负责启动与关闭本循环。" <<ToolkitHostLogicRefresh>> as ToolkitHostLogicRefresh
@@ -1128,7 +1128,7 @@ rectangle "==富文本解析\\n\\n只解析原版富文本方言；持久化字�
 rectangle "==渲染会话与资源结算\\n\\nCpuRenderSession 登记资源、收束加载和释放、保留失败原因并输出诊断；显式时间保证确定性。" <<RendererState>> as RendererState
 rectangle "==结构化节点 Schema\\n\\n声明结构化 Canvas 节点的确定类型字段；HTML/XML 解析归纯转换，本节点不执行解析或绘制。" <<RendererSchema>> as RendererSchema
 rectangle "==CPU 光栅化与 PNG 编码\\n\\nCanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。" <<RendererRaster>> as RendererRaster
-rectangle "==CanvasDocument 与渲染合同\\n\\n持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，工程相对路径显式可选以支持未入库候选。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。" <<RendererContracts>> as RendererContracts
+rectangle "==CanvasDocument 与渲染合同\\n\\n持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，来源路径由调用方提供。工程资源使用工程相对路径，未入库资源使用候选成员名。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。" <<RendererContracts>> as RendererContracts
 
 RendererSchema .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>文档节点类型
 RendererFields .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>消费节点类型白名单
@@ -1206,11 +1206,11 @@ rectangle "扩展生命周期与接入" <<ToolkitPi_pluginLogic>> as ToolkitPi_p
   skinparam RectangleFontColor<<ToolkitPi_pluginLogic>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitPi_pluginLogic>> dashed
 
-  rectangle "==原生视图工具\\n\\n把工程派生目录的虚拟文件交给 Host，普通路径交给 Pi 的官方原生工具。read 复用 Pi 分页，edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
+  rectangle "==原生视图工具\\n\\nread 按路径读取工程原文或派生视图。工程原文使用 Pi 官方文件读取，虚拟视图由 Host 按需生成，分页沿用 Pi。edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
 }
 rectangle "==只读配置来源\\n\\n提供统一只读 ConfigSource、ToolkitConfig 和资产凭据端口。VS Code 的 WorkspaceConfiguration 适配由 frontend.plugin 承载，默认值由宿主原生声明，凭据按远端执行边界读取。" <<ToolkitConfigLogic>> as ToolkitConfigLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
-rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 
 Pi_agent .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogic : <color:#8D8D8D>session_start：ctx.cwd 与 flags
@@ -1259,7 +1259,7 @@ skinparam rectangle<<ToolkitHostLogic>>{
 }
 rectangle "==Pi 官方运行时\\n\\n外部 Pi v1.7.0，官方提交 fb0fe823539f6d04850f6e34748c01f01f212e1f。扩展和 MCP 接口以 https://github.com/earendil-works/pi/tree/v1.7.0 和官方发布包类型为依据。Pi 拥有会话、扩展事件、MCP 客户端以及工具取消与结果交付。" <<Pi_agent>> as Pi_agent
 rectangle "==扩展生命周期与接入\\n\\n扩展在 Pi 进程内运行。会话按 ctx.cwd 装配一个 memory Host 与回环 HTTP 服务。各原生工具在同一会话消费 Host，Pi 官方 MCP 客户端交付非视图工具。" <<ToolkitPi_pluginLogic>> as ToolkitPi_pluginLogic
-rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 
 Pi_agent .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogic : <color:#8D8D8D>session_shutdown
@@ -1378,7 +1378,7 @@ rectangle "Pi 官方扩展适配" <<ToolkitPi_plugin>> as ToolkitPi_plugin {
     rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<ToolkitPi_pluginLogicRegistration>> as ToolkitPi_pluginLogicRegistration
     rectangle "==会话拥有的工作区资源\\n\\n含 setting.json 的工作目录按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<ToolkitPi_pluginLogicLifecycle>> as ToolkitPi_pluginLogicLifecycle
     rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 MechToolkit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<ToolkitPi_pluginLogicContext>> as ToolkitPi_pluginLogicContext
-    rectangle "==原生视图工具\\n\\n把工程派生目录的虚拟文件交给 Host，普通路径交给 Pi 的官方原生工具。read 复用 Pi 分页，edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
+    rectangle "==原生视图工具\\n\\nread 按路径读取工程原文或派生视图。工程原文使用 Pi 官方文件读取，虚拟视图由 Host 按需生成，分页沿用 Pi。edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
   }
 }
 rectangle "==Pi 只读参数归一化\\n\\nPiConfigSource 将 Pi 的显式端口标志归一为 ToolkitConfig，0 表示系统分配。" <<ToolkitConfigLogicPi>> as ToolkitConfigLogicPi
@@ -1387,7 +1387,7 @@ rectangle "MCP 协议接入" <<ToolkitMcp>> as ToolkitMcp {
   skinparam RectangleFontColor<<ToolkitMcp>> #3b82f6
   skinparam RectangleBorderStyle<<ToolkitMcp>> dashed
 
-  rectangle "==工具合同与 HTTP 接入\\n\\n实现 HTTP 工具合同；请求生命周期受 Host 控制。patch 匹配只在单次请求内消费原视图文本与顺序编辑，输出完整更新文本后经 Host 准备候选，不读取或写入工程，不拥有分析、缓存或提交。stdio 原型不属于现役架构。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
+  rectangle "==工具合同与 HTTP 接入\\n\\n回环 Streamable HTTP 使用官方 SDK 会话关联请求与取消。完成、取消和关闭释放对应协议资源，业务执行仍归 Host。patch 匹配在单次请求内消费视图文本与顺序编辑，业务结果交付实际变更路径、诊断及预校验的 Canvas 图片。" <<ToolkitMcpLogic>> as ToolkitMcpLogic
 }
 rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
   skinparam RectangleBorderColor<<ToolkitHost>> #3b82f6
@@ -1396,7 +1396,7 @@ rectangle "工作区 Host" <<ToolkitHost>> as ToolkitHost {
 
   rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
 }
-rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
+rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件。本服务在同一工作区 Scope 保存调用标识、时间、结果状态、诊断和查询、编辑及资产操作的具名摘要，向日志和侧栏交付同一只读记录。业务执行及取消归 Host 原生 Scope，关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
 
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicLifecycle : <color:#8D8D8D>声明会话唯一工作区资源
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicContext : <color:#8D8D8D>绑定官方上下文输入
@@ -1445,7 +1445,7 @@ skinparam rectangle<<ToolkitPi_pluginLogicNative_views>>{
 rectangle "==扩展工厂与 flags\\n\\n默认导出扩展工厂登记标志、事件和对 read/edit/write 的具名覆盖。端口取自 toolkit-mcp-port，0 由系统分配。工厂只登记，不打开工程。" <<ToolkitPi_pluginLogicRegistration>> as ToolkitPi_pluginLogicRegistration
 rectangle "==会话拥有的工作区资源\\n\\n含 setting.json 的工作目录按 Host、HTTP、MCP 注册顺序启动。工作区关闭按注销 MCP、取消调用、关闭 HTTP 和 Host 的顺序释放。new/resume/fork/reload 经同一开始结束事件衔接。Pi Pino 日志写 stderr。" <<ToolkitPi_pluginLogicLifecycle>> as ToolkitPi_pluginLogicLifecycle
 rectangle "==Skill 与系统提示词\\n\\nresources_discover 提供同版本的 MechToolkit Skill。before_agent_start 写入具名系统提示词区段，说明虚拟文件和 MCP 业务工具。" <<ToolkitPi_pluginLogicContext>> as ToolkitPi_pluginLogicContext
-rectangle "==原生视图工具\\n\\n把工程派生目录的虚拟文件交给 Host，普通路径交给 Pi 的官方原生工具。read 复用 Pi 分页，edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
+rectangle "==原生视图工具\\n\\nread 按路径读取工程原文或派生视图。工程原文使用 Pi 官方文件读取，虚拟视图由 Host 按需生成，分页沿用 Pi。edit 复用 Pi 批量匹配并校验 Host 基准，write 经 Host 覆盖视图或创建 Canvas。" <<ToolkitPi_pluginLogicNative_views>> as ToolkitPi_pluginLogicNative_views
 
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicLifecycle : <color:#8D8D8D>声明会话唯一工作区资源
 ToolkitPi_pluginLogicRegistration .[#8D8D8D,thickness=2].> ToolkitPi_pluginLogicContext : <color:#8D8D8D>绑定官方上下文输入
@@ -1973,7 +1973,7 @@ skinparam rectangle<<ToolkitFiles>>{
   BorderColor #2563eb
 }
 rectangle "==Host 组合根与受控入口\\n\\n唯一 Effect ManagedRuntime；工作区服务通过原生 Layer 装配，受控调用绑定 Host Scope 并沿用原生取消信号；工程状态通过具名读取入口查询。" <<ToolkitHostLogic>> as ToolkitHostLogic
-rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
+rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件。本服务在同一工作区 Scope 保存调用标识、时间、结果状态、诊断和查询、编辑及资产操作的具名摘要，向日志和侧栏交付同一只读记录。业务执行及取消归 Host 原生 Scope，关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
 rectangle "==第三层：视图关联与交付\\n\\n由 Host 主动驱动的派生视图关联与交付服务。具名 TS 读取从实体取得 Context 与基准，经共享转换交付视图。files 在启动时对照已有 TS 产物，按实际源变化与派生路径纠偏，经实体成组交付正文和声明。memory 按需读取。缓存归转换服务，源数据与派生数据隔离。" <<ToolkitView_service>> as ToolkitView_service
 rectangle "==第二层：工程实体\\n\\n工程文件是唯一权威；本层从文件重读形成 MST 工作区快照、GUID 和声明关联，调用语义装配形成格式实体和完整读取基准。FormatEntity 是全部格式及派生视图实体的共同抽象根；DeviceEntity、ScriptEntity、CanvasEntity 与 ToolkitEntity 直接继承，TS/HTML 视图经 ToolkitEntity 继承根约束。读取入口提供完整基准，编辑和反向转换沿用同一基准。拥有 Schematics 提交并在提交后重新读取文件，向上层交付只读结果；首次装配和后续事件按同一派生归属将 temp/toolkit 下视图产物与源实体隔离，视图纠偏由 Host 主动调度。" <<ToolkitEntities>> as ToolkitEntities
 rectangle "==第一层：文件管理与监听\\n\\n持有唯一工程根并提供原始字节、实际元数据、目录枚举及四类文件变更原语；实体层唯一编排工程业务 IO。仅有一份工作区 Effect Cache 管理有界字节内容，键为含 revision 的 FileMetadata；Chokidar 提供实际变化目录批次；Host 在工作区 Scope 内装配并单一消费监听，文件层不解析实体或驱动上层业务。" <<ToolkitFiles>> as ToolkitFiles
@@ -2086,7 +2086,7 @@ rectangle "第二层：工程实体" <<ToolkitEntities>> as ToolkitEntities {
   rectangle "==提交与实际重读\\n\\n接受 Editing 的唯一 EntityChange 候选，在实体许可内核对完整基准、写入并重读实际文件。按提交标识保留写入与重读阶段结果。重读失败时保留本次提交的预期效果，在同一实体服务重建后核对实际文件、目录、资源身份和引用，向 Host 交付实际变化或冲突。原写入结果保持可查询，原候选只应用一次。" <<ToolkitEntitiesTransaction>> as ToolkitEntitiesTransaction
   rectangle "==文件派生实体快照\\n\\n工程文件是唯一权威；MST 持有文件派生快照和不可变逻辑快照，提供快照替换、读取及 GUID 身份查询。重读、语义装配、完整基准读取与派生文件发布由实体服务编排，不进入状态容器。" <<ToolkitEntitiesState>> as ToolkitEntitiesState
 }
-rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
+rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件。本服务在同一工作区 Scope 保存调用标识、时间、结果状态、诊断和查询、编辑及资产操作的具名摘要，向日志和侧栏交付同一只读记录。业务执行及取消归 Host 原生 Scope，关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
 rectangle "第三层：视图关联与交付" <<ToolkitView_service>> as ToolkitView_service {
   skinparam RectangleBorderColor<<ToolkitView_service>> #3b82f6
   skinparam RectangleFontColor<<ToolkitView_service>> #3b82f6
@@ -2843,7 +2843,7 @@ rectangle "==工作区 Host\\n\\n拥有单工作区服务生命周期、共享�
 rectangle "==纯检查结构化测试输入\\n\\n复用正式解析器和分析器构造共享源码及多零件绑定；只持有测试所需的显式工程模型。" <<ToolkitLint_test_support>> as ToolkitLint_test_support
 rectangle "==编辑业务\\n\\n读取视图原文或快速重构意图与完整基准，按输入反向转换或读取结构化语义，以 Change Plan 形成统一 EntityChange/Schematics 候选，校验后经实体提交。提交后实体重读实际文件，由 Host 主动调用 Views。TS 编辑已接通原文与基准核对、反向转换、候选分析、提交及刷新。" <<ToolkitEditing>> as ToolkitEditing
 rectangle "==语言查询业务\\n\\n输入工程相对文档标识、文本版本、完整基准与取消信号，按查询种类接收位置或文档范围；读取同次实体、分析和诊断，交付定义、引用、悬停、诊断、文档链接、符号及语义 token。文档来源与方法绑定分别确定；共享源码查询保留全部实际引用作用域，零件视图使用对应绑定。结果携带文档版本和实际依赖，源定位与生成视图坐标按真实映射交付；LSP 接入层只转换标准消息。实体层拥有工程状态，查询结果不产生第二状态树。" <<ToolkitLanguage>> as ToolkitLanguage
-rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件；本服务仅拥有同一工作区 Scope 的调用标识、时间、结果状态与诊断记录，主动交付只读记录。业务执行及取消归 Host 原生 Scope，记录不接收回调或完整请求响应，不建立第二执行器；关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
+rectangle "==调用记录与取消\\n\\nHost 单侧提交具名开始和结束事件。本服务在同一工作区 Scope 保存调用标识、时间、结果状态、诊断和查询、编辑及资产操作的具名摘要，向日志和侧栏交付同一只读记录。业务执行及取消归 Host 原生 Scope，关闭释放记录。" <<ToolkitInvocations>> as ToolkitInvocations
 rectangle "==产品类型检查配置\\n\\n声明产品 TypeScript 检查范围并继承根选项；不提供运行时配置。" <<ToolkitConfiguration>> as ToolkitConfiguration
 rectangle "==Canvas 预览业务\\n\\n接收具名 HTML 视图、viewport、固定字体与显式时间及组合根注入的 CPU 后端；只读实体资源与调色板，调用唯一 renderer，交付源身份、PNG 结果和完整读取基准。工作区独立拥有预览缓存，不参与视图刷新或文件写出。" <<ToolkitPreview>> as ToolkitPreview
 rectangle "==MCP 协议接入\\n\\n提供协议工具与传输接入；领域操作经 Host，不直接访问工程文件。预览消费 Host 的 PNG，资产结果消费任务交付的已校验原图及实际 MIME，协议边界编码原生图像内容。" <<ToolkitMcp>> as ToolkitMcp
@@ -3297,7 +3297,7 @@ rectangle "==富文本解析\\n\\n只解析原版富文本方言；持久化字�
 rectangle "==渲染会话与资源结算\\n\\nCpuRenderSession 登记资源、收束加载和释放、保留失败原因并输出诊断；显式时间保证确定性。" <<RendererState>> as RendererState
 rectangle "==结构化节点 Schema\\n\\n声明结构化 Canvas 节点的确定类型字段；HTML/XML 解析归纯转换，本节点不执行解析或绘制。" <<RendererSchema>> as RendererSchema
 rectangle "==CPU 光栅化与 PNG 编码\\n\\nCanvasKit WASM/Skia 软件 surface 承担字体度量、文字、路径、位图与网格，禁用 GPU。" <<RendererRaster>> as RendererRaster
-rectangle "==CanvasDocument 与渲染合同\\n\\n持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，工程相对路径显式可选以支持未入库候选。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。" <<RendererContracts>> as RendererContracts
+rectangle "==CanvasDocument 与渲染合同\\n\\n持久化 Fields、节点类型、布局与文本结果、完整输入及 PNG 输出合同；资源按文档引用标识绑定字节，来源路径由调用方提供。工程资源使用工程相对路径，未入库资源使用候选成员名。PNG 同次携带节点索引链、名称、类型及 viewport 四角供树形视图和选中高亮使用，不承担解析或绘制。" <<RendererContracts>> as RendererContracts
 
 CanvasRenderer_tests .[#8D8D8D,thickness=2].> CanvasRenderer_support : <color:#8D8D8D>复用官方 CPU 后端初始化边界
 CanvasRenderer_tests .[#8D8D8D,thickness=2].> RendererContracts : <color:#8D8D8D>核对渲染前后的完整请求输入
